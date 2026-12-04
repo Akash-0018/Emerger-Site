@@ -1,0 +1,6 @@
+@use '@/styles/variables' as *;
+
+.homeRoot {
+  min-height: 100vh;
+  background-color: $color-bg;
+}

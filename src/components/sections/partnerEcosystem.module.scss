@@ -1,0 +1,132 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  background-color: $color-bg;
+  padding: 5rem 0;
+}
+
+.inner {
+  @include container(1160px);
+}
+
+.header {
+  @include reveal-base;
+  text-align: center;
+}
+
+.headerHidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.headerVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.eyebrowBar {
+  height: 1rem;
+  width: 4px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heading {
+  margin: 0.75rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.625rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.grid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.25rem;
+
+  @include respond-min($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  @include card-float-glow;
+  @include reveal-base;
+  @include flex-center;
+  position: relative;
+  height: 108px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  border: 1px solid #e3ecfc;
+  background-color: $color-bg;
+  padding: 0 1.5rem;
+  box-shadow: 0 8px 24px -16px rgba(20, 81, 245, 0.18);
+
+  &:hover {
+    .topAccent {
+      opacity: 1;
+    }
+    .logo {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.cardHidden {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pd0 { transition-delay: 0ms; }
+.pd1 { transition-delay: 90ms; }
+.pd2 { transition-delay: 180ms; }
+.pd3 { transition-delay: 270ms; }
+
+.topAccent {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(to right, $color-sky, $color-blue, $color-sky);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.logo {
+  height: 2.75rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}

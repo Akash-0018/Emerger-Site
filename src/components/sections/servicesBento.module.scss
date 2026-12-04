@@ -1,0 +1,291 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  background: linear-gradient(to bottom, #ffffff, #f3f7ff, #e9f1ff);
+  padding: 4rem 0;
+}
+
+.inner {
+  @include container(1160px);
+}
+
+.header {
+  @include reveal-base;
+  text-align: center;
+}
+
+.headerHidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.headerVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.eyebrowBar {
+  height: 1rem;
+  width: 4px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heading {
+  margin: 0.75rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.625rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.grid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.25rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  @include card-float-glow;
+  @include reveal-base;
+  position: relative;
+  display: flex;
+  min-height: 215px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1.75rem;
+  text-align: left;
+  box-shadow: 0 8px 28px -16px rgba(20, 81, 245, 0.22);
+
+  &:hover {
+    .topAccent {
+      opacity: 1;
+    }
+    .iconBadge {
+      transform: scale(1.05);
+      background-color: $color-blue;
+      color: #ffffff;
+    }
+    .arrowBadge {
+      transform: translate(2px, -2px);
+      border-color: $color-blue;
+      background-color: $color-blue;
+      color: #ffffff;
+    }
+    .arrowSvg {
+      transform: translate(2px, -2px);
+    }
+    .cardNum {
+      color: $color-blue;
+    }
+    .chartRing {
+      transform: scale(1.05);
+    }
+    .chartBar {
+      transform: scaleY(1.1);
+      background: linear-gradient(to top, #eef4ff, #9ec0ff);
+    }
+    .avatar:not(:first-child) {
+      margin-left: -0.25rem;
+    }
+  }
+}
+
+.cardWide {
+  @include respond-min($bp-md) {
+    grid-column: span 2;
+  }
+}
+
+.cardHidden {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.d0 { transition-delay: 0ms; }
+.d1 { transition-delay: 75ms; }
+.d2 { transition-delay: 150ms; }
+.d3 { transition-delay: 225ms; }
+.d4 { transition-delay: 300ms; }
+.d5 { transition-delay: 375ms; }
+
+.topAccent {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(to right, transparent, rgba(20, 81, 245, 0.7), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.topRow {
+  position: relative;
+  z-index: $z-elevated;
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.iconBadge {
+  @include flex-center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: $radius-md;
+  background-color: #e6eeff;
+  color: $color-blue;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.arrowBadge {
+  @include flex-center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: #f8faff;
+  color: $color-blue;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.arrowSvg {
+  transition: transform 0.3s ease;
+}
+
+.chartWrap {
+  pointer-events: none;
+  position: absolute;
+  bottom: -0.5rem;
+  right: 1.5rem;
+  display: none;
+  align-items: flex-end;
+  gap: 0.75rem;
+  opacity: 0.7;
+
+  @include respond-min($bp-sm) {
+    display: flex;
+  }
+}
+
+.chartRing {
+  pointer-events: none;
+  position: absolute;
+  bottom: -2.5rem;
+  right: -2rem;
+  height: 12rem;
+  width: 12rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  transition: transform 0.5s ease;
+}
+
+.chartBar {
+  width: 1.25rem;
+  transform-origin: bottom;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to top, #eef4ff, #d5e5ff);
+  transition: transform 0.5s ease, background 0.5s ease;
+}
+
+.b0 { height: 48px; transition-delay: 0ms; }
+.b1 { height: 72px; transition-delay: 35ms; }
+.b2 { height: 58px; transition-delay: 70ms; }
+.b3 { height: 108px; transition-delay: 105ms; }
+.b4 { height: 86px; transition-delay: 140ms; }
+
+.bottomRow {
+  position: relative;
+  z-index: $z-elevated;
+  margin-top: 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cardNum {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8a9bc0;
+  transition: color 0.3s ease;
+}
+
+.cardTitle {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 1.3125rem;
+  }
+}
+
+.avatars {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+
+  @include respond-min($bp-sm) {
+    display: flex;
+  }
+}
+
+.avatar {
+  @include flex-center;
+  height: 2rem;
+  width: 2rem;
+  border-radius: $radius-pill;
+  border: 2px solid #ffffff;
+  background: linear-gradient(135deg, #4f9bff, $color-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  transition: margin 0.3s ease;
+
+  &:not(:first-child) {
+    margin-left: -0.5rem;
+  }
+}

@@ -1,0 +1,251 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.track {
+  position: relative;
+  height: 220vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  min-height: 680px;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(to bottom, $color-card, #ffffff, #ffffff);
+  padding: 3.5rem 0;
+}
+
+.header {
+  @include container(1160px);
+  @include reveal-base;
+  text-align: center;
+}
+
+.headerHidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.headerVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.eyebrowBar {
+  height: 1rem;
+  width: 4px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heading {
+  margin: 0.75rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.625rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.carouselWrap {
+  position: relative;
+  margin-top: 2.5rem;
+  width: 100%;
+}
+
+.watermark {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  display: none;
+  transform: translateY(-50%);
+  user-select: none;
+  text-align: center;
+  font-size: 110px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: rgba(220, 231, 255, 0.6);
+
+  @include respond-min($bp-lg) {
+    display: block;
+  }
+}
+
+.rail {
+  position: relative;
+  z-index: $z-elevated;
+  display: flex;
+  width: max-content;
+  cursor: grab;
+  user-select: none;
+  align-items: stretch;
+  gap: 1.75rem;
+  padding: 0 1.5rem;
+  will-change: transform;
+
+  @include respond-min($bp-sm) {
+    padding: 0 3.5rem;
+  }
+}
+
+.railGrabbing {
+  cursor: grabbing;
+}
+
+.card {
+  display: flex;
+  width: 320px;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: $radius-xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1.75rem;
+  box-shadow: 0 18px 40px -20px rgba(11, 27, 63, 0.18);
+  transition:
+    transform 0.35s $ease-executive,
+    box-shadow 0.35s $ease-executive,
+    border-color 0.3s ease;
+
+  @include respond-min($bp-sm) {
+    width: 360px;
+  }
+
+  &:hover {
+    transform: translateY(-8px) rotate(0deg);
+    border-color: $color-line-hover;
+    box-shadow:
+      0 24px 48px -12px rgba(20, 81, 245, 0.32),
+      0 12px 24px -8px rgba(111, 176, 255, 0.28);
+
+    .quoteMark {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.tiltLeft {
+  @include respond-min($bp-lg) {
+    transform: rotate(-2deg);
+  }
+}
+
+.tiltCenter {
+  transform: none;
+}
+
+.tiltRight {
+  @include respond-min($bp-lg) {
+    transform: rotate(2deg);
+  }
+}
+
+.quoteMark {
+  display: inline-block;
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1;
+  color: $color-blue;
+  transition: transform 0.3s ease;
+}
+
+.quoteText {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: $color-muted-hero;
+}
+
+.authorBlock {
+  margin-top: 1.75rem;
+}
+
+.authorRole {
+  font-family: $font-mono;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.authorDept {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-muted-light;
+}
+
+.companyBanner {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-radius: $radius-md;
+  background-color: #041d6d;
+  padding: 0.875rem;
+  color: #ffffff;
+}
+
+.companyIcon {
+  @include flex-center;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  background-color: rgba(20, 81, 245, 0.5);
+  color: #ffffff;
+}
+
+.companyName {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.hint {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  font-size: 13px;
+  color: $color-muted;
+}
+
+.progTrack {
+  height: 3px;
+  width: 90px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: $color-line;
+}
+
+.progFill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: $color-blue;
+}

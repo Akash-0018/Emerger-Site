@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emergere – Stats Cards</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ffffff;--card:#f4f8ff;--ink:#0b1b3f;--muted:#5b6b8c;--line:#d9e4fb;
+  --blue:#1451f5;--blue2:#0a2fa8;--sky:#6fb0ff;--chip:#e1ebff;
+}
+:root{color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;padding:48px 20px}
+.wrap{max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px}
+.card{position:relative;overflow:hidden;border-radius:22px;padding:28px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 8px 24px -14px rgba(20,81,245,.3);transition:transform .25s,box-shadow .25s;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -12px rgba(20,81,245,.4)}
+.icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--blue)}
+.icon svg{width:24px;height:24px}
+.num{font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1}
+.num sup{font-size:.55em;color:var(--blue);margin-left:2px}
+.label{margin-top:10px;font-size:17px;font-weight:600}
+.sub{margin-top:4px;font-size:14px;color:var(--muted)}
+.bar{height:6px;border-radius:6px;background:var(--chip);margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--sky))}
+
+/* Highlight card */
+.hero{color:#fff;border:0;background:radial-gradient(120% 140% at 0% 0%,#2f7bff 0%,#1451f5 40%,#0a2fa8 100%);
+  box-shadow:0 24px 50px -14px rgba(20,81,245,.7)}
+.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-90px;width:260px;height:260px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 38px rgba(255,255,255,.05),0 0 0 78px rgba(255,255,255,.04)}
+.hero .icon{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px)}
+.hero .num{font-size:112px;letter-spacing:-5px}
+.hero .num sup{color:#bcd6ff}
+.hero .label{font-size:22px}
+.hero .sub{color:#d3e3ff}
+.badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:13px;font-weight:600;width:max-content}
+.badge b{width:8px;height:8px;border-radius:50%;background:#7dffb2;box-shadow:0 0 0 4px rgba(125,255,178,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(125,255,178,0)}}
+.hero>*{position:relative;z-index:1}
+.row{display:flex;justify-content:space-between;align-items:flex-start}
+.trend{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#0a8a4a;background:#dff7ea;padding:4px 9px;border-radius:999px}
+.avatars{display:flex;margin-top:18px}
+.avatars span{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;background:linear-gradient(135deg,var(--sky),var(--blue));font-size:11px;font-weight:700;color:#fff;display:grid;place-items:center}
+.avatars span:first-child{margin-left:0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.hero .num{font-size:88px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grid">
+
+    <article class="card hero">
+      <div class="row">
+        <span class="badge"><b></b>Since 2016</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+      </div>
+      <div>
+        <div class="num">10<sup>+</sup></div>
+        <div class="label">Years of service</div>
+        <div class="sub">A decade of engineering technology that lasts.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.2c2.5.3 4 2.2 4 5.3"/></svg></div>
+        <span class="trend">▲ Growing</span>
+      </div>
+      <div>
+        <div class="num">70<sup>+</sup></div>
+        <div class="label">Clients worldwide</div>
+        <div class="avatars"><span>A</span><span>B</span><span>C</span><span>D</span><span>+</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></div>
+        <span class="trend">▲ Delivered</span>
+      </div>
+      <div>
+        <div class="num">100<sup>+</sup></div>
+        <div class="label">Solutions delivered</div>
+        <div class="bar"><i style="width:88%"></i></div>
+      </div>
+    </article>
+
+  </div>
+</div>
+</body>
+</html>

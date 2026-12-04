@@ -1,0 +1,12 @@
+@use '@/styles/variables' as *;
+
+.shell {
+  min-height: 100vh;
+  background-color: $color-bg;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+}

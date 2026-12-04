@@ -1,0 +1,310 @@
+export interface ServiceItem {
+  num: string;
+  title: string;
+  icon: "database" | "analytics" | "cloud" | "code" | "erp" | "staffing";
+  wide?: boolean;
+  href: string;
+}
+
+export interface OfficeLocation {
+  k: string;
+  code: string;
+  tag: string;
+  city: string;
+  cn: string;
+  x: number;
+  y: number;
+  tz: string;
+  addr: string;
+  q: string;
+}
+
+export interface TestimonialItem {
+  quote: string;
+  role: string;
+  department: string;
+  company: string;
+  icon: "supply" | "enterprise" | "healthcare";
+  tilt: "left" | "center" | "right";
+}
+
+export const NAV_SERVICES = [
+  "Data & Intelligence Engineering",
+  "Advanced Analytics",
+  "Cloud & Managed Services",
+  "Application Engineering",
+  "Enterprise Resource Planning (ERP)",
+  "Technology Staffing",
+];
+
+export interface MegaMenuCategory {
+  title: string;
+  items: { title: string }[];
+}
+
+export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
+  {
+    title: "Data & Intelligence Engineering",
+    items: [
+      { title: "Data Platform Modernization" },
+      { title: "Data Pipelines & ETL/ELT" },
+      { title: "Data Governance & Quality" },
+    ],
+  },
+  {
+    title: "Advanced Analytics",
+    items: [
+      { title: "Decision Intelligence" },
+      { title: "Data Science" },
+      { title: "Generative AI (Gen AI)" },
+    ],
+  },
+  {
+    title: "Cloud & Managed Services",
+    items: [
+      { title: "Cloud Migration & Architecture" },
+      { title: "DevOps & Automation" },
+      { title: "24/7 Managed Operations" },
+    ],
+  },
+  {
+    title: "Application Engineering",
+    items: [
+      { title: "Custom Web & Mobile Apps" },
+      { title: "API & Microservices" },
+      { title: "Legacy Modernization" },
+    ],
+  },
+  {
+    title: "Enterprise Resource Planning",
+    items: [
+      { title: "SAP & Oracle Solutions" },
+      { title: "ERP Integration & Rollout" },
+      { title: "Process Optimization" },
+    ],
+  },
+  {
+    title: "Technology Staffing",
+    items: [
+      { title: "Dedicated Engineering Teams" },
+      { title: "Specialized AI & Data Talent" },
+      { title: "Staff Augmentation" },
+    ],
+  },
+];
+
+export const NAV_INDUSTRIES = [
+  "Healthcare",
+  "Financial Services",
+  "Manufacturing",
+  "Retail",
+  "Technology",
+];
+
+export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
+  {
+    title: "Healthcare",
+    items: [
+      { title: "Clinical Data Analytics" },
+      { title: "Interoperability & FHIR" },
+      { title: "Patient Experience AI" },
+    ],
+  },
+  {
+    title: "Financial Services",
+    items: [
+      { title: "Risk & Fraud Intelligence" },
+      { title: "Regulatory Reporting" },
+      { title: "Core Banking Modernization" },
+    ],
+  },
+  {
+    title: "Manufacturing",
+    items: [
+      { title: "Supply Chain Visibility" },
+      { title: "Predictive Maintenance" },
+      { title: "Smart Factory ERP" },
+    ],
+  },
+  {
+    title: "Retail",
+    items: [
+      { title: "Demand Forecasting" },
+      { title: "Omnichannel Personalization" },
+      { title: "Inventory Intelligence" },
+    ],
+  },
+  {
+    title: "Technology",
+    items: [
+      { title: "SaaS Data Platforms" },
+      { title: "GenAI Product Engineering" },
+      { title: "Cloud Scale & FinOps" },
+    ],
+  },
+];
+
+export const SERVICES: ServiceItem[] = [
+  {
+    num: "01",
+    title: "Data & Intelligence Engineering",
+    icon: "database",
+    wide: true,
+    href: "#contact",
+  },
+  {
+    num: "02",
+    title: "Advanced Analytics",
+    icon: "analytics",
+    href: "#contact",
+  },
+  {
+    num: "03",
+    title: "Cloud & Managed Services",
+    icon: "cloud",
+    href: "#contact",
+  },
+  {
+    num: "04",
+    title: "Application Engineering",
+    icon: "code",
+    href: "#contact",
+  },
+  {
+    num: "05",
+    title: "Enterprise Resource Planning (ERP)",
+    icon: "erp",
+    href: "#contact",
+  },
+  {
+    num: "06",
+    title: "Technology Staffing",
+    icon: "staffing",
+    wide: true,
+    href: "#contact",
+  },
+];
+
+export const PRESENCE_LOCATIONS: OfficeLocation[] = [
+  {
+    k: "USA",
+    code: "US",
+    tag: "Corporate Office",
+    city: "Texas",
+    cn: ", USA",
+    x: 29,
+    y: 28,
+    tz: "America/Chicago",
+    addr: "8105 Rasor Blvd, Suite 60,\nPlano, Texas 75024",
+    q: "8105 Rasor Blvd Suite 60 Plano Texas 75024",
+  },
+  {
+    k: "India",
+    code: "IN",
+    tag: "Office",
+    city: "Coimbatore",
+    cn: ", India",
+    x: 101,
+    y: 38,
+    tz: "Asia/Kolkata",
+    addr: "42, Sri Balasubramania Nagar,\nPeelamedu, Coimbatore - 641 004",
+    q: "42 Sri Balasubramania Nagar Peelamedu Coimbatore 641004",
+  },
+  {
+    k: "Canada",
+    code: "CA",
+    tag: "Office",
+    city: "Canada",
+    cn: "",
+    x: 37,
+    y: 22,
+    tz: "America/Toronto",
+    addr: "Address coming soon",
+    q: "",
+  },
+  {
+    k: "UAE",
+    code: "AE",
+    tag: "Office",
+    city: "Dubai",
+    cn: ", UAE",
+    x: 92,
+    y: 31,
+    tz: "Asia/Dubai",
+    addr: "PO Box Number 32846, F009,\nRas Al Khor Avenue, Dubai",
+    q: "Ras Al Khor Avenue Dubai",
+  },
+];
+
+export const GPTW_BADGES = [
+  { date: "DEC 2023 - DEC 2024", src: "/media/gptw-badge-1.png", latest: false },
+  { date: "JAN 2026 - JAN 2027", src: "/media/gptw-badge-2.png", latest: true },
+  { date: "DEC 2024 - DEC 2025", src: "/media/gptw-badge-3.png", latest: false },
+];
+
+export const GPTW_GALLERY_PHOTOS = [
+  { src: "/media/gptw-team-01.svg", alt: "Emergere Team Hike" },
+  { src: "/media/gptw-team-02.svg", alt: "Emergere Office Life" },
+  { src: "/media/gptw-team-03.svg", alt: "Emergere Leadership Retreat" },
+  { src: "/media/gptw-team-04.svg", alt: "Emergere Cricket League" },
+  { src: "/media/gptw-team-05.svg", alt: "Emergere Festive Celebration" },
+  { src: "/media/gptw-team-06.svg", alt: "Emergere Engineering Summit" },
+];
+
+export const PARTNERS = [
+  { name: "Snowflake", src: "/media/partner-snowflake.svg" },
+  { name: "Databricks", src: "/media/partner-databricks.svg" },
+  { name: "MongoDB", src: "/media/partner-mongodb.svg" },
+  { name: "Matillion", src: "/media/partner-matillion.svg" },
+];
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    quote:
+      "Emergere built a seamless ingestion pipeline that cut our data availability time from days to hours and it's been a game-changer for decision-making.",
+    role: "Senior Director-",
+    department: "Enterprise Data & Analytics",
+    company: "US based Supply Chain industry",
+    icon: "supply",
+    tilt: "left",
+  },
+  {
+    quote:
+      "Their proof-of-concept models not only validated our ideas quickly but also uncovered opportunities we hadn't even considered.",
+    role: "Senior Vice President-",
+    department: "Data Science & Engineering",
+    company: "A Fortune 500 company",
+    icon: "enterprise",
+    tilt: "center",
+  },
+  {
+    quote:
+      "With Emergere's data quality framework, our analytics went from 'good enough' to consistently reliable which turned out be a huge win for the business.",
+    role: "Chief Technology Officer",
+    department: "",
+    company: "US Healthcare Company",
+    icon: "healthcare",
+    tilt: "right",
+  },
+];
+
+export const FOOTER_OFFICES = [
+  {
+    flag: "US",
+    title: "US (Corporate Office)",
+    address: "8105 Rasor Blvd, Suite 60,Plano, Texas 75024",
+    query: "8105 Rasor Blvd Suite 60 Plano Texas 75024",
+  },
+  {
+    flag: "AE",
+    title: "Dubai",
+    address: "PO Box Number 32846, F009, Ras Al Khor Avenue, Dubai",
+    query: "Ras Al Khor Avenue Dubai",
+  },
+  {
+    flag: "IN",
+    title: "India",
+    address: "42, Sri Balasubramania Nagar Peelamedu, Coimbatore - 641 004",
+    query: "42 Sri Balasubramania Nagar Peelamedu Coimbatore 641004",
+  },
+];

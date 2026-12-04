@@ -1,0 +1,274 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.footer {
+  margin-top: 4rem;
+  border-top: 1px solid $color-line;
+  background: linear-gradient(to bottom, #ffffff, #f5f9ff, #e9f1ff);
+  padding-top: 4rem;
+}
+
+.inner {
+  @include container($container-max);
+}
+
+.topGrid {
+  display: grid;
+  gap: 2.5rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  }
+}
+
+.brandLogo {
+  height: 2.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.brandDesc {
+  margin-top: 1.25rem;
+  max-width: 300px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: $color-muted;
+}
+
+.linkedinBtn {
+  margin-top: 1.5rem;
+  @include flex-center;
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  font-weight: 700;
+  color: $color-blue;
+  box-shadow: 0 2px 6px rgba(20, 81, 245, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: $color-blue;
+  }
+}
+
+.colBar {
+  margin-bottom: 0.75rem;
+  height: 4px;
+  width: 1rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.colTitle {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $color-blue;
+}
+
+.colList {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: $color-ink;
+}
+
+.colLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: $color-ink;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-blue;
+  }
+}
+
+.colBullet {
+  width: 8px;
+  height: 8px;
+  fill: $color-sky;
+  color: $color-sky;
+}
+
+.officeGrid {
+  margin-top: 3rem;
+  display: grid;
+  gap: 1rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.officeCard {
+  @include card-float-glow;
+  @include reveal-base;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border-radius: $radius-lg;
+  border: 1px solid $color-line;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(20, 81, 245, 0.06);
+
+  &:hover .officeArrow {
+    background-color: $color-blue;
+    color: #ffffff;
+  }
+}
+
+.officeHidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.officeVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay0 {
+  transition-delay: 0ms;
+}
+
+.delay1 {
+  transition-delay: 90ms;
+}
+
+.delay2 {
+  transition-delay: 180ms;
+}
+
+.flagWrap {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.flagSvg {
+  height: 1.5rem;
+  width: 2rem;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.officeBody {
+  padding-right: 2rem;
+}
+
+.officeTitle {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.officeAddr {
+  margin: 0.375rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: $color-muted;
+}
+
+.officeArrow {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  @include flex-center;
+  height: 2rem;
+  width: 2rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: $color-card;
+  color: $color-blue;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.bottomBar {
+  margin-top: 2.5rem;
+  border-top: 1px solid $color-line;
+  background-color: rgba(228, 239, 255, 0.7);
+  padding: 1.25rem 0;
+}
+
+.bottomInner {
+  @include container($container-max);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.copyright {
+  margin: 0;
+  font-size: 0.75rem;
+  color: $color-muted;
+}
+
+.legalRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.privacyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.375rem 1rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $color-ink;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $color-blue;
+  }
+}
+
+.privacyDot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 2px;
+  background-color: $color-blue;
+}
+
+.scrollTopBtn {
+  @include flex-center;
+  height: 2.25rem;
+  width: 2.25rem;
+  cursor: pointer;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(20, 81, 245, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: $color-blue-hover;
+  }
+}

@@ -1,0 +1,341 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.track {
+  position: relative;
+  height: 220vh;
+
+  @include respond-min($bp-sm) {
+    height: 250vh;
+  }
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  min-height: 580px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 45% 40% at 50% 55%, rgba(47, 107, 255, 0.5), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 95% 5%, rgba(91, 140, 255, 0.35), transparent 70%),
+    linear-gradient(135deg, $color-navy, $color-navy-mid 60%, $color-navy-light);
+  color: #ffffff;
+}
+
+.header {
+  @include reveal-base;
+  padding: 1.25rem 1.25rem 0;
+  text-align: center;
+
+  @include respond-min($bp-sm) {
+    padding-top: 1.75rem;
+  }
+}
+
+.headerHidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.headerVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pill {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: $radius-pill;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  @include respond-min($bp-sm) {
+    font-size: 0.875rem;
+  }
+}
+
+.pillDot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: $radius-pill;
+  background-color: $color-green-bright;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.3);
+}
+
+.heading {
+  margin: 0.75rem 0 0;
+  font-size: clamp(22px, 2.8vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.headingGradient {
+  background: linear-gradient(to right, #7fb2ff, #b9f0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.midRow {
+  margin: 0 auto;
+  display: flex;
+  width: 100%;
+  max-width: 1220px;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0 1rem;
+
+  @include respond-min($bp-sm) {
+    padding: 0 2.5rem;
+  }
+}
+
+.statLeft,
+.statRight {
+  @include reveal-base;
+  display: none;
+  flex: 1;
+
+  @include respond-min($bp-lg) {
+    display: block;
+  }
+
+  small {
+    margin-top: 0.375rem;
+    display: block;
+    font-size: 0.875rem;
+    color: #9fb6ff;
+  }
+
+  i {
+    margin-top: 0.75rem;
+    display: block;
+    height: 4px;
+    width: 2.5rem;
+    border-radius: 2px;
+    background-color: $color-blue;
+  }
+}
+
+.statLeft b {
+  display: block;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.statRight {
+  text-align: right;
+
+  b {
+    display: block;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  i {
+    margin-left: auto;
+  }
+}
+
+.statLeftHidden {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+
+.statRightHidden {
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.statVisible {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 150ms;
+}
+
+.badgesRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  @include respond-min($bp-sm) {
+    gap: 1rem;
+  }
+}
+
+.badgeCard {
+  @include card-float-glow-dark;
+  @include reveal-base;
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.5rem;
+  backdrop-filter: blur(12px);
+
+  @include respond-min($bp-sm) {
+    border-radius: 22px;
+    padding: 0.75rem;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.badgeCardMain {
+  border-radius: 20px;
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 0.625rem;
+
+  @include respond-min($bp-sm) {
+    border-radius: 24px;
+    padding: 1rem;
+  }
+}
+
+.badgeHidden {
+  opacity: 0;
+  transform: translateY(28px) scale(0.95);
+}
+
+.badgeVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bd0 { transition-delay: 100ms; }
+.bd1 { transition-delay: 200ms; }
+.bd2 { transition-delay: 300ms; }
+
+.latestTag {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 2px 0.875rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1747d6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.badgeImg {
+  display: block;
+  height: auto;
+  width: 70px;
+  object-fit: contain;
+
+  @include respond-min($bp-sm) {
+    width: 96px;
+  }
+
+  @include respond-min($bp-lg) {
+    width: 104px;
+  }
+}
+
+.badgeImgMain {
+  display: block;
+  height: auto;
+  width: 86px;
+  object-fit: contain;
+
+  @include respond-min($bp-sm) {
+    width: 116px;
+  }
+
+  @include respond-min($bp-lg) {
+    width: 126px;
+  }
+}
+
+.arc {
+  position: relative;
+  height: 200px;
+  width: 100%;
+  flex-shrink: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+
+  @include respond-min($bp-sm) {
+    height: 230px;
+  }
+}
+
+.arcGrabbing {
+  cursor: grabbing;
+}
+
+.arcLineSvg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: #0e266d;
+  box-shadow: 0 12px 30px rgba(0, 0, 20, 0.4);
+  will-change: transform, opacity;
+}
+
+.tileImg {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.hint {
+  pointer-events: none;
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: $z-modal;
+  display: flex;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 0.625rem;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #9fb6ff;
+}
+
+.progTrack {
+  height: 3px;
+  width: 90px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.progFill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: $color-green-bright;
+}

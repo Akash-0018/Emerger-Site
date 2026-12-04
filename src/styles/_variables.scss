@@ -1,0 +1,54 @@
+// Brand Color Palette
+$color-bg: #ffffff;
+$color-ink: #0b1b3f;
+$color-muted: #5b6b8c;
+$color-muted-hero: #4f6086;
+$color-muted-light: #6f80a6;
+$color-line: #d9e4fb;
+$color-line-hover: #8fb2ff;
+$color-card: #f4f8ff;
+$color-chip: #e1ebff;
+$color-blue: #1451f5;
+$color-blue-hover: #0f3fd0;
+$color-blue-deep: #0a2fa8;
+$color-navy: #050c2b;
+$color-navy-mid: #0a1a5e;
+$color-navy-light: #0d2480;
+$color-sky: #6fb0ff;
+$color-green: #16c46a;
+$color-green-bright: #4ade80;
+$color-green-mint: #7dffb2;
+$color-green-ink: #0a8a4a;
+$color-green-bg: #dff7ea;
+
+// Typography
+$font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+$font-mono: "JetBrains Mono", monospace;
+
+// Radii
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 22px;
+$radius-2xl: 28px;
+$radius-3xl: 32px;
+$radius-pill: 9999px;
+
+// Spacing & Layout
+$container-max: 1200px;
+$container-wide: 1240px;
+
+// Easing & Motion
+$ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Z-index layers
+$z-base: 1;
+$z-elevated: 10;
+$z-overlay: 30;
+$z-modal: 50;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;

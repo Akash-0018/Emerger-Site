@@ -1,0 +1,320 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  position: relative;
+  z-index: $z-overlay;
+  @include flex-between;
+  gap: 1rem;
+}
+
+.brandLink {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.brandLogo {
+  height: 2.25rem;
+  width: auto;
+  object-fit: contain;
+
+  @include respond-min($bp-sm) {
+    height: 2.5rem;
+  }
+}
+
+.desktopNav {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: $radius-lg;
+  background-color: $color-bg;
+  padding: 0.5rem;
+  box-shadow: 0 10px 30px -12px rgba(20, 81, 245, 0.3);
+
+  @include respond-min($bp-lg) {
+    display: flex;
+  }
+}
+
+.homeBtn {
+  border-radius: 10px;
+  background-color: $color-chip;
+  padding: 0.625rem 0.75rem;
+  color: $color-blue;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #d2e1ff;
+  }
+}
+
+.navLink {
+  border-radius: 10px;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-ink;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $color-chip;
+  }
+}
+
+.dropdownWrap {
+  position: relative;
+}
+
+.megaWrap {
+  position: static;
+}
+
+.dropdownBtn {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.25rem;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-ink;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: $color-chip;
+  }
+}
+
+.dropdownBtnActive {
+  background-color: $color-chip;
+  color: $color-blue;
+}
+
+.chevron {
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0.7;
+}
+
+.megaPopover {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  padding-top: 0.75rem;
+}
+
+.megaCard {
+  width: 740px;
+  border-radius: 24px;
+  border: 1px solid $color-line;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 1.75rem;
+  box-shadow: 0 28px 64px -16px rgba(20, 81, 245, 0.28);
+  backdrop-filter: blur(20px);
+}
+
+.megaEyebrow {
+  margin-bottom: 1rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: $color-blue;
+}
+
+.megaGrid {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 1.75rem;
+}
+
+.megaRailWrap {
+  border-right: 1px solid $color-line;
+  padding-right: 1.25rem;
+}
+
+.megaRail {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid $color-line;
+}
+
+.railBtn {
+  margin-left: -1.5px;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.625rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  padding: 0.625rem 0 0.625rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: $color-ink;
+  }
+}
+
+.railBtnActive {
+  border-left-color: $color-blue;
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.railArrow {
+  width: 0.625rem;
+  height: 0.625rem;
+  flex-shrink: 0;
+  fill: $color-blue;
+  color: $color-blue;
+}
+
+.subGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+  padding-top: 0.25rem;
+}
+
+.subLink {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-radius: $radius-lg;
+  padding: 0.5rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: $color-card;
+
+    .subIcon {
+      background-color: $color-blue;
+      color: #ffffff;
+    }
+
+    .subTitle {
+      color: $color-blue;
+    }
+  }
+}
+
+.subIcon {
+  @include flex-center;
+  height: 3rem;
+  width: 3rem;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  color: $color-blue;
+  box-shadow: 0 6px 16px -6px rgba(20, 81, 245, 0.25);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.subTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: $color-ink;
+  transition: color 0.2s ease;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  border-radius: 10px;
+  background-color: $color-blue;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $color-blue-hover;
+  }
+}
+
+.mobileControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  @include respond-min($bp-lg) {
+    display: none;
+  }
+}
+
+.mobileCta {
+  border: 0;
+  border-radius: $radius-md;
+  background-color: $color-blue;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.mobileToggle {
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.5rem;
+  color: $color-ink;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.mobileDrawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3.5rem;
+  z-index: $z-modal;
+  border-radius: $radius-lg;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(11, 27, 63, 0.25);
+
+  @include respond-min($bp-lg) {
+    display: none;
+  }
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobileLink {
+  border-radius: $radius-md;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $color-ink;
+
+  &:hover {
+    background-color: $color-card;
+  }
+}
