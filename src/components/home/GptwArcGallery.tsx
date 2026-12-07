@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { GPTW_BADGES, GPTW_GALLERY_PHOTOS } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
-import styles from "./gptwArcGallery.module.scss";
+import styles from "./GptwArcGallery.module.scss";
 
 const BADGE_DELAYS = [styles.bd0, styles.bd1, styles.bd2];
 

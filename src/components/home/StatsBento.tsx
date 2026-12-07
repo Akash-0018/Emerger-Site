@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Layers, Star, Users } from "lucide-react";
-import styles from "./statsBento.module.scss";
+import styles from "./StatsBento.module.scss";
 
 const AVATARS = [
   { label: "A", cls: styles.av0 },

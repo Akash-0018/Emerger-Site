@@ -2,7 +2,7 @@
 
 import { PARTNERS } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
-import styles from "./partnerEcosystem.module.scss";
+import styles from "./PartnerEcosystem.module.scss";
 
 const PARTNER_DELAYS = [styles.pd0, styles.pd1, styles.pd2, styles.pd3];
 

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Building2, Box, HeartPulse } from "lucide-react";
 import { TESTIMONIALS, type TestimonialItem } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
-import styles from "./testimonialsSection.module.scss";
+import styles from "./TestimonialsSection.module.scss";
 
 const TILT_CLASSES: Record<TestimonialItem["tilt"], string> = {
   left: styles.tiltLeft,

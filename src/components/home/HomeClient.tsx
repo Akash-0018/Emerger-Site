@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { AppLayout } from "@/app/AppLayout";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { StatsBento } from "@/components/sections/StatsBento";
-import { ServicesBento } from "@/components/sections/ServicesBento";
-import { PresenceMap } from "@/components/sections/PresenceMap";
-import { GptwArcGallery } from "@/components/sections/GptwArcGallery";
-import { PartnerEcosystem } from "@/components/sections/PartnerEcosystem";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { BottomCtaBanner } from "@/components/sections/BottomCtaBanner";
+import { HeroSection } from "@/components/home/HeroSection";
+import { StatsBento } from "@/components/home/StatsBento";
+import { ServicesBento } from "@/components/home/ServicesBento";
+import { PresenceMap } from "@/components/home/PresenceMap";
+import { GptwArcGallery } from "@/components/home/GptwArcGallery";
+import { PartnerEcosystem } from "@/components/home/PartnerEcosystem";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { BottomCtaBanner } from "@/components/common/BottomCtaBanner";
 import { Footer } from "@/components/layout/Footer";
-import { ContactModal } from "@/components/ui/ContactModal";
+import { ContactModal } from "@/components/common/ContactModal";
 import styles from "@/app/home.module.scss";
 
 export function HomeClient() {

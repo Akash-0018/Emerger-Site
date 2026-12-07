@@ -46,6 +46,7 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Data & Intelligence Engineering",
     items: [
+      { title: "Data Strategy", href: "/services/data-strategy" },
       { title: "Data Foundations", href: "/services/data-foundations" },
       { title: "Data Modernization", href: "/services/data-modernization" },
       { title: "Data Operations", href: "/services/data-operations" },
@@ -150,7 +151,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Data & Intelligence Engineering",
     icon: "database",
     wide: true,
-    href: "/services/data-foundations",
+    href: "/services/data-strategy",
   },
   {
     num: "02",

@@ -1,26 +1,41 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ServiceDetailView } from "@/components/services/ServiceDetailView";
-import {
-  ALL_SERVICE_SLUGS,
-  SERVICES_DETAIL_MAP,
-} from "@/data/servicesData";
-import { ServiceSlug } from "@/types/enums";
+import { ServiceDetailClient } from "@/components/services/ServiceDetailClient";
+import { getAllServiceSlugs, getServiceBySlug } from "@/data/servicesData";
 
-export function generateStaticParams() {
-  return ALL_SERVICE_SLUGS.map((slug) => ({ slug }));
+interface ServicePageProps {
+  params: Promise<{ slug: string }>;
 }
 
-export default async function ServicePage({
+export function generateStaticParams() {
+  return getAllServiceSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = SERVICES_DETAIL_MAP[slug as ServiceSlug];
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    return {
+      title: "Service Not Found | Emergere Technologies",
+    };
+  }
+
+  return {
+    title: `${service.badge} | Emergere Technologies`,
+    description: service.description,
+  };
+}
+
+export default async function ServiceDetailPage({ params }: ServicePageProps) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
 
   if (!service) {
     notFound();
   }
 
-  return <ServiceDetailView service={service} />;
+  return <ServiceDetailClient service={service} />;
 }

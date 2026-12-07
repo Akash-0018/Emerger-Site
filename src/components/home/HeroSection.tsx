@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Cloud, Cpu, Database } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { ANIMATION_TIMING } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import styles from "./heroSection.module.scss";
+import styles from "./HeroSection.module.scss";
 
 interface HeroSectionProps {
   onOpenContact: () => void;
+}
+
+interface CursorPosition {
+  x: number;
+  y: number;
 }
 
 export function HeroSection({ onOpenContact }: HeroSectionProps) {
@@ -28,7 +34,7 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
   const [aiWidth, setAiWidth] = useState(0);
 
   const [heroReady, setHeroReady] = useState(false);
-  const [cursorPos, setCursorPos] = useState({ x: 385, y: 120 });
+  const [cursorPos, setCursorPos] = useState<CursorPosition>({ x: 385, y: 120 });
   const [cursorClicking, setCursorClicking] = useState(false);
   const [activeCardIdx, setActiveCardIdx] = useState<number | null>(null);
   const userInteractingRef = useRef(false);
@@ -203,8 +209,8 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
 
     const cardListeners: Array<() => void> = [];
     pcRefs.current.forEach((pc) => {
-      const card = pc?.querySelector(`.${styles.card}`) as HTMLElement | null;
-      if (!card) return;
+      const card = pc?.querySelector(`.${styles.card}`);
+      if (!(card instanceof HTMLElement)) return;
 
       const onMove = (e: PointerEvent) => {
         if (rm) return;
@@ -310,9 +316,9 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
                 </span>
               </button>
 
-              <a href={ROUTES.COMPANY} className={styles.secondaryBtn}>
+              <Link href={ROUTES.COMPANY} className={styles.secondaryBtn}>
                 More About Us
-              </a>
+              </Link>
             </div>
           </div>
 
