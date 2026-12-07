@@ -99,7 +99,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         </Link>
 
         <Link href={ROUTES.COMPANY} className={styles.navLink}>
-          Company
+          About Us
         </Link>
 
         <div
