@@ -1,0 +1,706 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.pageRoot {
+  min-height: 100vh;
+  background-color: $color-bg;
+}
+
+/* ---------- Hero ---------- */
+.heroOuter {
+  padding: 0.75rem 0.75rem 0;
+
+  @include respond-min($bp-sm) {
+    padding: 1.25rem 1.25rem 0;
+  }
+}
+
+.hero {
+  position: relative;
+  margin: 0 auto;
+  max-width: $container-max;
+  overflow: visible;
+  border-radius: $radius-3xl;
+  border: 1px solid $color-line;
+  background: linear-gradient(180deg, #f2f9fb 0%, #e1edf7 100%);
+  padding: 1.25rem 1.25rem 3.5rem;
+
+  @include respond-min($bp-sm) {
+    padding: 1.25rem 2.5rem 3.5rem;
+  }
+}
+
+.heroGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.revealItem {
+  @include reveal-base;
+}
+
+.hiddenUp {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.visibleUp {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay100 {
+  transition-delay: 100ms;
+}
+
+.delay200 {
+  transition-delay: 200ms;
+}
+
+.eyebrowPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 0.5rem 1rem;
+  font-family: $font-mono;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: $color-ink;
+  box-shadow: 0 6px 18px -10px rgba(20, 81, 245, 0.25);
+
+  i {
+    height: 1rem;
+    width: 3px;
+    border-radius: 2px;
+    background-color: $color-blue;
+  }
+}
+
+.heroHeadline {
+  margin: 1.25rem 0 0;
+  white-space: pre-line;
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.75rem;
+  }
+}
+
+.heroHeadlineBlue {
+  color: $color-blue;
+}
+
+.heroLead {
+  margin: 1.25rem 0 0;
+  max-width: 520px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: $color-muted-hero;
+}
+
+.heroMediaCard {
+  @include card-float-glow;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 4px solid #ffffff;
+  background-color: #030b30;
+  box-shadow: 0 24px 50px -18px rgba(10, 47, 168, 0.45);
+}
+
+.heroMediaImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ---------- Capabilities Section (Static 3-Grid) ---------- */
+.capSection {
+  padding: 4.5rem 0;
+}
+
+.capInner {
+  @include container(1160px);
+}
+
+.capHeader {
+  @include reveal-base;
+  text-align: center;
+}
+
+.capHeading {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.375rem;
+  }
+}
+
+.capWordAccent {
+  position: relative;
+  display: inline-block;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -8px;
+    height: 4px;
+    width: 1.25rem;
+    border-radius: $radius-pill;
+    background-color: $color-blue;
+  }
+}
+
+.capWordBlue {
+  color: $color-blue;
+}
+
+.capGrid {
+  margin-top: 2.75rem;
+  display: grid;
+  gap: 1.5rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.capCard {
+  @include card-float-glow;
+  @include reveal-base;
+  position: relative;
+  display: flex;
+  min-height: 350px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 38%, #e2eeff 100%);
+  padding: 2.5rem 2rem 1.75rem;
+  box-shadow: 0 12px 32px -22px rgba(20, 81, 245, 0.2);
+
+  &:hover {
+    border-color: rgba(143, 178, 255, 0.55);
+
+    .capWatermark {
+      color: rgba(20, 81, 245, 0.65);
+    }
+    .capArrow {
+      background-color: $color-blue;
+      color: #ffffff;
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.cd0 { transition-delay: 0ms; }
+.cd1 { transition-delay: 100ms; }
+.cd2 { transition-delay: 200ms; }
+
+.capWatermark {
+  pointer-events: none;
+  position: absolute;
+  left: 1.5rem;
+  top: 0.75rem;
+  font-size: 6.75rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -5px;
+  color: rgba(165, 200, 252, 0.55);
+  mask-image: linear-gradient(180deg, #000 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent 100%);
+  user-select: none;
+  transition: color 0.35s ease;
+}
+
+.capBody {
+  position: relative;
+  z-index: $z-elevated;
+  margin-top: 3.75rem;
+}
+
+.capTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $color-ink;
+}
+
+.capDesc {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: $color-muted-hero;
+}
+
+.capFooter {
+  position: relative;
+  z-index: $z-elevated;
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.capArrow {
+  @include flex-center;
+  height: 2.375rem;
+  width: 2.375rem;
+  cursor: pointer;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: #ffffff;
+  color: $color-blue;
+  box-shadow: 0 4px 12px -4px rgba(20, 81, 245, 0.22);
+  transition: all 0.25s ease;
+}
+
+/* ---------- Capabilities Scroll Carousel (Services 12 & 13) ---------- */
+.carouselTrack {
+  position: relative;
+  height: 210vh;
+}
+
+.carouselStage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  min-height: 620px;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background-color: $color-bg;
+  padding: 3rem 0;
+}
+
+.carouselWrap {
+  position: relative;
+  margin: 1.75rem auto 0;
+  width: 100%;
+  max-width: 1160px;
+  padding: 0 1.25rem;
+}
+
+.carouselViewport {
+  overflow: hidden;
+  padding: 1rem 0 2rem;
+}
+
+.carouselRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 1.5rem;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+
+  @include respond-min($bp-md) {
+    grid-auto-columns: calc((100% - 3rem) / 3);
+  }
+}
+
+.carouselRailGrabbing {
+  cursor: grabbing;
+}
+
+.carouselCard {
+  @extend .capCard;
+  width: 100%;
+}
+
+.carouselHint {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  font-size: 13px;
+  color: $color-muted;
+}
+
+.progTrack {
+  height: 3px;
+  width: 90px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: $color-line;
+}
+
+.progFill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: $color-blue;
+}
+
+/* ---------- ERP Platforms Strip (Service 12) ---------- */
+.erpSection {
+  @include container(1100px);
+  padding-top: 1rem;
+  padding-bottom: 4rem;
+}
+
+.erpIntro {
+  @include reveal-base;
+  margin: 0 auto;
+  max-width: 720px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: $color-muted-hero;
+
+  @include respond-min($bp-sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.erpBlueStart {
+  position: relative;
+  font-weight: 700;
+  color: $color-blue;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -8px;
+    height: 4px;
+    width: 1.25rem;
+    border-radius: $radius-pill;
+    background-color: $color-blue;
+  }
+}
+
+.erpDarkMid {
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.erpGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.25rem;
+
+  @include respond-min($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.erpCard {
+  @include card-float-glow;
+  @include reveal-base;
+  @include flex-center;
+  height: 104px;
+  border-radius: $radius-lg;
+  border: 1px solid #e3ecfc;
+  background-color: $color-bg;
+  padding: 0 1.5rem;
+  box-shadow: 0 8px 24px -16px rgba(20, 81, 245, 0.18);
+}
+
+.ed0 { transition-delay: 0ms; }
+.ed1 { transition-delay: 80ms; }
+.ed2 { transition-delay: 160ms; }
+.ed3 { transition-delay: 240ms; }
+
+.erpLogo {
+  height: 2.5rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Service Dark-Blue CTA Banner ---------- */
+.ctaSection {
+  @include container($container-max);
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.ctaBanner {
+  @include reveal-base;
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  background: radial-gradient(
+    circle at 75% 50%,
+    #1445c4 0%,
+    #071b6b 48%,
+    #04124d 100%
+  );
+  padding: 3rem 1.75rem;
+  color: #ffffff;
+  box-shadow: 0 28px 60px -20px rgba(4, 18, 77, 0.65);
+
+  @include respond-min($bp-sm) {
+    padding: 4rem 3.5rem;
+  }
+}
+
+.ctaGrid {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.ctaEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: $radius-pill;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.375rem 1rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #d3e3ff;
+
+  i {
+    height: 0.75rem;
+    width: 2px;
+    background-color: $color-sky;
+  }
+}
+
+.ctaHeading {
+  margin: 1.5rem 0 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -1.2px;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.625rem;
+  }
+
+  span {
+    color: #8cb4ff;
+  }
+}
+
+.ctaBtn {
+  margin-top: 2rem;
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.75rem;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: #2b6bff;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: #1e5cf0;
+
+    .ctaBtnIcon {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.ctaBtnIcon {
+  @include flex-center;
+  height: 2rem;
+  width: 2rem;
+  border-radius: $radius-pill;
+  background-color: #ffffff;
+  color: $color-blue;
+  transition: transform 0.2s ease;
+}
+
+.orbitStage {
+  position: relative;
+  margin: 0 auto;
+  height: 280px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.ring1,
+.ring2,
+.ring3 {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: $radius-pill;
+}
+
+.ring1 {
+  height: 140px;
+  width: 140px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ring2 {
+  height: 230px;
+  width: 230px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ring3 {
+  height: 330px;
+  width: 330px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.orbitDots {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 230px;
+  width: 230px;
+  margin-left: -115px;
+  margin-top: -115px;
+  animation: orbit-spin 28s linear infinite;
+}
+
+.dotTop {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: $radius-pill;
+  background-color: #ffffff;
+}
+
+.dotRight {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 4px;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: $radius-pill;
+  background-color: $color-green-bright;
+}
+
+.dotLeft {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: $radius-pill;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.centerNode {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: $z-elevated;
+  @include flex-center;
+  height: 4rem;
+  width: 4rem;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: #ffffff;
+  color: $color-blue;
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.18);
+  }
+}
+
+.domainPill {
+  @include card-float-glow-dark;
+  @include reveal-base;
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 0.625rem 1rem;
+  text-align: left;
+  backdrop-filter: blur(12px);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.pillPos0 { left: 4%; top: 6%; transition-delay: 120ms; }
+.pillPos1 { right: 2%; top: 22%; transition-delay: 200ms; }
+.pillPos2 { left: 6%; bottom: 14%; transition-delay: 280ms; }
+.pillPos3 { right: 4%; bottom: 4%; transition-delay: 360ms; }
+
+.pillHidden {
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+}
+
+.pillVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pillIcon {
+  @include flex-center;
+  height: 2rem;
+  width: 2rem;
+  border-radius: $radius-sm;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.pillTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.pillSub {
+  font-size: 10px;
+  color: #bcd6ff;
+}

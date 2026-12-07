@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Play } from "lucide-react";
 import { FOOTER_OFFICES, NAV_INDUSTRIES } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
@@ -8,12 +9,12 @@ import { ROUTES } from "@/lib/routes";
 import styles from "./footer.module.scss";
 
 const FOOTER_SERVICES = [
-  "Data Engineering",
-  "Advanced Analytics",
-  "Application Engineering",
-  "ERP Services",
-  "Cloud & Managed Services",
-  "Talent Augmentation",
+  { label: "Data Engineering", href: "/services/data-foundations" },
+  { label: "Advanced Analytics", href: "/services/decision-intelligence" },
+  { label: "Application Engineering", href: "/services/application-engineering" },
+  { label: "ERP Services", href: "/services/erp-services" },
+  { label: "Cloud & Managed Services", href: "/services/cloud-platform-services" },
+  { label: "Talent Augmentation", href: "/services/technology-staffing" },
 ];
 
 const DELAY_CLASSES = [styles.delay0, styles.delay1, styles.delay2];
@@ -120,11 +121,11 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <h3 className={styles.colTitle}>Services</h3>
             <ul className={styles.colList}>
               {FOOTER_SERVICES.map((item) => (
-                <li key={item}>
-                  <a href={ROUTES.SERVICES} className={styles.colLink}>
+                <li key={item.label}>
+                  <Link href={item.href} className={styles.colLink}>
                     <Play className={styles.colBullet} />
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>

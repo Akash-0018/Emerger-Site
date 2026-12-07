@@ -39,56 +39,56 @@ export const NAV_SERVICES = [
 
 export interface MegaMenuCategory {
   title: string;
-  items: { title: string }[];
+  items: { title: string; href?: string }[];
 }
 
 export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Data & Intelligence Engineering",
     items: [
-      { title: "Data Platform Modernization" },
-      { title: "Data Pipelines & ETL/ELT" },
-      { title: "Data Governance & Quality" },
+      { title: "Data Foundations", href: "/services/data-foundations" },
+      { title: "Data Modernization", href: "/services/data-modernization" },
+      { title: "Data Operations", href: "/services/data-operations" },
     ],
   },
   {
     title: "Advanced Analytics",
     items: [
-      { title: "Decision Intelligence" },
-      { title: "Data Science" },
-      { title: "Generative AI (Gen AI)" },
+      { title: "Decision Intelligence", href: "/services/decision-intelligence" },
+      { title: "Data Science", href: "/services/decision-intelligence" },
+      { title: "Generative AI (Gen AI)", href: "/services/gen-ai" },
     ],
   },
   {
     title: "Cloud & Managed Services",
     items: [
-      { title: "Cloud Migration & Architecture" },
-      { title: "DevOps & Automation" },
-      { title: "24/7 Managed Operations" },
+      { title: "Cloud Platform Services", href: "/services/cloud-platform-services" },
+      { title: "Cloud Security & Governance", href: "/services/cloud-security-governance" },
+      { title: "Infrastructure Services", href: "/services/infrastructure-services" },
     ],
   },
   {
     title: "Application Engineering",
     items: [
-      { title: "Custom Web & Mobile Apps" },
-      { title: "API & Microservices" },
-      { title: "Legacy Modernization" },
+      { title: "Application Engineering", href: "/services/application-engineering" },
+      { title: "Low-Code Development", href: "/services/application-engineering" },
+      { title: "AI-led SDLC", href: "/services/application-engineering" },
     ],
   },
   {
     title: "Enterprise Resource Planning",
     items: [
-      { title: "SAP & Oracle Solutions" },
-      { title: "ERP Integration & Rollout" },
-      { title: "Process Optimization" },
+      { title: "ERP Implementation", href: "/services/erp-services" },
+      { title: "ERP Customization & Integration", href: "/services/erp-services" },
+      { title: "ERP Migration & Upgrades", href: "/services/erp-services" },
     ],
   },
   {
     title: "Technology Staffing",
     items: [
-      { title: "Dedicated Engineering Teams" },
-      { title: "Specialized AI & Data Talent" },
-      { title: "Staff Augmentation" },
+      { title: "AI and Data Talent", href: "/services/technology-staffing" },
+      { title: "Cloud, DevOps & Security", href: "/services/technology-staffing" },
+      { title: "Flexible Hiring Models", href: "/services/technology-staffing" },
     ],
   },
 ];
@@ -150,38 +150,38 @@ export const SERVICES: ServiceItem[] = [
     title: "Data & Intelligence Engineering",
     icon: "database",
     wide: true,
-    href: "#contact",
+    href: "/services/data-foundations",
   },
   {
     num: "02",
     title: "Advanced Analytics",
     icon: "analytics",
-    href: "#contact",
+    href: "/services/decision-intelligence",
   },
   {
     num: "03",
     title: "Cloud & Managed Services",
     icon: "cloud",
-    href: "#contact",
+    href: "/services/cloud-platform-services",
   },
   {
     num: "04",
     title: "Application Engineering",
     icon: "code",
-    href: "#contact",
+    href: "/services/application-engineering",
   },
   {
     num: "05",
     title: "Enterprise Resource Planning (ERP)",
     icon: "erp",
-    href: "#contact",
+    href: "/services/erp-services",
   },
   {
     num: "06",
     title: "Technology Staffing",
     icon: "staffing",
     wide: true,
-    href: "#contact",
+    href: "/services/technology-staffing",
   },
 ];
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ArrowUpRight,
   BarChart3,
@@ -64,10 +65,9 @@ export function ServicesBento({ onOpenContact }: { onOpenContact: () => void }) 
 
         <div className={styles.grid}>
           {SERVICES.map((service, idx) => (
-            <button
+            <Link
               key={service.num}
-              type="button"
-              onClick={onOpenContact}
+              href={service.href}
               className={`${styles.card} ${
                 service.wide ? styles.cardWide : ""
               } ${visible ? `${styles.cardVisible} ${CARD_DELAYS[idx]}` : styles.cardHidden}`}
@@ -108,7 +108,7 @@ export function ServicesBento({ onOpenContact }: { onOpenContact: () => void }) 
                   </div>
                 )}
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </div>

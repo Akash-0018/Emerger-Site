@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Building2,
@@ -32,22 +33,22 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
   return (
     <header className={styles.header}>
-      <a href="#top" className={styles.brandLink}>
+      <Link href={ROUTES.HOME} className={styles.brandLink}>
         <img
           src="/media/emergere-logo.png"
           alt="Emergere Technologies — Technology Onwards and Upwards"
           className={styles.brandLogo}
         />
-      </a>
+      </Link>
 
       <nav
         aria-label="Primary Navigation"
         className={styles.desktopNav}
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <a href="#top" aria-label="Home" className={styles.homeBtn}>
+        <Link href={ROUTES.HOME} aria-label="Home" className={styles.homeBtn}>
           <Home size={16} />
-        </a>
+        </Link>
 
         <a href={ROUTES.COMPANY} className={styles.navLink}>
           Company
@@ -98,9 +99,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
                   <div className={styles.subGrid}>
                     {activeCategory.items.map((sub) => (
-                      <a
+                      <Link
                         key={sub.title}
-                        href={ROUTES.SERVICES}
+                        href={sub.href ?? ROUTES.SERVICES}
                         onClick={() => setOpenMenu(null)}
                         className={styles.subLink}
                       >
@@ -108,7 +109,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           <LineChart size={20} />
                         </div>
                         <span className={styles.subTitle}>{sub.title}</span>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>

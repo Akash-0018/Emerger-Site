@@ -1,36 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Cloud, Cpu, Database, GitFork } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { InteractiveOrbitStage } from "@/components/common/InteractiveOrbitStage";
 import { useReveal } from "@/hooks/useReveal";
 import { ROUTES } from "@/lib/routes";
 import styles from "./bottomCtaBanner.module.scss";
-
-const ORBITAL_PILLS = [
-  {
-    title: "Data",
-    subtitle: "Engineering",
-    icon: Database,
-    posCls: styles.pillPos0,
-  },
-  {
-    title: "Cloud",
-    subtitle: "Managed Services",
-    icon: Cloud,
-    posCls: styles.pillPos1,
-  },
-  {
-    title: "AI",
-    subtitle: "Analytics",
-    icon: Cpu,
-    posCls: styles.pillPos2,
-  },
-  {
-    title: "ERP",
-    subtitle: "Planning",
-    icon: GitFork,
-    posCls: styles.pillPos3,
-  },
-];
 
 export function BottomCtaBanner({
   onOpenContact,
@@ -81,48 +55,11 @@ export function BottomCtaBanner({
             </div>
           </div>
 
-          <div className={styles.orbitStage}>
-            <div className={styles.ring1} />
-            <div className={styles.ring2} />
-            <div className={styles.ring3} />
-
-            <div className={styles.orbitDots}>
-              <span className={styles.dotTop} />
-              <span className={styles.dotRight} />
-              <span className={styles.dotLeft} />
-            </div>
-
-            <button
-              type="button"
-              onClick={onOpenContact}
-              aria-label="Start a conversation"
-              className={styles.centerNode}
-            >
-              <ArrowUpRight size={24} />
-            </button>
-
-            {ORBITAL_PILLS.map((pill) => {
-              const Icon = pill.icon;
-              return (
-                <button
-                  type="button"
-                  onClick={onOpenContact}
-                  key={pill.title}
-                  className={`${styles.domainPill} ${pill.posCls} ${
-                    visible ? styles.pillVisible : styles.pillHidden
-                  }`}
-                >
-                  <div className={styles.pillIcon}>
-                    <Icon size={16} />
-                  </div>
-                  <div className={styles.pillText}>
-                    <div className={styles.pillTitle}>{pill.title}</div>
-                    <div className={styles.pillSub}>{pill.subtitle}</div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          <InteractiveOrbitStage
+            visible={visible}
+            onCenterClick={onOpenContact}
+            variant="arrow"
+          />
         </div>
       </div>
     </section>
