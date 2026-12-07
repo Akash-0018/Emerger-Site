@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight, Cloud, Cpu, Database, GitFork } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 import { ROUTES } from "@/lib/routes";
-import styles from "./bottomCtaBanner.module.scss";
+import styles from "./BottomCtaBanner.module.scss";
 
 const ORBITAL_PILLS = [
   {
@@ -32,11 +33,25 @@ const ORBITAL_PILLS = [
   },
 ];
 
+interface BottomCtaBannerProps {
+  onOpenContact: () => void;
+  eyebrow?: string;
+  headingPrefix?: string;
+  headingHighlight?: string;
+  lead?: string | null;
+  ctaLabel?: string;
+  showSecondaryCta?: boolean;
+}
+
 export function BottomCtaBanner({
   onOpenContact,
-}: {
-  onOpenContact: () => void;
-}) {
+  eyebrow = "let’s build what’s next",
+  headingPrefix,
+  headingHighlight,
+  lead = "Across Data, AI, Analytics, Cloud, ERP and Digital Modernization.",
+  ctaLabel = "Let’s Talk",
+  showSecondaryCta = true,
+}: BottomCtaBannerProps) {
   const { ref, visible } = useReveal<HTMLElement>(0.18);
 
   return (
@@ -50,18 +65,24 @@ export function BottomCtaBanner({
           <div className={styles.leftCol}>
             <span className={styles.eyebrow}>
               <i />
-              let’s build what’s next
+              {eyebrow}
             </span>
 
             <h2 className={styles.heading}>
-              Your Next Chapter of
-              <br />
-              Innovation <span>Starts Here.</span>
+              {headingPrefix ? (
+                <>
+                  {headingPrefix} <span>{headingHighlight}</span>
+                </>
+              ) : (
+                <>
+                  Your Next Chapter of
+                  <br />
+                  Innovation <span>Starts Here.</span>
+                </>
+              )}
             </h2>
 
-            <p className={styles.lead}>
-              Across Data, AI, Analytics, Cloud, ERP and Digital Modernization.
-            </p>
+            {lead && <p className={styles.lead}>{lead}</p>}
 
             <div className={styles.ctaRow}>
               <button
@@ -69,15 +90,17 @@ export function BottomCtaBanner({
                 onClick={onOpenContact}
                 className={styles.primaryBtn}
               >
-                Let’s Talk
+                {ctaLabel}
                 <span className={styles.primaryIcon}>
                   <ArrowUpRight size={16} />
                 </span>
               </button>
 
-              <a href={ROUTES.COMPANY} className={styles.secondaryBtn}>
-                More About Us
-              </a>
+              {showSecondaryCta && (
+                <Link href={ROUTES.COMPANY} className={styles.secondaryBtn}>
+                  More About Us
+                </Link>
+              )}
             </div>
           </div>
 

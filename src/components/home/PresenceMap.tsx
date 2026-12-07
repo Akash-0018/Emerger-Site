@@ -1,11 +1,36 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import { PRESENCE_LOCATIONS } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 import { ANIMATION_TIMING } from "@/lib/constants";
-import styles from "./presenceMap.module.scss";
+import styles from "./PresenceMap.module.scss";
+
+interface TweenState {
+  fx: number;
+  tx: number;
+  fy: number;
+  ty: number;
+  t0: number;
+  d: number;
+}
+
+interface PresenceMapState {
+  active: number;
+  shown: boolean;
+  dwell: number;
+  userPaused: boolean;
+  hover: boolean;
+  lit: number;
+  sv: number;
+  camX: number;
+  camY: number;
+  pxv: number;
+  tw: TweenState | null;
+  isVisible: boolean;
+}
 
 const ROWS: number[][] = [
   [5,21,22,23,24,25,26,30,31,33,34,35,36,37,38,39,48,49,50,51,52,53,54,55,56,57,58,59,60,80,81,92,93,98,99,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132],
@@ -102,7 +127,7 @@ export function PresenceMap({ onOpenContact }: { onOpenContact: () => void }) {
   const [userPaused, setUserPaused] = useState(false);
   const [localTime, setLocalTime] = useState("");
 
-  const stateRef = useRef({
+  const stateRef = useRef<PresenceMapState>({
     active: 0,
     shown: false,
     dwell: 0,
@@ -113,14 +138,7 @@ export function PresenceMap({ onOpenContact }: { onOpenContact: () => void }) {
     camX: PRESENCE_LOCATIONS[0].x - 45,
     camY: PRESENCE_LOCATIONS[0].y,
     pxv: PRESENCE_LOCATIONS[0].x - 45,
-    tw: null as null | {
-      fx: number;
-      tx: number;
-      fy: number;
-      ty: number;
-      t0: number;
-      d: number;
-    },
+    tw: null,
     isVisible: true,
   });
 
@@ -525,7 +543,7 @@ export function PresenceMap({ onOpenContact }: { onOpenContact: () => void }) {
 
                 <div className={styles.actions}>
                   {currentLoc.q && (
-                    <a
+                    <Link
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                         currentLoc.q
                       )}`}
@@ -534,7 +552,7 @@ export function PresenceMap({ onOpenContact }: { onOpenContact: () => void }) {
                       className={styles.dirBtn}
                     >
                       Directions ↗
-                    </a>
+                    </Link>
                   )}
                   <button
                     type="button"

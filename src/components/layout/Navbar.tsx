@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Building2,
@@ -13,13 +15,15 @@ import {
 } from "lucide-react";
 import { INDUSTRIES_MEGA_MENU, SERVICES_MEGA_MENU } from "@/data/siteData";
 import { ROUTES } from "@/lib/routes";
-import styles from "./navbar.module.scss";
+import styles from "./Navbar.module.scss";
 
 interface NavbarProps {
   onOpenContact: () => void;
 }
 
 export function Navbar({ onOpenContact }: NavbarProps) {
+  const pathname = usePathname();
+  const isServicesRoute = pathname.startsWith("/services");
   const [openMenu, setOpenMenu] = useState<"services" | "industries" | null>(
     null
   );
@@ -32,26 +36,26 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
   return (
     <header className={styles.header}>
-      <a href="#top" className={styles.brandLink}>
+      <Link href={ROUTES.HOME} className={styles.brandLink}>
         <img
           src="/media/emergere-logo.png"
           alt="Emergere Technologies — Technology Onwards and Upwards"
           className={styles.brandLogo}
         />
-      </a>
+      </Link>
 
       <nav
         aria-label="Primary Navigation"
         className={styles.desktopNav}
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <a href="#top" aria-label="Home" className={styles.homeBtn}>
+        <Link href={ROUTES.HOME} aria-label="Home" className={styles.homeBtn}>
           <Home size={16} />
-        </a>
+        </Link>
 
-        <a href={ROUTES.COMPANY} className={styles.navLink}>
+        <Link href={ROUTES.COMPANY} className={styles.navLink}>
           Company
-        </a>
+        </Link>
 
         <div
           className={styles.megaWrap}
@@ -63,7 +67,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               setOpenMenu(openMenu === "services" ? null : "services")
             }
             className={`${styles.dropdownBtn} ${
-              openMenu === "services" ? styles.dropdownBtnActive : ""
+              openMenu === "services" || isServicesRoute
+                ? styles.dropdownBtnActive
+                : ""
             }`}
           >
             Services <ChevronDown className={styles.chevron} />
@@ -98,9 +104,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
                   <div className={styles.subGrid}>
                     {activeCategory.items.map((sub) => (
-                      <a
+                      <Link
                         key={sub.title}
-                        href={ROUTES.SERVICES}
+                        href={sub.href ?? ROUTES.SERVICES}
                         onClick={() => setOpenMenu(null)}
                         className={styles.subLink}
                       >
@@ -108,7 +114,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           <LineChart size={20} />
                         </div>
                         <span className={styles.subTitle}>{sub.title}</span>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -162,7 +168,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
                   <div className={styles.subGrid}>
                     {activeIndustry.items.map((sub) => (
-                      <a
+                      <Link
                         key={sub.title}
                         href={ROUTES.TESTIMONIALS}
                         onClick={() => setOpenMenu(null)}
@@ -172,7 +178,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           <Building2 size={20} />
                         </div>
                         <span className={styles.subTitle}>{sub.title}</span>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -181,13 +187,13 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           )}
         </div>
 
-        <a href={ROUTES.PARTNERS} className={styles.navLink}>
+        <Link href={ROUTES.PARTNERS} className={styles.navLink}>
           Perspectives
-        </a>
+        </Link>
 
-        <a href={ROUTES.CULTURE} className={styles.navLink}>
+        <Link href={ROUTES.CULTURE} className={styles.navLink}>
           Careers
-        </a>
+        </Link>
 
         <button type="button" onClick={onOpenContact} className={styles.ctaBtn}>
           Get in Touch <ArrowUpRight size={16} />
@@ -222,14 +228,14 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               { label: "Perspectives", href: ROUTES.PARTNERS },
               { label: "Careers", href: ROUTES.CULTURE },
             ].map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className={styles.mobileLink}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

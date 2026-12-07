@@ -39,13 +39,14 @@ export const NAV_SERVICES = [
 
 export interface MegaMenuCategory {
   title: string;
-  items: { title: string }[];
+  items: { title: string; href?: string }[];
 }
 
 export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Data & Intelligence Engineering",
     items: [
+      { title: "Data Strategy", href: "/services/data-strategy" },
       { title: "Data Platform Modernization" },
       { title: "Data Pipelines & ETL/ELT" },
       { title: "Data Governance & Quality" },
@@ -150,7 +151,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Data & Intelligence Engineering",
     icon: "database",
     wide: true,
-    href: "#contact",
+    href: "/services/data-strategy",
   },
   {
     num: "02",

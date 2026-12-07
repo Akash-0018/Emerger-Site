@@ -5,7 +5,7 @@ import { CheckCircle2, X } from "lucide-react";
 import { NAV_SERVICES } from "@/data/siteData";
 import { submitContactInquiry } from "@/services/contact.service";
 import { getErrorMessage } from "@/utils/errorUtils";
-import styles from "./contactModal.module.scss";
+import styles from "./ContactModal.module.scss";
 
 interface ContactModalProps {
   open: boolean;

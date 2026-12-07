@@ -1,0 +1,278 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.pageRoot {
+  min-height: 100vh;
+  background-color: $color-bg;
+  color: $color-ink;
+}
+
+.navContainer {
+  @include container($container-wide);
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.heroSection {
+  @include container($container-wide);
+  padding-top: 0.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.heroCard {
+  border-radius: $radius-2xl;
+  border: 1px solid rgba(217, 228, 251, 0.85);
+  background: linear-gradient(155deg, #ffffff 0%, #f1f6ff 58%, #dceaff 100%);
+  padding: 2rem 1.5rem;
+  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.22);
+
+  @include respond-min($bp-md) {
+    padding: 3rem 3.25rem;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+  box-shadow: 0 6px 18px -10px rgba(20, 81, 245, 0.25);
+}
+
+.badgeBar {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.95rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heroHeading {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.5rem;
+  }
+
+  @include respond-min($bp-lg) {
+    font-size: 2.75rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.heroDesc {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  color: $color-muted;
+
+  @include respond-min($bp-md) {
+    font-size: 1rem;
+  }
+}
+
+.heroVisualWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  background-color: $color-navy;
+  box-shadow: 0 24px 48px -18px rgba(5, 12, 43, 0.45);
+  aspect-ratio: 16 / 10;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.valueSection {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+
+  @include respond-min($bp-md) {
+    padding-top: 3.5rem;
+    padding-bottom: 4rem;
+  }
+}
+
+.valueInner {
+  @include container($container-wide);
+}
+
+.valueHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  @include reveal-base;
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.revealHidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+.valueHeading {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.375rem;
+  }
+}
+
+.headingBlueWithBar {
+  position: relative;
+  display: inline-block;
+  color: $color-blue;
+}
+
+.headingTopBar {
+  position: absolute;
+  top: -0.45rem;
+  left: 0;
+  width: 1.65rem;
+  height: 3px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.valueGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.valueCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  border: 1px solid rgba(217, 228, 251, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 45%, #deebff 100%);
+  padding: 2.25rem 1.75rem 1.5rem;
+  min-height: 21rem;
+  @include reveal-base;
+  @include card-float-glow;
+}
+
+.delay0 {
+  transition-delay: 0ms;
+}
+
+.delay1 {
+  transition-delay: 90ms;
+}
+
+.delay2 {
+  transition-delay: 180ms;
+}
+
+.pillarNum {
+  position: absolute;
+  top: 0.75rem;
+  left: 1.5rem;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(20, 81, 245, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.pillarBody {
+  position: relative;
+  z-index: $z-base;
+  margin-top: 2rem;
+}
+
+.pillarTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $color-ink;
+}
+
+.pillarDesc {
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: $color-muted;
+}
+
+.pillarFooter {
+  position: relative;
+  z-index: $z-base;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.75rem;
+}
+
+.pillarBtn {
+  @include flex-center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-pill;
+  border: 1px solid rgba(217, 228, 251, 0.9);
+  background-color: $color-bg;
+  color: $color-blue;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -8px rgba(20, 81, 245, 0.28);
+  transition: transform 0.25s $ease-executive,
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: $color-blue;
+    color: $color-bg;
+  }
+}

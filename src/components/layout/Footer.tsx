@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Play } from "lucide-react";
 import { FOOTER_OFFICES, NAV_INDUSTRIES } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 import { SITE_META } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import styles from "./footer.module.scss";
+import styles from "./Footer.module.scss";
 
 const FOOTER_SERVICES = [
   "Data Engineering",
@@ -63,18 +64,18 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
       <div className={styles.inner}>
         <div className={styles.topGrid}>
           <div>
-            <a href="#top">
+            <Link href="#top">
               <img
                 src="/media/emergere-logo.png"
                 alt="Emergere Technologies — Technology Onwards and Upwards"
                 className={styles.brandLogo}
               />
-            </a>
+            </Link>
             <p className={styles.brandDesc}>
               We architect intelligent data and application solutions while
               providing the expert technology talent you need to succeed.
             </p>
-            <a
+            <Link
               href={SITE_META.LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -82,7 +83,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
               className={styles.linkedinBtn}
             >
               in
-            </a>
+            </Link>
           </div>
 
           <div>
@@ -96,10 +97,10 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                 { label: "Careers", href: ROUTES.CULTURE },
               ].map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className={styles.colLink}>
+                  <Link href={item.href} className={styles.colLink}>
                     <Play className={styles.colBullet} />
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>
@@ -121,10 +122,10 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <ul className={styles.colList}>
               {FOOTER_SERVICES.map((item) => (
                 <li key={item}>
-                  <a href={ROUTES.SERVICES} className={styles.colLink}>
+                  <Link href={ROUTES.SERVICES} className={styles.colLink}>
                     <Play className={styles.colBullet} />
                     {item}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -136,10 +137,10 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <ul className={styles.colList}>
               {NAV_INDUSTRIES.map((item) => (
                 <li key={item}>
-                  <a href={ROUTES.TESTIMONIALS} className={styles.colLink}>
+                  <Link href={ROUTES.TESTIMONIALS} className={styles.colLink}>
                     <Play className={styles.colBullet} />
                     {item}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -148,7 +149,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
 
         <div ref={officeRef} className={styles.officeGrid}>
           {FOOTER_OFFICES.map((office, idx) => (
-            <a
+            <Link
               key={office.title}
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                 office.query
@@ -169,7 +170,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
               <span className={styles.officeArrow}>
                 <ArrowUpRight size={16} />
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
@@ -180,10 +181,10 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             © 2026 Emergere Technologies. All Rights Reserved.
           </p>
           <div className={styles.legalRight}>
-            <a href="#top" className={styles.privacyPill}>
+            <Link href="#top" className={styles.privacyPill}>
               <span className={styles.privacyDot} />
               Privacy Policy
-            </a>
+            </Link>
             <button
               type="button"
               onClick={scrollToTop}
