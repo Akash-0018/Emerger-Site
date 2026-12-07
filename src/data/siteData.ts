@@ -39,6 +39,8 @@ export const NAV_SERVICES = [
 
 export interface MegaMenuCategory {
   title: string;
+  href?: string;
+  description?: string;
   items: { title: string; href?: string }[];
 }
 
@@ -56,7 +58,7 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
     title: "Advanced Analytics",
     items: [
       { title: "Decision Intelligence", href: "/services/decision-intelligence" },
-      { title: "Data Science", href: "/services/decision-intelligence" },
+      { title: "Data Science", href: "/services/data-science" },
       { title: "Generative AI (Gen AI)", href: "/services/gen-ai" },
     ],
   },
@@ -70,27 +72,24 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
   },
   {
     title: "Application Engineering",
-    items: [
-      { title: "Application Engineering", href: "/services/application-engineering" },
-      { title: "Low-Code Development", href: "/services/application-engineering" },
-      { title: "AI-led SDLC", href: "/services/application-engineering" },
-    ],
+    href: "/services/application-engineering",
+    description:
+      "UI design & prototyping, low-code development, and AI-led SDLC for resilient enterprise applications.",
+    items: [],
   },
   {
-    title: "Enterprise Resource Planning",
-    items: [
-      { title: "ERP Implementation", href: "/services/erp-services" },
-      { title: "ERP Customization & Integration", href: "/services/erp-services" },
-      { title: "ERP Migration & Upgrades", href: "/services/erp-services" },
-    ],
+    title: "Enterprise Resource Planning (ERP)",
+    href: "/services/erp-services",
+    description:
+      "End-to-end ERP implementation, customization, migration, and managed services across leading enterprise platforms.",
+    items: [],
   },
   {
     title: "Technology Staffing",
-    items: [
-      { title: "AI and Data Talent", href: "/services/technology-staffing" },
-      { title: "Cloud, DevOps & Security", href: "/services/technology-staffing" },
-      { title: "Flexible Hiring Models", href: "/services/technology-staffing" },
-    ],
+    href: "/services/technology-staffing",
+    description:
+      "Vetted AI, data, cloud, DevOps, security, and software engineering talent with flexible hiring models.",
+    items: [],
   },
 ];
 

@@ -234,6 +234,63 @@
   transition: color 0.2s ease;
 }
 
+.standaloneCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.875rem;
+  border-radius: $radius-lg;
+  border: 1px solid $color-line;
+  background: linear-gradient(155deg, #ffffff 0%, #f4f8ff 100%);
+  padding: 1.25rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: $color-line-hover;
+    box-shadow: 0 12px 28px -12px rgba(20, 81, 245, 0.25);
+
+    .subIcon {
+      background-color: $color-blue;
+      color: #ffffff;
+    }
+
+    .standaloneTitle {
+      color: $color-blue;
+    }
+  }
+}
+
+.standaloneTop {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.standaloneTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: $color-ink;
+  transition: color 0.2s ease;
+}
+
+.standaloneDesc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: $color-muted;
+}
+
+.standaloneCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $color-blue;
+}
+
 .ctaBtn {
   display: inline-flex;
   cursor: pointer;

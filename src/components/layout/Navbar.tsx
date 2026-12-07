@@ -5,17 +5,62 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
+  BarChart3,
   Building2,
   ChevronDown,
+  Cloud,
+  Code2,
+  Compass,
+  Database,
+  FlaskConical,
   Home,
-  LineChart,
+  Layers,
   Menu,
   Play,
+  RefreshCw,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Workflow,
   X,
 } from "lucide-react";
 import { INDUSTRIES_MEGA_MENU, SERVICES_MEGA_MENU } from "@/data/siteData";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Navbar.module.scss";
+
+function renderServiceIcon(href?: string) {
+  switch (href) {
+    case "/services/data-strategy":
+      return <Compass size={20} />;
+    case "/services/data-foundations":
+      return <Database size={20} />;
+    case "/services/data-modernization":
+      return <RefreshCw size={20} />;
+    case "/services/data-operations":
+      return <Workflow size={20} />;
+    case "/services/decision-intelligence":
+      return <BarChart3 size={20} />;
+    case "/services/data-science":
+      return <FlaskConical size={20} />;
+    case "/services/gen-ai":
+      return <Sparkles size={20} />;
+    case "/services/cloud-platform-services":
+      return <Cloud size={20} />;
+    case "/services/cloud-security-governance":
+      return <ShieldCheck size={20} />;
+    case "/services/infrastructure-services":
+      return <Server size={20} />;
+    case "/services/application-engineering":
+      return <Code2 size={20} />;
+    case "/services/erp-services":
+      return <Layers size={20} />;
+    case "/services/technology-staffing":
+      return <Users size={20} />;
+    default:
+      return <BarChart3 size={20} />;
+  }
+}
 
 interface NavbarProps {
   onOpenContact: () => void;
@@ -27,7 +72,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   const [openMenu, setOpenMenu] = useState<"services" | "industries" | null>(
     null
   );
-  const [activeServiceIdx, setActiveServiceIdx] = useState(1);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeIndustryIdx, setActiveIndustryIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -84,15 +129,32 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                     <div className={styles.megaRail}>
                       {SERVICES_MEGA_MENU.map((cat, idx) => {
                         const isActive = idx === activeServiceIdx;
+                        const railClass = `${styles.railBtn} ${
+                          isActive ? styles.railBtnActive : ""
+                        }`;
+
+                        if (cat.href) {
+                          return (
+                            <Link
+                              key={cat.title}
+                              href={cat.href}
+                              onMouseEnter={() => setActiveServiceIdx(idx)}
+                              onClick={() => setOpenMenu(null)}
+                              className={railClass}
+                            >
+                              {isActive && <Play className={styles.railArrow} />}
+                              <span>{cat.title}</span>
+                            </Link>
+                          );
+                        }
+
                         return (
                           <button
                             key={cat.title}
                             type="button"
                             onMouseEnter={() => setActiveServiceIdx(idx)}
                             onClick={() => setActiveServiceIdx(idx)}
-                            className={`${styles.railBtn} ${
-                              isActive ? styles.railBtnActive : ""
-                            }`}
+                            className={railClass}
                           >
                             {isActive && <Play className={styles.railArrow} />}
                             <span>{cat.title}</span>
@@ -102,21 +164,46 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                     </div>
                   </div>
 
-                  <div className={styles.subGrid}>
-                    {activeCategory.items.map((sub) => (
-                      <Link
-                        key={sub.title}
-                        href={sub.href ?? ROUTES.SERVICES}
-                        onClick={() => setOpenMenu(null)}
-                        className={styles.subLink}
-                      >
+                  {activeCategory.items.length > 0 ? (
+                    <div className={styles.subGrid}>
+                      {activeCategory.items.map((sub) => (
+                        <Link
+                          key={sub.title}
+                          href={sub.href ?? ROUTES.SERVICES}
+                          onClick={() => setOpenMenu(null)}
+                          className={styles.subLink}
+                        >
+                          <div className={styles.subIcon}>
+                            {renderServiceIcon(sub.href)}
+                          </div>
+                          <span className={styles.subTitle}>{sub.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <Link
+                      href={activeCategory.href ?? ROUTES.SERVICES}
+                      onClick={() => setOpenMenu(null)}
+                      className={styles.standaloneCard}
+                    >
+                      <div className={styles.standaloneTop}>
                         <div className={styles.subIcon}>
-                          <LineChart size={20} />
+                          {renderServiceIcon(activeCategory.href)}
                         </div>
-                        <span className={styles.subTitle}>{sub.title}</span>
-                      </Link>
-                    ))}
-                  </div>
+                        <span className={styles.standaloneTitle}>
+                          {activeCategory.title}
+                        </span>
+                      </div>
+                      {activeCategory.description && (
+                        <p className={styles.standaloneDesc}>
+                          {activeCategory.description}
+                        </p>
+                      )}
+                      <span className={styles.standaloneCta}>
+                        Explore Service <ArrowUpRight size={15} />
+                      </span>
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

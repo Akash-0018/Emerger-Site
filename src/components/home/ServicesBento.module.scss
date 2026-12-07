@@ -117,6 +117,16 @@
       transform: scaleY(1.1);
       background: linear-gradient(to top, #eef4ff, #9ec0ff);
     }
+    .motifWrap {
+      opacity: 0.95;
+      transform: scale(1.06) translate(-2px, -2px);
+    }
+    .motifStroke {
+      stroke: #9ec0ff;
+    }
+    .motifFill {
+      fill: #c7dcff;
+    }
     .avatar:not(:first-child) {
       margin-left: -0.25rem;
     }
@@ -232,6 +242,51 @@
 .b2 { height: 58px; transition-delay: 70ms; }
 .b3 { height: 108px; transition-delay: 105ms; }
 .b4 { height: 86px; transition-delay: 140ms; }
+
+.motifWrap {
+  pointer-events: none;
+  position: absolute;
+  bottom: -0.25rem;
+  right: 0.75rem;
+  height: 150px;
+  width: 190px;
+  opacity: 0.85;
+  transition: transform 0.5s $ease-executive, opacity 0.4s ease;
+}
+
+.motifStroke {
+  stroke: #cfe0ff;
+  transition: stroke 0.4s ease;
+}
+
+.motifStrokeSoft {
+  stroke: #e2ecff;
+  transition: stroke 0.4s ease;
+}
+
+.motifFill {
+  fill: url(#motifGradRest);
+  transition: opacity 0.4s ease;
+}
+
+.motifNode {
+  fill: #dbe8ff;
+  stroke: #b9d1ff;
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.card:hover {
+  .motifStroke {
+    stroke: #94baff;
+  }
+  .motifStrokeSoft {
+    stroke: #bfd6ff;
+  }
+  .motifNode {
+    fill: #94baff;
+    stroke: #1451f5;
+  }
+}
 
 .bottomRow {
   position: relative;

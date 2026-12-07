@@ -7,41 +7,16 @@ import { useReveal } from "@/hooks/useReveal";
 import { ROUTES } from "@/lib/routes";
 import styles from "./BottomCtaBanner.module.scss";
 
-const ORBITAL_PILLS = [
-  {
-    title: "Data",
-    subtitle: "Engineering",
-    icon: Database,
-    posCls: styles.pillPos0,
-  },
-  {
-    title: "Cloud",
-    subtitle: "Managed Services",
-    icon: Cloud,
-    posCls: styles.pillPos1,
-  },
-  {
-    title: "AI",
-    subtitle: "Analytics",
-    icon: Cpu,
-    posCls: styles.pillPos2,
-  },
-  {
-    title: "ERP",
-    subtitle: "Planning",
-    icon: GitFork,
-    posCls: styles.pillPos3,
-  },
-];
-
 interface BottomCtaBannerProps {
   onOpenContact: () => void;
   eyebrow?: string;
   headingPrefix?: string;
   headingHighlight?: string;
+  headingSuffix?: string;
   lead?: string | null;
   ctaLabel?: string;
   showSecondaryCta?: boolean;
+  orbitVariant?: "arrow" | "contact";
 }
 
 export function BottomCtaBanner({
@@ -49,9 +24,11 @@ export function BottomCtaBanner({
   eyebrow = "let’s build what’s next",
   headingPrefix,
   headingHighlight,
+  headingSuffix,
   lead = "Across Data, AI, Analytics, Cloud, ERP and Digital Modernization.",
   ctaLabel = "Let’s Talk",
   showSecondaryCta = true,
+  orbitVariant = "arrow",
 }: BottomCtaBannerProps) {
   const { ref, visible } = useReveal<HTMLElement>(0.18);
 
@@ -73,6 +50,7 @@ export function BottomCtaBanner({
               {headingPrefix ? (
                 <>
                   {headingPrefix} <span>{headingHighlight}</span>
+                  {headingSuffix ? ` ${headingSuffix}` : ""}
                 </>
               ) : (
                 <>
@@ -108,7 +86,7 @@ export function BottomCtaBanner({
           <InteractiveOrbitStage
             visible={visible}
             onCenterClick={onOpenContact}
-            variant="arrow"
+            variant={orbitVariant}
           />
         </div>
       </div>

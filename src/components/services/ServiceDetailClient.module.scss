@@ -47,6 +47,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  @include reveal-base;
 }
 
 .badge {
@@ -111,6 +112,19 @@
   background-color: $color-navy;
   box-shadow: 0 24px 48px -18px rgba(5, 12, 43, 0.45);
   aspect-ratio: 16 / 10;
+  @include reveal-base;
+  transition: opacity 0.7s $ease-executive,
+    transform 0.45s $ease-executive,
+    box-shadow 0.45s $ease-executive;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 56px -18px rgba(20, 81, 245, 0.35);
+
+    .heroImage {
+      transform: scale(1.03);
+    }
+  }
 }
 
 .heroImage {
@@ -118,6 +132,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s $ease-executive;
 }
 
 .valueSection {
@@ -188,6 +203,155 @@
   }
 }
 
+.stickyTrack {
+  position: relative;
+  height: 190vh;
+}
+
+.stickyStage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem 0;
+}
+
+.carouselViewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 1.25rem 0 1.75rem;
+  margin: -1.25rem 0 -1.75rem;
+}
+
+.valueCarouselRail {
+  display: flex;
+  gap: 1.5rem;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+
+  @include respond-min($bp-md) {
+    gap: 1.75rem;
+  }
+}
+
+.isDragging {
+  cursor: grabbing;
+}
+
+.valueCardSlide {
+  flex: 0 0 100%;
+
+  @include respond-min($bp-sm) {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+
+  @include respond-min($bp-md) {
+    flex: 0 0 calc((100% - 3.5rem) / 3);
+  }
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 3px;
+  border-radius: $radius-pill;
+  background-color: rgba(20, 81, 245, 0.12);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: $radius-pill;
+  background: linear-gradient(90deg, $color-blue 0%, $color-sky 100%);
+  transition: width 0.08s linear;
+}
+
+.progressHint {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $color-muted;
+  white-space: nowrap;
+}
+
+.erpPlatformsSection {
+  margin-top: 4rem;
+  @include reveal-base;
+}
+
+.erpIntro {
+  max-width: 44rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: $color-muted;
+
+  @include respond-min($bp-md) {
+    font-size: 1.1875rem;
+  }
+}
+
+.erpIntroBlueWrap {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: $color-blue;
+}
+
+.erpIntroBold {
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.erpLogoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.erpLogoCard {
+  @include flex-center;
+  min-height: 6.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: $radius-xl;
+  border: 1px solid rgba(217, 228, 251, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  box-shadow: 0 12px 30px -18px rgba(20, 81, 245, 0.2);
+  transition: transform 0.3s $ease-executive, box-shadow 0.3s $ease-executive;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -16px rgba(20, 81, 245, 0.28);
+  }
+}
+
+.erpLogoImg {
+  display: block;
+  max-height: 2.35rem;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
 .valueCard {
   position: relative;
   display: flex;
@@ -201,6 +365,37 @@
   min-height: 21rem;
   @include reveal-base;
   @include card-float-glow;
+
+  &:hover {
+    transition-delay: 0ms;
+
+    .cardTopAccent {
+      opacity: 1;
+    }
+
+    .pillarNum {
+      color: rgba(20, 81, 245, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .pillarBtn {
+      transform: translateY(-2px) scale(1.06);
+      background-color: $color-blue;
+      border-color: $color-blue;
+      color: $color-bg;
+    }
+  }
+}
+
+.cardTopAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, $color-blue 0%, $color-sky 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .delay0 {
@@ -226,6 +421,7 @@
   color: rgba(20, 81, 245, 0.08);
   pointer-events: none;
   user-select: none;
+  transition: color 0.3s ease, transform 0.35s $ease-executive;
 }
 
 .pillarBody {
