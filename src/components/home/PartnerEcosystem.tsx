@@ -7,7 +7,7 @@ import styles from "./PartnerEcosystem.module.scss";
 const PARTNER_DELAYS = [styles.pd0, styles.pd1, styles.pd2, styles.pd3];
 
 export function PartnerEcosystem() {
-  const { ref, visible } = useReveal<HTMLElement>(0.18);
+  const { ref, visible } = useReveal<HTMLElement>(0.12, false);
 
   return (
     <section id="partners" ref={ref} className={styles.section}>

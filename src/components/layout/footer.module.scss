@@ -265,14 +265,18 @@
 
 .scrollTopBtn {
   @include flex-center;
-  height: 2.25rem;
-  width: 2.25rem;
+  position: fixed;
+  right: 1.5rem;
+  bottom: 4.5rem;
+  z-index: $z-overlay;
+  height: 2.75rem;
+  width: 2.75rem;
   cursor: pointer;
   border: 0;
   border-radius: $radius-pill;
   background-color: $color-blue;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(20, 81, 245, 0.35);
+  box-shadow: 0 8px 20px rgba(20, 81, 245, 0.38);
   transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {

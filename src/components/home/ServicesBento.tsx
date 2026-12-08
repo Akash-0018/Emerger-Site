@@ -1,15 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  BarChart3,
-  Cloud,
-  Code2,
-  GitFork,
-  LineChart,
-  User,
-} from "lucide-react";
+import { ArrowUpRight, LineChart } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 import styles from "./ServicesBento.module.scss";
@@ -28,17 +20,44 @@ const CHART_BARS = [styles.b0, styles.b1, styles.b2, styles.b3, styles.b4];
 function ServiceIcon({ icon }: { icon: ServiceItem["icon"] }) {
   switch (icon) {
     case "database":
-      return <BarChart3 size={20} />;
+      return (
+        <img
+          src="/media/service-icon-data.svg"
+          alt=""
+          aria-hidden="true"
+          className={styles.iconImg}
+        />
+      );
     case "analytics":
       return <LineChart size={20} />;
     case "cloud":
-      return <Cloud size={20} />;
+      return (
+        <img
+          src="/media/service-icon-cloud.svg"
+          alt=""
+          aria-hidden="true"
+          className={styles.iconImg}
+        />
+      );
     case "code":
-      return <Code2 size={20} />;
     case "erp":
-      return <GitFork size={20} />;
+      return (
+        <img
+          src="/media/service-icon-app-erp.svg"
+          alt=""
+          aria-hidden="true"
+          className={styles.iconImg}
+        />
+      );
     case "staffing":
-      return <User size={20} />;
+      return (
+        <img
+          src="/media/service-icon-staffing.svg"
+          alt=""
+          aria-hidden="true"
+          className={styles.iconImg}
+        />
+      );
   }
 }
 
@@ -162,8 +181,17 @@ function ServiceBgMotif({ num }: { num: string }) {
   );
 }
 
+const SERVICE_TITLE_LINES: Record<string, string> = {
+  "01": "Data & Intelligence\nEngineering",
+  "02": "Advanced\nAnalytics",
+  "03": "Cloud & Managed\nServices",
+  "04": "Application\nEngineering",
+  "05": "Enterprise Resource\nPlanning (ERP)",
+  "06": "Technology\nStaffing",
+};
+
 export function ServicesBento({ onOpenContact }: { onOpenContact: () => void }) {
-  const { ref, visible } = useReveal<HTMLElement>(0.14);
+  const { ref, visible } = useReveal<HTMLElement>(0.08, false);
 
   return (
     <section id="services" ref={ref} className={styles.section}>
@@ -185,9 +213,11 @@ export function ServicesBento({ onOpenContact }: { onOpenContact: () => void }) 
 
         <div className={styles.grid}>
           {SERVICES.map((service, idx) => {
+            const hiddenCls =
+              idx < 3 ? styles.cardHiddenRight : styles.cardHiddenLeft;
             const cardClassName = `${styles.card} ${
               service.wide ? styles.cardWide : ""
-            } ${visible ? `${styles.cardVisible} ${CARD_DELAYS[idx]}` : styles.cardHidden}`;
+            } ${visible ? `${styles.cardVisible} ${CARD_DELAYS[idx]}` : hiddenCls}`;
 
             const cardContent = (
               <>
@@ -207,7 +237,9 @@ export function ServicesBento({ onOpenContact }: { onOpenContact: () => void }) 
                 <div className={styles.bottomRow}>
                   <div>
                     <span className={styles.cardNum}>{service.num}</span>
-                    <h3 className={styles.cardTitle}>{service.title}</h3>
+                    <h3 className={styles.cardTitle}>
+                      {SERVICE_TITLE_LINES[service.num] ?? service.title}
+                    </h3>
                   </div>
 
                   {service.num === "06" && (

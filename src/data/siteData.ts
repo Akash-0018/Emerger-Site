@@ -40,7 +40,6 @@ export const NAV_SERVICES = [
 export interface MegaMenuCategory {
   title: string;
   href?: string;
-  description?: string;
   items: { title: string; href?: string }[];
 }
 
@@ -73,23 +72,23 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Application Engineering",
     href: "/services/application-engineering",
-    description:
-      "UI design & prototyping, low-code development, and AI-led SDLC for resilient enterprise applications.",
-    items: [],
+    items: [
+      { title: "Application Engineering", href: "/services/application-engineering" },
+    ],
   },
   {
     title: "Enterprise Resource Planning (ERP)",
     href: "/services/erp-services",
-    description:
-      "End-to-end ERP implementation, customization, migration, and managed services across leading enterprise platforms.",
-    items: [],
+    items: [
+      { title: "Enterprise Resource Planning (ERP)", href: "/services/erp-services" },
+    ],
   },
   {
     title: "Technology Staffing",
     href: "/services/technology-staffing",
-    description:
-      "Vetted AI, data, cloud, DevOps, security, and software engineering talent with flexible hiring models.",
-    items: [],
+    items: [
+      { title: "Technology Staffing", href: "/services/technology-staffing" },
+    ],
   },
 ];
 

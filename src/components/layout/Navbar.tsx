@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -75,6 +75,55 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeIndustryIdx, setActiveIndustryIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<
+    "services" | "industries" | null
+  >(null);
+  const navRef = useRef<HTMLElement>(null);
+  const hoverOpenedRef = useRef(false);
+
+  useEffect(() => {
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        navRef.current &&
+        e.target instanceof Node &&
+        !navRef.current.contains(e.target)
+      ) {
+        setOpenMenu(null);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const handleMenuMouseEnter = (menu: "services" | "industries") => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      hoverOpenedRef.current = true;
+      setOpenMenu(menu);
+    }
+  };
+
+  const handleMenuClick = (menu: "services" | "industries") => {
+    if (openMenu === menu && hoverOpenedRef.current) {
+      hoverOpenedRef.current = false;
+      return;
+    }
+    hoverOpenedRef.current = false;
+    setOpenMenu(openMenu === menu ? null : menu);
+  };
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileSection(null);
+  };
 
   const activeCategory = SERVICES_MEGA_MENU[activeServiceIdx];
   const activeIndustry = INDUSTRIES_MEGA_MENU[activeIndustryIdx];
@@ -90,9 +139,13 @@ export function Navbar({ onOpenContact }: NavbarProps) {
       </Link>
 
       <nav
+        ref={navRef}
         aria-label="Primary Navigation"
         className={styles.desktopNav}
-        onMouseLeave={() => setOpenMenu(null)}
+        onMouseLeave={() => {
+          hoverOpenedRef.current = false;
+          setOpenMenu(null);
+        }}
       >
         <Link href={ROUTES.HOME} aria-label="Home" className={styles.homeBtn}>
           <Home size={16} />
@@ -104,13 +157,12 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
         <div
           className={styles.megaWrap}
-          onMouseEnter={() => setOpenMenu("services")}
+          onMouseEnter={() => handleMenuMouseEnter("services")}
         >
           <button
             type="button"
-            onClick={() =>
-              setOpenMenu(openMenu === "services" ? null : "services")
-            }
+            onClick={() => handleMenuClick("services")}
+            aria-expanded={openMenu === "services"}
             className={`${styles.dropdownBtn} ${
               openMenu === "services" || isServicesRoute
                 ? styles.dropdownBtnActive
@@ -164,46 +216,21 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                     </div>
                   </div>
 
-                  {activeCategory.items.length > 0 ? (
-                    <div className={styles.subGrid}>
-                      {activeCategory.items.map((sub) => (
-                        <Link
-                          key={sub.title}
-                          href={sub.href ?? ROUTES.SERVICES}
-                          onClick={() => setOpenMenu(null)}
-                          className={styles.subLink}
-                        >
-                          <div className={styles.subIcon}>
-                            {renderServiceIcon(sub.href)}
-                          </div>
-                          <span className={styles.subTitle}>{sub.title}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  ) : (
-                    <Link
-                      href={activeCategory.href ?? ROUTES.SERVICES}
-                      onClick={() => setOpenMenu(null)}
-                      className={styles.standaloneCard}
-                    >
-                      <div className={styles.standaloneTop}>
+                  <div className={styles.subGrid}>
+                    {activeCategory.items.map((sub) => (
+                      <Link
+                        key={sub.title}
+                        href={sub.href ?? ROUTES.SERVICES}
+                        onClick={() => setOpenMenu(null)}
+                        className={styles.subLink}
+                      >
                         <div className={styles.subIcon}>
-                          {renderServiceIcon(activeCategory.href)}
+                          {renderServiceIcon(sub.href)}
                         </div>
-                        <span className={styles.standaloneTitle}>
-                          {activeCategory.title}
-                        </span>
-                      </div>
-                      {activeCategory.description && (
-                        <p className={styles.standaloneDesc}>
-                          {activeCategory.description}
-                        </p>
-                      )}
-                      <span className={styles.standaloneCta}>
-                        Explore Service <ArrowUpRight size={15} />
-                      </span>
-                    </Link>
-                  )}
+                        <span className={styles.subTitle}>{sub.title}</span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -212,13 +239,12 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
         <div
           className={styles.megaWrap}
-          onMouseEnter={() => setOpenMenu("industries")}
+          onMouseEnter={() => handleMenuMouseEnter("industries")}
         >
           <button
             type="button"
-            onClick={() =>
-              setOpenMenu(openMenu === "industries" ? null : "industries")
-            }
+            onClick={() => handleMenuClick("industries")}
+            aria-expanded={openMenu === "industries"}
             className={`${styles.dropdownBtn} ${
               openMenu === "industries" ? styles.dropdownBtnActive : ""
             }`}
@@ -308,22 +334,146 @@ export function Navbar({ onOpenContact }: NavbarProps) {
       {mobileOpen && (
         <div className={styles.mobileDrawer}>
           <div className={styles.mobileList}>
-            {[
-              { label: "Company", href: ROUTES.COMPANY },
-              { label: "Services", href: ROUTES.SERVICES },
-              { label: "Presence", href: ROUTES.PRESENCE },
-              { label: "Perspectives", href: ROUTES.PARTNERS },
-              { label: "Careers", href: ROUTES.CULTURE },
-            ].map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={styles.mobileLink}
-              >
-                {link.label}
-              </Link>
-            ))}
+            <Link
+              href={ROUTES.COMPANY}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              About Us
+            </Link>
+
+            <button
+              type="button"
+              onClick={() =>
+                setMobileSection(
+                  mobileSection === "services" ? null : "services"
+                )
+              }
+              aria-expanded={mobileSection === "services"}
+              className={`${styles.mobileAccordionBtn} ${
+                mobileSection === "services" || isServicesRoute
+                  ? styles.mobileAccordionBtnActive
+                  : ""
+              }`}
+            >
+              <span>Services</span>
+              <ChevronDown
+                className={`${styles.mobileChevron} ${
+                  mobileSection === "services" ? styles.mobileChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            {mobileSection === "services" && (
+              <div className={styles.mobileSubmenu}>
+                {SERVICES_MEGA_MENU.map((cat) => (
+                  <div key={cat.title} className={styles.mobileGroup}>
+                    {cat.items.length > 0 ? (
+                      <>
+                        <div className={styles.mobileGroupTitle}>
+                          {cat.title}
+                        </div>
+                        <div className={styles.mobileGroupLinks}>
+                          {cat.items.map((sub) => (
+                            <Link
+                              key={sub.title}
+                              href={sub.href ?? ROUTES.SERVICES}
+                              onClick={closeMobile}
+                              className={styles.mobileSubLink}
+                            >
+                              <span className={styles.mobileSubIcon}>
+                                {renderServiceIcon(sub.href)}
+                              </span>
+                              <span>{sub.title}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <Link
+                        href={cat.href ?? ROUTES.SERVICES}
+                        onClick={closeMobile}
+                        className={styles.mobileSubLink}
+                      >
+                        <span className={styles.mobileSubIcon}>
+                          {renderServiceIcon(cat.href)}
+                        </span>
+                        <span>{cat.title}</span>
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() =>
+                setMobileSection(
+                  mobileSection === "industries" ? null : "industries"
+                )
+              }
+              aria-expanded={mobileSection === "industries"}
+              className={`${styles.mobileAccordionBtn} ${
+                mobileSection === "industries"
+                  ? styles.mobileAccordionBtnActive
+                  : ""
+              }`}
+            >
+              <span>Industries</span>
+              <ChevronDown
+                className={`${styles.mobileChevron} ${
+                  mobileSection === "industries" ? styles.mobileChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            {mobileSection === "industries" && (
+              <div className={styles.mobileSubmenu}>
+                {INDUSTRIES_MEGA_MENU.map((ind) => (
+                  <div key={ind.title} className={styles.mobileGroup}>
+                    <div className={styles.mobileGroupTitle}>{ind.title}</div>
+                    <div className={styles.mobileGroupLinks}>
+                      {ind.items.map((sub) => (
+                        <Link
+                          key={sub.title}
+                          href={ROUTES.TESTIMONIALS}
+                          onClick={closeMobile}
+                          className={styles.mobileSubLink}
+                        >
+                          <span className={styles.mobileSubIcon}>
+                            <Building2 size={16} />
+                          </span>
+                          <span>{sub.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <Link
+              href={ROUTES.PRESENCE}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              Presence
+            </Link>
+            <Link
+              href={ROUTES.PARTNERS}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              Perspectives
+            </Link>
+            <Link
+              href={ROUTES.CULTURE}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              Careers
+            </Link>
           </div>
         </div>
       )}

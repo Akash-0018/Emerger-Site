@@ -13,7 +13,6 @@
   position: relative;
   margin: 0 auto;
   max-width: $container-max;
-  overflow: hidden;
   border-radius: $radius-3xl;
   border: 1px solid $color-line;
   background: linear-gradient(180deg, #f2f9fb 0%, #e1edf7 100%);
@@ -30,6 +29,7 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  border-radius: inherit;
 }
 
 .video {
@@ -105,13 +105,17 @@
 
 .lead {
   margin: 1.25rem 0 0;
-  max-width: 480px;
+  max-width: 540px;
+  font-family: "Inter", $font-sans;
   font-size: 1rem;
+  font-weight: 600;
   line-height: 1.65;
   color: $color-muted-hero;
 
   @include respond-min($bp-sm) {
-    font-size: 1.0625rem;
+    font-size: 19px;
+    line-height: 33px;
+    letter-spacing: 0;
   }
 }
 
@@ -161,18 +165,19 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: $radius-pill;
-  border: 1px solid #b9cdf8;
-  background-color: rgba(255, 255, 255, 0.8);
+  border: 1.5px solid rgba(20, 81, 245, 0.32);
+  background-color: transparent;
   padding: 0.875rem 1.5rem;
   font-family: $font-mono;
   font-size: 0.875rem;
   font-weight: 600;
   color: $color-blue;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    background-color: #ffffff;
+    transform: translateY(-1px);
+    border-color: $color-blue;
+    background-color: rgba(255, 255, 255, 0.45);
   }
 }
 

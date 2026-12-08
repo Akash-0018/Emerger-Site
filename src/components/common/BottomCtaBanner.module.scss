@@ -18,11 +18,19 @@
     #071b6b 48%,
     #04124d 100%
   );
-  padding: 3rem 1.75rem;
+  padding: 2.25rem 1.25rem;
   color: #ffffff;
   box-shadow: 0 28px 60px -20px rgba(4, 18, 77, 0.65);
 
   @include respond-min($bp-sm) {
+    padding: 3rem 2.25rem;
+  }
+
+  @include respond-min($bp-lg) {
+    padding: 4rem 3rem;
+  }
+
+  @include respond-min($bp-xl) {
     padding: 4rem 3.5rem;
   }
 }
@@ -73,13 +81,19 @@
 }
 
 .heading {
-  margin: 1.5rem 0 0;
-  font-size: 2.125rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.6875rem;
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -1.5px;
+  line-height: 1.15;
+  letter-spacing: -1px;
 
   @include respond-min($bp-sm) {
+    margin: 1.5rem 0 0;
+    font-size: 2.5rem;
+    letter-spacing: -1.5px;
+  }
+
+  @include respond-min($bp-xl) {
     font-size: 2.875rem;
   }
 
@@ -168,73 +182,94 @@
 
 .ring1,
 .ring2,
-.ring3 {
+.ring3,
+.ring4 {
   pointer-events: none;
   position: absolute;
   left: 50%;
   top: 50%;
+  z-index: 15;
   transform: translate(-50%, -50%);
   border-radius: $radius-pill;
 }
 
 .ring1 {
-  height: 140px;
-  width: 140px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  height: 136px;
+  width: 136px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .ring2 {
-  height: 230px;
-  width: 230px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  height: 220px;
+  width: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .ring3 {
-  height: 330px;
-  width: 330px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  height: 316px;
+  width: 316px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.orbitDots {
-  pointer-events: none;
+.ring4 {
+  height: 420px;
+  width: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dotRing1Right {
   position: absolute;
-  left: 50%;
   top: 50%;
-  height: 230px;
-  width: 230px;
-  margin-left: -115px;
-  margin-top: -115px;
-  animation: orbit-spin 28s linear infinite;
-}
-
-.dotTop {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  height: 0.5rem;
-  width: 0.5rem;
+  right: -4.5px;
+  height: 9px;
+  width: 9px;
+  transform: translateY(-50%);
   border-radius: $radius-pill;
   background-color: #ffffff;
 }
 
-.dotRight {
+.dotRing2TopLeft {
   position: absolute;
-  bottom: 1.5rem;
-  right: 4px;
-  height: 0.5rem;
-  width: 0.5rem;
+  top: 24%;
+  left: 7.5%;
+  height: 9px;
+  width: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: $radius-pill;
+  background-color: #c7dcff;
+}
+
+.dotRing2BottomRight {
+  position: absolute;
+  bottom: 14.6%;
+  right: 14.6%;
+  height: 8px;
+  width: 8px;
+  transform: translate(50%, 50%);
   border-radius: $radius-pill;
   background-color: $color-green-bright;
 }
 
-.dotLeft {
+.dotRing3Right {
   position: absolute;
-  bottom: 1rem;
-  left: 1rem;
-  height: 0.5rem;
-  width: 0.5rem;
+  top: 56%;
+  right: -1px;
+  height: 7px;
+  width: 7px;
+  transform: translate(50%, -50%);
   border-radius: $radius-pill;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: #c7dcff;
+}
+
+.dotRing3BottomLeft {
+  position: absolute;
+  bottom: 14.6%;
+  left: 14.6%;
+  height: 8px;
+  width: 8px;
+  transform: translate(-50%, 50%);
+  border-radius: $radius-pill;
+  background-color: #ffffff;
 }
 
 .centerNode {
@@ -243,21 +278,30 @@
   top: 50%;
   z-index: $z-elevated;
   @include flex-center;
-  height: 4rem;
-  width: 4rem;
+  overflow: hidden;
+  height: 4.25rem;
+  width: 4.25rem;
   transform: translate(-50%, -50%);
   cursor: pointer;
   border: 0;
   border-radius: $radius-pill;
   background-color: #ffffff;
   color: $color-blue;
-  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.14);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
     transform: translate(-50%, -50%) scale(1.1);
-    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.2);
   }
+}
+
+.centerNodeImg {
+  width: 5.5rem;
+  height: 5.5rem;
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .domainPill {
@@ -282,8 +326,8 @@
   }
 }
 
-.pillPos0 { left: 4%; top: 6%; transition-delay: 120ms; }
-.pillPos1 { right: 2%; top: 22%; transition-delay: 200ms; }
+.pillPos0 { left: 2%; top: 4%; transition-delay: 120ms; }
+.pillPos1 { right: 0; top: 18%; transition-delay: 200ms; }
 .pillPos2 { left: 6%; bottom: 14%; transition-delay: 280ms; }
 .pillPos3 { right: 4%; bottom: 4%; transition-delay: 360ms; }
 
@@ -299,11 +343,18 @@
 
 .pillIcon {
   @include flex-center;
-  height: 2rem;
-  width: 2rem;
-  border-radius: $radius-sm;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  border-radius: $radius-pill;
   background-color: rgba(255, 255, 255, 0.15);
   color: #ffffff;
+}
+
+.pillImg {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  object-fit: contain;
 }
 
 .pillText {

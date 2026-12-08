@@ -295,9 +295,10 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
                 heroReady ? `${styles.visibleUp} ${styles.delay110}` : styles.hiddenUp
               }`}
             >
-              Intelligence is the New Operating Advantage. We help you build it
-              deliberately. Across Data, AI, Analytics, Cloud, ERP and Digital
-              Modernization.
+              Intelligence is the New Operating Advantage.
+              <br />
+              We help you build it deliberately. Across Data, AI, Analytics,
+              Cloud, ERP and Digital Modernization.
             </p>
 
             <div

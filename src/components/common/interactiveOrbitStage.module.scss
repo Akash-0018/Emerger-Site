@@ -13,9 +13,13 @@
 .stage {
   position: relative;
   margin: 0 auto;
-  height: 310px;
+  height: 250px;
   width: 100%;
   max-width: 480px;
+
+  @include respond-min($bp-sm) {
+    height: 310px;
+  }
 }
 
 .ringsLayer {
@@ -161,9 +165,14 @@
 }
 
 .centerIconImg {
-  height: 30px;
-  width: 30px;
+  height: 24px;
+  width: 24px;
   object-fit: contain;
+
+  @include respond-min($bp-sm) {
+    height: 30px;
+    width: 30px;
+  }
 }
 
 .centerNode {
@@ -172,8 +181,8 @@
   top: 50%;
   z-index: $z-elevated;
   @include flex-center;
-  height: 68px;
-  width: 68px;
+  height: 52px;
+  width: 52px;
   transform: translate(-50%, -50%);
   cursor: pointer;
   border: 0;
@@ -181,9 +190,17 @@
   background-color: #ffffff;
   color: $color-blue;
   box-shadow:
-    0 0 0 12px rgba(255, 255, 255, 0.14),
-    0 0 0 26px rgba(255, 255, 255, 0.05);
+    0 0 0 10px rgba(255, 255, 255, 0.14),
+    0 0 0 22px rgba(255, 255, 255, 0.05);
   transition: transform 0.3s $ease-executive, box-shadow 0.3s ease;
+
+  @include respond-min($bp-sm) {
+    height: 68px;
+    width: 68px;
+    box-shadow:
+      0 0 0 12px rgba(255, 255, 255, 0.14),
+      0 0 0 26px rgba(255, 255, 255, 0.05);
+  }
 
   &:hover {
     transform: translate(-50%, -50%) scale(1.1);
@@ -213,22 +230,31 @@
   pointer-events: auto;
   position: absolute;
   display: flex;
-  min-width: 175px;
+  min-width: 0;
+  max-width: 47%;
   cursor: pointer;
   align-items: center;
-  gap: 0.75rem;
-  border-radius: $radius-lg;
+  gap: 0.5rem;
+  border-radius: $radius-md;
   border: 1px solid rgba(255, 255, 255, 0.32);
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.16),
     rgba(255, 255, 255, 0.07)
   );
-  padding: 0.75rem 1.125rem;
+  padding: 0.5rem 0.625rem;
   text-align: left;
   backdrop-filter: blur(14px);
 
   @include respond-min($bp-sm) {
+    max-width: none;
+    min-width: 175px;
+    gap: 0.75rem;
+    border-radius: $radius-lg;
+    padding: 0.75rem 1.125rem;
+  }
+
+  @include respond-min($bp-xl) {
     min-width: 196px;
   }
 
@@ -283,23 +309,36 @@
 
 .pillIcon {
   @include flex-center;
-  height: 38px;
-  width: 38px;
+  height: 28px;
+  width: 28px;
   flex-shrink: 0;
   border-radius: $radius-pill;
   background-color: rgba(255, 255, 255, 0.16);
   color: #ffffff;
   transition: background-color 0.25s ease, color 0.25s ease;
+
+  @include respond-min($bp-sm) {
+    height: 38px;
+    width: 38px;
+  }
 }
 
 .pillTitle {
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #ffffff;
   line-height: 1.2;
+
+  @include respond-min($bp-sm) {
+    font-size: 0.9375rem;
+  }
 }
 
 .pillSub {
-  font-size: 11px;
+  font-size: 9.5px;
   color: #bcd6ff;
+
+  @include respond-min($bp-sm) {
+    font-size: 11px;
+  }
 }

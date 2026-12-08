@@ -3,30 +3,50 @@
 
 .pageRoot {
   min-height: 100vh;
+  overflow-x: clip;
   background-color: $color-bg;
   color: $color-ink;
 }
 
 .navContainer {
   @include container($container-wide);
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
+
+  @include respond-min($bp-sm) {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+  }
 }
 
 .heroSection {
   @include container($container-wide);
-  padding-top: 0.75rem;
-  padding-bottom: 2.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 2rem;
+
+  @include respond-min($bp-md) {
+    padding-top: 0.75rem;
+    padding-bottom: 2.5rem;
+  }
 }
 
 .heroCard {
-  border-radius: $radius-2xl;
+  border-radius: $radius-xl;
   border: 1px solid rgba(217, 228, 251, 0.85);
   background: linear-gradient(155deg, #ffffff 0%, #f1f6ff 58%, #dceaff 100%);
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1.15rem;
   box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.22);
 
+  @include respond-min($bp-sm) {
+    border-radius: $radius-2xl;
+    padding: 2.25rem 2rem;
+  }
+
   @include respond-min($bp-md) {
+    padding: 2.75rem 2.5rem;
+  }
+
+  @include respond-min($bp-lg) {
     padding: 3rem 3.25rem;
   }
 }
@@ -34,11 +54,15 @@
 .heroGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.75rem;
   align-items: center;
 
   @include respond-min($bp-lg) {
     grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+  }
+
+  @include respond-min($bp-xl) {
     gap: 3rem;
   }
 }
@@ -73,18 +97,27 @@
 }
 
 .heroHeading {
-  margin-top: 1.5rem;
-  font-size: 2rem;
+  margin-top: 1.125rem;
+  font-size: 1.6875rem;
   font-weight: 800;
-  line-height: 1.14;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   color: $color-ink;
 
   @include respond-min($bp-sm) {
+    margin-top: 1.5rem;
+    font-size: 2.25rem;
+  }
+
+  @include respond-min($bp-md) {
     font-size: 2.5rem;
   }
 
   @include respond-min($bp-lg) {
+    font-size: 2.625rem;
+  }
+
+  @include respond-min($bp-xl) {
     font-size: 2.75rem;
   }
 }
@@ -195,9 +228,14 @@
 .valueGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.125rem;
 
-  @include respond-min($bp-md) {
+  @include respond-min($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+  }
+
+  @include respond-min($bp-lg) {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.75rem;
   }
@@ -205,18 +243,27 @@
 
 .stickyTrack {
   position: relative;
-  height: 190vh;
+  height: 175vh;
+
+  @include respond-min($bp-md) {
+    height: 190vh;
+  }
 }
 
 .stickyStage {
   position: sticky;
   top: 0;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  padding: 2rem 0;
+  padding: 1.5rem 0;
+
+  @include respond-min($bp-md) {
+    height: 100vh;
+    padding: 2rem 0;
+  }
 }
 
 .carouselViewport {
@@ -249,7 +296,7 @@
     flex: 0 0 calc((100% - 1.5rem) / 2);
   }
 
-  @include respond-min($bp-md) {
+  @include respond-min($bp-lg) {
     flex: 0 0 calc((100% - 3.5rem) / 3);
   }
 }
@@ -281,10 +328,14 @@
 
 .progressHint {
   font-family: $font-mono;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   color: $color-muted;
   white-space: nowrap;
+
+  @include respond-min($bp-sm) {
+    font-size: 0.75rem;
+  }
 }
 
 .erpPlatformsSection {
@@ -330,13 +381,18 @@
 
 .erpLogoCard {
   @include flex-center;
-  min-height: 6.25rem;
-  padding: 1.25rem 1.5rem;
+  min-height: 4.75rem;
+  padding: 0.875rem 1rem;
   border-radius: $radius-xl;
   border: 1px solid rgba(217, 228, 251, 0.85);
   background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
   box-shadow: 0 12px 30px -18px rgba(20, 81, 245, 0.2);
   transition: transform 0.3s $ease-executive, box-shadow 0.3s $ease-executive;
+
+  @include respond-min($bp-sm) {
+    min-height: 6.25rem;
+    padding: 1.25rem 1.5rem;
+  }
 
   &:hover {
     transform: translateY(-3px);
@@ -359,12 +415,22 @@
   justify-content: space-between;
   overflow: hidden;
   border-radius: $radius-xl;
-  border: 1px solid rgba(217, 228, 251, 0.85);
-  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 45%, #deebff 100%);
-  padding: 2.25rem 1.75rem 1.5rem;
-  min-height: 21rem;
+  border: 1px solid rgba(217, 228, 251, 0.45);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 36%, #dceaff 100%);
+  padding: 1.75rem 1.25rem 1.25rem;
+  min-height: 16.5rem;
   @include reveal-base;
   @include card-float-glow;
+
+  @include respond-min($bp-sm) {
+    padding: 2rem 1.5rem 1.5rem;
+    min-height: 18.5rem;
+  }
+
+  @include respond-min($bp-lg) {
+    padding: 2rem 1.75rem 1.5rem;
+    min-height: 20rem;
+  }
 
   &:hover {
     transition-delay: 0ms;
@@ -412,13 +478,13 @@
 
 .pillarNum {
   position: absolute;
-  top: 0.75rem;
+  top: 1.15rem;
   left: 1.5rem;
   font-size: 4.5rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: rgba(20, 81, 245, 0.08);
+  color: rgba(20, 81, 245, 0.065);
   pointer-events: none;
   user-select: none;
   transition: color 0.3s ease, transform 0.35s $ease-executive;
@@ -427,7 +493,7 @@
 .pillarBody {
   position: relative;
   z-index: $z-base;
-  margin-top: 2rem;
+  margin-top: 2.35rem;
 }
 
 .pillarTitle {
@@ -454,8 +520,8 @@
 
 .pillarBtn {
   @include flex-center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: $radius-pill;
   border: 1px solid rgba(217, 228, 251, 0.9);
   background-color: $color-bg;

@@ -62,7 +62,7 @@ export function useStickyHorizontalRail({
     let lx = 0;
 
     const onDown = (e: PointerEvent) => {
-      if ((e.target as HTMLElement).closest("button")) return;
+      if (e.target instanceof Element && e.target.closest("button")) return;
       down = true;
       lx = e.clientX;
       setIsDragging(true);

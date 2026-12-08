@@ -30,11 +30,15 @@ export function StatsBento() {
     if (!el) return;
 
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let rafId = 0;
+
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        const entry = entries[0];
+        if (!entry) return;
+
+        if (entry.isIntersecting) {
           setHasEntered(true);
-          io.disconnect();
 
           if (rm) {
             setClients(70);
@@ -42,22 +46,31 @@ export function StatsBento() {
             return;
           }
 
+          cancelAnimationFrame(rafId);
           const t0 = performance.now();
           const tick = (t: number) => {
             const p = Math.min(1, (t - t0) / 1400);
             const e = 1 - Math.pow(1 - p, 3);
             setClients(Math.round(70 * e));
             setSolutions(Math.round(100 * e));
-            if (p < 1) requestAnimationFrame(tick);
+            if (p < 1) rafId = requestAnimationFrame(tick);
           };
-          requestAnimationFrame(tick);
+          rafId = requestAnimationFrame(tick);
+        } else {
+          cancelAnimationFrame(rafId);
+          setHasEntered(false);
+          setClients(0);
+          setSolutions(0);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+    };
   }, []);
 
   return (

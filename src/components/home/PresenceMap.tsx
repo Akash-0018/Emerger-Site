@@ -375,7 +375,10 @@ export function PresenceMap({ onOpenContact }: { onOpenContact: () => void }) {
             </div>
 
             <h2 className={styles.heading}>
-              <em className={styles.headingAccent}>Connecting</em> Businesses
+              <span className={styles.headingNoWrap}>
+                <em className={styles.headingAccent}>Connecting</em> Businesses
+              </span>
+              <br />
               Across Borders.
             </h2>
 
