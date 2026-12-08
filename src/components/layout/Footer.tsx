@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Play } from "lucide-react";
-import { FOOTER_OFFICES, NAV_INDUSTRIES } from "@/data/siteData";
+import { FOOTER_INDUSTRIES, FOOTER_OFFICES } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 import { SITE_META } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
@@ -135,11 +135,11 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <div className={styles.colBar} />
             <h3 className={styles.colTitle}>Industries</h3>
             <ul className={styles.colList}>
-              {NAV_INDUSTRIES.map((item) => (
-                <li key={item}>
-                  <Link href={ROUTES.TESTIMONIALS} className={styles.colLink}>
+              {FOOTER_INDUSTRIES.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={styles.colLink}>
                     <Play className={styles.colBullet} />
-                    {item}
+                    {item.label}
                   </Link>
                 </li>
               ))}
