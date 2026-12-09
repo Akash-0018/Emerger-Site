@@ -69,6 +69,7 @@ interface NavbarProps {
 export function Navbar({ onOpenContact }: NavbarProps) {
   const pathname = usePathname();
   const isServicesRoute = pathname.startsWith("/services");
+  const isIndustriesRoute = pathname.startsWith("/industries");
   const [openMenu, setOpenMenu] = useState<"services" | "industries" | null>(
     null
   );
@@ -126,7 +127,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   };
 
   const activeCategory = SERVICES_MEGA_MENU[activeServiceIdx];
-  const activeIndustry = INDUSTRIES_MEGA_MENU[activeIndustryIdx];
+  const serviceHasSubPages = activeCategory.items.length > 0;
 
   return (
     <header className={styles.header}>
@@ -173,11 +174,27 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           </button>
 
           {openMenu === "services" && (
-            <div className={styles.megaPopover}>
-              <div className={styles.megaCard}>
+            <div
+              className={`${styles.megaPopover} ${
+                !serviceHasSubPages ? styles.megaPopoverCompact : ""
+              }`}
+            >
+              <div
+                className={`${styles.megaCard} ${
+                  !serviceHasSubPages ? styles.megaCardCompact : ""
+                }`}
+              >
                 <div className={styles.megaEyebrow}>ALL SERVICES</div>
-                <div className={styles.megaGrid}>
-                  <div className={styles.megaRailWrap}>
+                <div
+                  className={`${styles.megaGrid} ${
+                    !serviceHasSubPages ? styles.megaGridCompact : ""
+                  }`}
+                >
+                  <div
+                    className={`${styles.megaRailWrap} ${
+                      !serviceHasSubPages ? styles.megaRailWrapCompact : ""
+                    }`}
+                  >
                     <div className={styles.megaRail}>
                       {SERVICES_MEGA_MENU.map((cat, idx) => {
                         const isActive = idx === activeServiceIdx;
@@ -216,21 +233,23 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                     </div>
                   </div>
 
-                  <div className={styles.subGrid}>
-                    {activeCategory.items.map((sub) => (
-                      <Link
-                        key={sub.title}
-                        href={sub.href ?? ROUTES.SERVICES}
-                        onClick={() => setOpenMenu(null)}
-                        className={styles.subLink}
-                      >
-                        <div className={styles.subIcon}>
-                          {renderServiceIcon(sub.href)}
-                        </div>
-                        <span className={styles.subTitle}>{sub.title}</span>
-                      </Link>
-                    ))}
-                  </div>
+                  {serviceHasSubPages && (
+                    <div className={styles.subGrid}>
+                      {activeCategory.items.map((sub) => (
+                        <Link
+                          key={sub.title}
+                          href={sub.href ?? ROUTES.SERVICES}
+                          onClick={() => setOpenMenu(null)}
+                          className={styles.subLink}
+                        >
+                          <div className={styles.subIcon}>
+                            {renderServiceIcon(sub.href)}
+                          </div>
+                          <span className={styles.subTitle}>{sub.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -238,7 +257,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         </div>
 
         <div
-          className={styles.megaWrap}
+          className={styles.industriesWrap}
           onMouseEnter={() => handleMenuMouseEnter("industries")}
         >
           <button
@@ -246,53 +265,43 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             onClick={() => handleMenuClick("industries")}
             aria-expanded={openMenu === "industries"}
             className={`${styles.dropdownBtn} ${
-              openMenu === "industries" ? styles.dropdownBtnActive : ""
+              openMenu === "industries" || isIndustriesRoute
+                ? styles.dropdownBtnActive
+                : ""
             }`}
           >
             Industries <ChevronDown className={styles.chevron} />
           </button>
 
           {openMenu === "industries" && (
-            <div className={styles.megaPopover}>
-              <div className={styles.megaCard}>
+            <div className={`${styles.megaPopover} ${styles.industriesPopover}`}>
+              <div className={`${styles.megaCard} ${styles.megaCardCompact}`}>
                 <div className={styles.megaEyebrow}>ALL INDUSTRIES</div>
-                <div className={styles.megaGrid}>
-                  <div className={styles.megaRailWrap}>
+                <div className={`${styles.megaGrid} ${styles.megaGridCompact}`}>
+                  <div
+                    className={`${styles.megaRailWrap} ${styles.megaRailWrapCompact}`}
+                  >
                     <div className={styles.megaRail}>
                       {INDUSTRIES_MEGA_MENU.map((ind, idx) => {
                         const isActive = idx === activeIndustryIdx;
+                        const railClass = `${styles.railBtn} ${
+                          isActive ? styles.railBtnActive : ""
+                        }`;
+
                         return (
-                          <button
+                          <Link
                             key={ind.title}
-                            type="button"
+                            href={ind.href ?? ROUTES.TESTIMONIALS}
                             onMouseEnter={() => setActiveIndustryIdx(idx)}
-                            onClick={() => setActiveIndustryIdx(idx)}
-                            className={`${styles.railBtn} ${
-                              isActive ? styles.railBtnActive : ""
-                            }`}
+                            onClick={() => setOpenMenu(null)}
+                            className={railClass}
                           >
                             {isActive && <Play className={styles.railArrow} />}
                             <span>{ind.title}</span>
-                          </button>
+                          </Link>
                         );
                       })}
                     </div>
-                  </div>
-
-                  <div className={styles.subGrid}>
-                    {activeIndustry.items.map((sub) => (
-                      <Link
-                        key={sub.title}
-                        href={ROUTES.TESTIMONIALS}
-                        onClick={() => setOpenMenu(null)}
-                        className={styles.subLink}
-                      >
-                        <div className={styles.subIcon}>
-                          <Building2 size={20} />
-                        </div>
-                        <span className={styles.subTitle}>{sub.title}</span>
-                      </Link>
-                    ))}
                   </div>
                 </div>
               </div>

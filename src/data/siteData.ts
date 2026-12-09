@@ -100,46 +100,57 @@ export const NAV_INDUSTRIES = [
   "Technology",
 ];
 
+export const FOOTER_INDUSTRIES = [
+  { label: "Supply Chain", href: "/industries/supply-chain" },
+  { label: "Retail", href: "/industries/retail" },
+  { label: "Healthcare", href: "/industries/healthcare" },
+  { label: "Banking & Financial Services", href: "/industries/banking-financial-services" },
+  { label: "Telecom & Media", href: "/industries/telecom-media" },
+  { label: "Manufacturing", href: "/industries/manufacturing" },
+];
+
 export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
   {
-    title: "Healthcare",
-    items: [
-      { title: "Clinical Data Analytics" },
-      { title: "Interoperability & FHIR" },
-      { title: "Patient Experience AI" },
-    ],
-  },
-  {
-    title: "Financial Services",
-    items: [
-      { title: "Risk & Fraud Intelligence" },
-      { title: "Regulatory Reporting" },
-      { title: "Core Banking Modernization" },
-    ],
-  },
-  {
-    title: "Manufacturing",
-    items: [
-      { title: "Supply Chain Visibility" },
-      { title: "Predictive Maintenance" },
-      { title: "Smart Factory ERP" },
-    ],
+    title: "Supply Chain",
+    href: "/industries/supply-chain",
+    description:
+      "Unified ERP, procurement, inventory, and logistics intelligence across every link of the supply chain.",
+    items: [],
   },
   {
     title: "Retail",
-    items: [
-      { title: "Demand Forecasting" },
-      { title: "Omnichannel Personalization" },
-      { title: "Inventory Intelligence" },
-    ],
+    href: "/industries/retail",
+    description:
+      "AI-driven demand forecasting, inventory optimization, customer personalization, and margin intelligence.",
+    items: [],
   },
   {
-    title: "Technology",
-    items: [
-      { title: "SaaS Data Platforms" },
-      { title: "GenAI Product Engineering" },
-      { title: "Cloud Scale & FinOps" },
-    ],
+    title: "Healthcare",
+    href: "/industries/healthcare",
+    description:
+      "Compliant data foundations, clinical catalog intelligence, and procurement analytics for healthcare organizations.",
+    items: [],
+  },
+  {
+    title: "Banking & Financial Services",
+    href: "/industries/banking-financial-services",
+    description:
+      "Governed data platforms, risk & fraud analytics, customer master data, and automated payments engineering.",
+    items: [],
+  },
+  {
+    title: "Telecom & Media",
+    href: "/industries/telecom-media",
+    description:
+      "Network & operational analytics, subscriber master data, revenue assurance, and content intelligence.",
+    items: [],
+  },
+  {
+    title: "Manufacturing",
+    href: "/industries/manufacturing",
+    description:
+      "Connected plant data, BOM standardization, predictive maintenance, and computer-vision quality assurance.",
+    items: [],
   },
 ];
 

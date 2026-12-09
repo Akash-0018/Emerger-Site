@@ -7,6 +7,7 @@ export const ROUTES = {
   PARTNERS: "/#partners",
   TESTIMONIALS: "/#testimonials",
   SERVICE_DETAIL: (slug: string) => `/services/${slug}`,
+  INDUSTRY_DETAIL: (slug: string) => `/industries/${slug}`,
 } as const;
 
 export const API_ROUTES = {

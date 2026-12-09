@@ -71,15 +71,14 @@
   color: $color-blue;
   display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
   transition: background-color 0.2s ease;
 
-  @include respond-min($bp-xl) {
-    padding: 0.625rem 0.75rem;
-  }
-
-  &:hover {
-    background-color: #d2e1ff;
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    background-color: $color-blue;
+    color: #ffffff;
+    box-shadow: 0 10px 22px -8px rgba(20, 81, 245, 0.45);
   }
 }
 
@@ -148,24 +147,23 @@
 
 .megaPopover {
   position: absolute;
-  right: 0;
+  left: 0;
   top: 100%;
   padding-top: 0.75rem;
+}
+
+.megaPopoverCompact {
+  left: 0;
 }
 
 .megaCard {
   width: min(680px, calc(100vw - 5rem));
   border-radius: 24px;
   border: 1px solid $color-line;
-  background-color: rgba(255, 255, 255, 0.96);
-  padding: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 1.75rem;
   box-shadow: 0 28px 64px -16px rgba(20, 81, 245, 0.28);
   backdrop-filter: blur(20px);
-
-  @include respond-min($bp-xl) {
-    width: 740px;
-    padding: 1.75rem;
-  }
 }
 
 .megaEyebrow {
@@ -188,9 +186,27 @@
   }
 }
 
+.megaGridCompact {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
 .megaRailWrap {
   border-right: 1px solid $color-line;
   padding-right: 1.25rem;
+}
+
+.megaRailWrapCompact {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.industriesWrap {
+  position: relative;
+}
+
+.industriesPopover {
+  left: 0;
 }
 
 .megaRail {
