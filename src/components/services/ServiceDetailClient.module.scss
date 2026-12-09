@@ -58,7 +58,7 @@
   align-items: center;
 
   @include respond-min($bp-lg) {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.12fr 0.88fr;
     gap: 2.5rem;
   }
 
@@ -72,6 +72,16 @@
   flex-direction: column;
   align-items: flex-start;
   @include reveal-base;
+
+  &.revealHidden {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .badge {
@@ -88,12 +98,33 @@
   box-shadow: 0 6px 18px -10px rgba(20, 81, 245, 0.25);
 }
 
+@keyframes hero-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes badge-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(20, 81, 245, 0.35);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 10px 2px rgba(20, 81, 245, 0.45);
+  }
+}
+
 .badgeBar {
   display: inline-block;
   width: 2.5px;
   height: 0.95rem;
   border-radius: $radius-pill;
   background-color: $color-blue;
+  animation: badge-glow 2.6s ease-in-out infinite;
 }
 
 .heroHeading {
@@ -102,23 +133,25 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
+  white-space: pre-line;
   color: $color-ink;
 
   @include respond-min($bp-sm) {
     margin-top: 1.5rem;
-    font-size: 2.25rem;
+    font-size: 2.15rem;
   }
 
   @include respond-min($bp-md) {
-    font-size: 2.5rem;
+    font-size: 2.35rem;
   }
 
   @include respond-min($bp-lg) {
-    font-size: 2.625rem;
+    font-size: 2.35rem;
+    letter-spacing: -0.03em;
   }
 
   @include respond-min($bp-xl) {
-    font-size: 2.75rem;
+    font-size: 2.5rem;
   }
 }
 
@@ -150,12 +183,43 @@
     transform 0.45s $ease-executive,
     box-shadow 0.45s $ease-executive;
 
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(111, 176, 255, 0.22) 50%,
+      transparent 75%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.8s $ease-executive;
+  }
+
+  &.revealHidden {
+    opacity: 0;
+    transform: translateX(24px) scale(0.97);
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    animation: hero-float 5.5s ease-in-out infinite;
+  }
+
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 30px 56px -18px rgba(20, 81, 245, 0.35);
+    animation-play-state: paused;
+    transform: translateY(-6px);
+    box-shadow: 0 32px 60px -16px rgba(20, 81, 245, 0.4);
+
+    &::after {
+      transform: translateX(110%);
+    }
 
     .heroImage {
-      transform: scale(1.03);
+      transform: scale(1.045);
     }
   }
 }
@@ -170,16 +234,26 @@
 
 .valueSection {
   padding-top: 2.5rem;
-  padding-bottom: 3rem;
+  padding-bottom: 2.5rem;
 
   @include respond-min($bp-md) {
-    padding-top: 3.5rem;
-    padding-bottom: 4rem;
+    padding-top: 3.25rem;
+    padding-bottom: 3rem;
+  }
+}
+
+.valueSectionCarousel {
+  padding-top: 0;
+  padding-bottom: 1.5rem;
+
+  @include respond-min($bp-md) {
+    padding-top: 0;
+    padding-bottom: 2rem;
   }
 }
 
 .valueInner {
-  @include container($container-wide);
+  @include container(1080px);
 }
 
 .valueHeader {
@@ -190,12 +264,12 @@
 
 .revealVisible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .revealHidden {
   opacity: 0;
-  transform: translateY(1.25rem);
+  transform: translateY(1.75rem) scale(0.96);
 }
 
 .valueHeading {
@@ -223,6 +297,13 @@
   height: 3px;
   border-radius: $radius-pill;
   background-color: $color-blue;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s $ease-executive 0.15s;
+}
+
+.revealVisible .headingTopBar {
+  transform: scaleX(1);
 }
 
 .valueGrid {
@@ -243,45 +324,42 @@
 
 .stickyTrack {
   position: relative;
-  height: 175vh;
+  height: 165vh;
 
   @include respond-min($bp-md) {
-    height: 190vh;
+    height: 185vh;
   }
 }
 
 .stickyStage {
   position: sticky;
   top: 0;
-  min-height: 100vh;
+  height: 100svh;
+  min-height: 540px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
-  padding: 1.5rem 0;
-
-  @include respond-min($bp-md) {
-    height: 100vh;
-    padding: 2rem 0;
-  }
+  padding-top: 5.5rem;
+  padding-bottom: 1.5rem;
 }
 
 .carouselViewport {
-  width: 100%;
+  width: auto;
   overflow: hidden;
-  padding: 1.25rem 0 1.75rem;
-  margin: -1.25rem 0 -1.75rem;
+  padding: 1.75rem 1.25rem 2.5rem;
+  margin: -1.75rem -1.25rem -2.5rem;
 }
 
 .valueCarouselRail {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
   cursor: grab;
   user-select: none;
   will-change: transform;
 
   @include respond-min($bp-md) {
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 }
 
@@ -290,57 +368,24 @@
 }
 
 .valueCardSlide {
-  flex: 0 0 100%;
+  flex: 0 0 85%;
 
   @include respond-min($bp-sm) {
-    flex: 0 0 calc((100% - 1.5rem) / 2);
+    flex: 0 0 calc((100% - 1.25rem) / 2);
   }
 
   @include respond-min($bp-lg) {
-    flex: 0 0 calc((100% - 3.5rem) / 3);
-  }
-}
-
-.progressRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.progressTrack {
-  flex: 1;
-  height: 3px;
-  border-radius: $radius-pill;
-  background-color: rgba(20, 81, 245, 0.12);
-  overflow: hidden;
-}
-
-.progressFill {
-  display: block;
-  width: 0%;
-  height: 100%;
-  border-radius: $radius-pill;
-  background: linear-gradient(90deg, $color-blue 0%, $color-sky 100%);
-  transition: width 0.08s linear;
-}
-
-.progressHint {
-  font-family: $font-mono;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: $color-muted;
-  white-space: nowrap;
-
-  @include respond-min($bp-sm) {
-    font-size: 0.75rem;
+    flex: 0 0 calc((100% - 3rem) / 3);
   }
 }
 
 .erpPlatformsSection {
-  margin-top: 4rem;
+  margin-top: 1.5rem;
   @include reveal-base;
+
+  @include respond-min($bp-md) {
+    margin-top: 2rem;
+  }
 }
 
 .erpIntro {
@@ -380,6 +425,8 @@
 }
 
 .erpLogoCard {
+  position: relative;
+  overflow: hidden;
   @include flex-center;
   min-height: 4.75rem;
   padding: 0.875rem 1rem;
@@ -387,25 +434,70 @@
   border: 1px solid rgba(217, 228, 251, 0.85);
   background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
   box-shadow: 0 12px 30px -18px rgba(20, 81, 245, 0.2);
-  transition: transform 0.3s $ease-executive, box-shadow 0.3s $ease-executive;
+  cursor: pointer;
+  transition: opacity 0.65s $ease-executive,
+    transform 0.38s $ease-executive,
+    box-shadow 0.38s $ease-executive,
+    border-color 0.3s ease;
 
   @include respond-min($bp-sm) {
     min-height: 6.25rem;
-    padding: 1.25rem 1.5rem;
+    padding: 1rem 1.25rem;
   }
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 36px -16px rgba(20, 81, 245, 0.28);
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(20, 81, 245, 0.08) 48%,
+      transparent 76%
+    );
+    transform: translateX(-115%);
+    transition: transform 0.65s $ease-executive;
+  }
+
+  &:hover,
+  &:active,
+  &:focus-within {
+    transition-delay: 0ms;
+    transform: translateY(-8px);
+    border-color: $color-line-hover;
+    box-shadow:
+      0 24px 48px -12px rgba(20, 81, 245, 0.3),
+      0 12px 24px -8px rgba(111, 176, 255, 0.24);
+
+    &::after {
+      transform: translateX(115%);
+    }
+
+    .cardTopAccent {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .erpLogoImg {
+      transform: scale(1.06);
+    }
   }
 }
 
 .erpLogoImg {
+  position: relative;
+  z-index: $z-base;
   display: block;
-  max-height: 2.35rem;
+  max-height: 2.75rem;
   max-width: 100%;
   width: auto;
   object-fit: contain;
+  transition: transform 0.38s $ease-executive;
+
+  @include respond-min($bp-sm) {
+    max-height: 3.5rem;
+  }
 }
 
 .valueCard {
@@ -419,8 +511,13 @@
   background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 36%, #dceaff 100%);
   padding: 1.75rem 1.25rem 1.25rem;
   min-height: 16.5rem;
+  cursor: pointer;
   @include reveal-base;
   @include card-float-glow;
+  transition: opacity 0.7s $ease-executive,
+    transform 0.38s $ease-executive,
+    box-shadow 0.38s $ease-executive,
+    border-color 0.3s ease;
 
   @include respond-min($bp-sm) {
     padding: 2rem 1.5rem 1.5rem;
@@ -432,24 +529,60 @@
     min-height: 20rem;
   }
 
-  &:hover {
+  &:hover,
+  &:active,
+  &:focus-within,
+  &.valueCardActive {
     transition-delay: 0ms;
+    transform: translateY(-8px);
+    border-color: $color-line-hover;
+    box-shadow:
+      0 24px 48px -12px rgba(20, 81, 245, 0.32),
+      0 12px 24px -8px rgba(111, 176, 255, 0.28);
 
-    .cardTopAccent {
+    &::after {
       opacity: 1;
     }
 
+    .cardTopAccent {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
     .pillarNum {
-      color: rgba(20, 81, 245, 0.18);
-      transform: translateY(-2px);
+      color: rgba(20, 81, 245, 0.16);
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .pillarTitle {
+      color: $color-blue-deep;
     }
 
     .pillarBtn {
-      transform: translateY(-2px) scale(1.06);
+      transform: translateY(-2px) scale(1.08);
       background-color: $color-blue;
       border-color: $color-blue;
       color: $color-bg;
+      box-shadow: 0 0 0 6px rgba(20, 81, 245, 0.16);
+
+      svg {
+        transform: translate(1.5px, -1.5px);
+      }
     }
+  }
+
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at 85% 90%,
+      rgba(20, 81, 245, 0.08),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
   }
 }
 
@@ -461,7 +594,9 @@
   height: 3px;
   background: linear-gradient(90deg, $color-blue 0%, $color-sky 100%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.3s ease, transform 0.42s $ease-executive;
 }
 
 .delay0 {
@@ -484,7 +619,7 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: rgba(20, 81, 245, 0.065);
+  color: rgba(20, 81, 245, 0.038);
   pointer-events: none;
   user-select: none;
   transition: color 0.3s ease, transform 0.35s $ease-executive;
@@ -500,7 +635,9 @@
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
+  white-space: pre-line;
   color: $color-ink;
+  transition: color 0.25s ease;
 }
 
 .pillarDesc {
@@ -530,11 +667,23 @@
   box-shadow: 0 8px 18px -8px rgba(20, 81, 245, 0.28);
   transition: transform 0.25s $ease-executive,
     background-color 0.25s ease,
-    color 0.25s ease;
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  svg {
+    transition: transform 0.25s $ease-executive;
+  }
 
   &:hover {
     transform: translateY(-2px);
     background-color: $color-blue;
     color: $color-bg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeBar,
+  .heroVisualWrap.revealVisible {
+    animation: none;
   }
 }

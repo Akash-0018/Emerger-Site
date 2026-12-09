@@ -43,14 +43,18 @@ export function useStickyHorizontalRail({
     let isVisible = true;
 
     const measure = () => {
-      const viewW = viewport.clientWidth;
+      const cs = getComputedStyle(viewport);
+      const padX =
+        (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const viewW = viewport.clientWidth - padX;
       const railW = rail.scrollWidth;
       maxShift = Math.max(0, railW - viewW);
     };
 
     const updateTarget = () => {
       const max = Math.max(1, track.offsetHeight - stage.offsetHeight);
-      const p = clamp(-track.getBoundingClientRect().top / max, 0, 1);
+      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+      const p = clamp((stickyTop - track.getBoundingClientRect().top) / max, 0, 1);
       const rawTarget = rm ? drag : -p * maxShift + drag;
       target = clamp(rawTarget, -maxShift, 0);
       drag = target - (rm ? 0 : -p * maxShift);
@@ -97,6 +101,12 @@ export function useStickyHorizontalRail({
     };
     window.addEventListener("resize", onResize);
 
+    const ro = new ResizeObserver(() => {
+      onResize();
+    });
+    ro.observe(viewport);
+    ro.observe(rail);
+
     const io = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
@@ -126,6 +136,7 @@ export function useStickyHorizontalRail({
 
     return () => {
       cancelAnimationFrame(rafId);
+      ro.disconnect();
       io.disconnect();
       window.removeEventListener("resize", onResize);
       rail.removeEventListener("pointerdown", onDown);
