@@ -157,13 +157,25 @@
 }
 
 .megaCard {
-  width: min(680px, calc(100vw - 5rem));
+  width: min(720px, calc(100vw - 3rem));
   border-radius: 24px;
   border: 1px solid $color-line;
   background-color: rgba(255, 255, 255, 0.95);
-  padding: 1.75rem;
+  padding: 1.5rem 1.75rem;
   box-shadow: 0 28px 64px -16px rgba(20, 81, 245, 0.28);
   backdrop-filter: blur(20px);
+
+  @include respond-min($bp-xl) {
+    width: min(760px, calc(100vw - 3rem));
+  }
+}
+
+.megaCardCompact {
+  width: min(340px, calc(100vw - 3rem));
+
+  @include respond-min($bp-xl) {
+    width: min(340px, calc(100vw - 3rem));
+  }
 }
 
 .megaEyebrow {
@@ -177,12 +189,12 @@
 
 .megaGrid {
   display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: 235px minmax(0, 1fr);
   gap: 1.25rem;
 
   @include respond-min($bp-xl) {
-    grid-template-columns: 270px 1fr;
-    gap: 1.75rem;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
 
@@ -252,16 +264,17 @@
 
 .subGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
-  gap: 1.25rem;
+  gap: 0.875rem 1rem;
   padding-top: 0.25rem;
 }
 
 .subLink {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
+  min-width: 0;
+  gap: 0.75rem;
   border-radius: $radius-lg;
   padding: 0.5rem;
   transition: transform 0.2s ease, background-color 0.2s ease;
@@ -283,8 +296,8 @@
 
 .subIcon {
   @include flex-center;
-  height: 3rem;
-  width: 3rem;
+  height: 2.5rem;
+  width: 2.5rem;
   flex-shrink: 0;
   border-radius: $radius-md;
   border: 1px solid $color-line;
@@ -292,14 +305,25 @@
   color: $color-blue;
   box-shadow: 0 6px 16px -6px rgba(20, 81, 245, 0.25);
   transition: background-color 0.2s ease, color 0.2s ease;
+
+  @include respond-min($bp-xl) {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
 }
 
 .subTitle {
-  font-size: 0.9375rem;
+  min-width: 0;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.35;
+  overflow-wrap: break-word;
   color: $color-ink;
   transition: color 0.2s ease;
+
+  @include respond-min($bp-xl) {
+    font-size: 0.9375rem;
+  }
 }
 
 .ctaBtn {
