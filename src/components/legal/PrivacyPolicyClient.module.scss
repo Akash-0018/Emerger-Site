@@ -1,0 +1,326 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+@keyframes shield-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.16);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.16);
+  }
+}
+
+@keyframes privacy-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes privacy-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.pageRoot {
+  min-height: 100vh;
+  background-color: $color-bg;
+  color: $color-ink;
+}
+
+.navContainer {
+  @include container($container-wide);
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.heroSection {
+  @include container($container-wide);
+  padding-top: 0.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.heroBanner {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  border: 1px solid rgba(217, 228, 251, 0.85);
+  background: linear-gradient(155deg, #ffffff 0%, #f1f6ff 55%, #dceaff 100%);
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.2);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  @include reveal-base;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: 1fr 1.15fr;
+    padding: 2.75rem 3.5rem;
+    min-height: 14.5rem;
+  }
+}
+
+.heroLeft {
+  display: flex;
+  align-items: center;
+}
+
+.heroTitle {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.125rem;
+  }
+}
+
+.heroBar {
+  display: inline-block;
+  width: 3.5px;
+  height: 1.5rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heroGraphic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 13.5rem;
+  cursor: pointer;
+
+  &:hover {
+    .orbitRingOuter {
+      border-color: rgba(20, 81, 245, 0.38);
+      animation-duration: 12s;
+    }
+
+    .orbitRingInner {
+      border-color: rgba(20, 81, 245, 0.45);
+      animation-duration: 8s;
+    }
+
+    .orbitDot {
+      transform: scale(1.25);
+      box-shadow: 0 0 12px rgba(20, 81, 245, 0.75);
+    }
+
+    .heroGraphicImg {
+      transform: translateY(-2px) scale(1.2);
+    }
+  }
+}
+
+.orbitStage {
+  position: absolute;
+  inset: 0;
+  @include flex-center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.orbitRingOuter {
+  position: absolute;
+  width: 23rem;
+  height: 12.5rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(20, 81, 245, 0.2);
+  animation: privacy-orbit-cw 22s linear infinite;
+  transition: border-color 0.3s ease;
+}
+
+.orbitRingInner {
+  position: absolute;
+  width: 16.5rem;
+  height: 9.25rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(20, 81, 245, 0.25);
+  animation: privacy-orbit-ccw 16s linear infinite;
+  transition: border-color 0.3s ease;
+}
+
+.orbitDot {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  box-shadow: 0 0 8px rgba(20, 81, 245, 0.55);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orbitDotA {
+  top: -0.25rem;
+  left: 50%;
+}
+
+.orbitDotB {
+  bottom: -0.25rem;
+  left: 50%;
+}
+
+.orbitDotC {
+  top: 50%;
+  left: -0.25rem;
+}
+
+.orbitDotD {
+  top: 50%;
+  right: -0.25rem;
+}
+
+.heroGraphicImg {
+  position: relative;
+  z-index: $z-base;
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  object-fit: contain;
+  animation: shield-float 4.5s ease-in-out infinite;
+  transition: transform 0.4s $ease-executive;
+}
+
+.docSection {
+  padding-top: 0.5rem;
+  padding-bottom: 4rem;
+}
+
+.docContainer {
+  @include container(56rem);
+}
+
+.docCard {
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 2.5rem 1.5rem;
+  box-shadow: 0 22px 54px -28px rgba(20, 81, 245, 0.14);
+  @include reveal-base;
+
+  @include respond-min($bp-md) {
+    padding: 3.5rem 4rem;
+  }
+}
+
+.docHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.docTitle {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.25rem;
+  }
+}
+
+.docTitleWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.docTopBar {
+  position: absolute;
+  top: -0.45rem;
+  left: 0;
+  width: 1.5rem;
+  height: 3px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.sectionList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.policyBlock {
+  padding-left: 0.85rem;
+  border-left: 2px solid transparent;
+  transition: border-color 0.25s ease;
+
+  &:hover {
+    border-left-color: rgba(20, 81, 245, 0.35);
+  }
+}
+
+.blockTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: $color-ink;
+}
+
+.blockText {
+  margin: 0.55rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  color: $color-muted;
+}
+
+.bulletList {
+  margin: 0.65rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bulletItem {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $color-muted;
+}
+
+.bulletLabel {
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.emailLink {
+  color: $color-blue;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: $color-blue-deep;
+  }
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.revealHidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}

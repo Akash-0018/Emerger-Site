@@ -181,7 +181,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             © 2026 Emergere Technologies. All Rights Reserved.
           </p>
           <div className={styles.legalRight}>
-            <Link href="#top" className={styles.privacyPill}>
+            <Link href={ROUTES.PRIVACY_POLICY} className={styles.privacyPill}>
               <span className={styles.privacyDot} />
               Privacy Policy
             </Link>
