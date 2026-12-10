@@ -50,11 +50,8 @@
 .heroBanner {
   position: relative;
   overflow: hidden;
-  border-radius: $radius-2xl;
-  border: 1px solid rgba(217, 228, 251, 0.85);
-  background: linear-gradient(155deg, #ffffff 0%, #f1f6ff 55%, #dceaff 100%);
+  @include hero-card-surface;
   padding: 2.25rem 1.75rem;
-  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.2);
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;

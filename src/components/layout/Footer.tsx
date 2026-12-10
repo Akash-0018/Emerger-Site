@@ -104,14 +104,10 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                 </li>
               ))}
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenContact}
-                  className={styles.colLink}
-                >
+                <Link href={ROUTES.CONTACT} className={styles.colLink}>
                   <Play className={styles.colBullet} />
                   Contact Us
-                </button>
+                </Link>
               </li>
             </ul>
           </div>

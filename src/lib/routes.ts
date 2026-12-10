@@ -1,9 +1,11 @@
 export const ROUTES = {
   HOME: "/",
-  COMPANY: "/#stats",
+  COMPANY: "/about",
   SERVICES: "/#services",
   PRESENCE: "/#presence",
-  CULTURE: "/#culture",
+  CULTURE: "/careers",
+  CAREERS: "/careers",
+  CONTACT: "/contact",
   PARTNERS: "/#partners",
   TESTIMONIALS: "/#testimonials",
   SERVICE_DETAIL: (slug: string) => `/services/${slug}`,

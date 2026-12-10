@@ -12,19 +12,14 @@ interface HeroSectionProps {
   onOpenContact: () => void;
 }
 
-interface CursorPosition {
-  x: number;
-  y: number;
-}
-
 export function HeroSection({ onOpenContact }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const pcRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const rippleRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const aiBarRef = useRef<HTMLElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
 
   const [da, setDa] = useState(0);
   const [dp, setDp] = useState("0.0");
@@ -34,10 +29,10 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
   const [aiWidth, setAiWidth] = useState(0);
 
   const [heroReady, setHeroReady] = useState(false);
-  const [cursorPos, setCursorPos] = useState<CursorPosition>({ x: 385, y: 120 });
-  const [cursorClicking, setCursorClicking] = useState(false);
   const [activeCardIdx, setActiveCardIdx] = useState<number | null>(null);
-  const userInteractingRef = useRef(false);
+  const rippleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
 
   useEffect(() => {
     if (aiBarRef.current) {
@@ -45,13 +40,33 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
     }
   }, [aiWidth]);
 
-  useEffect(() => {
-    if (cursorRef.current) {
-      cursorRef.current.style.transform = `translate(${cursorPos.x}px, ${cursorPos.y}px) scale(${
-        cursorClicking ? 0.84 : 1
-      })`;
+  const triggerCardRipple = (
+    idx: number,
+    e: React.MouseEvent<HTMLDivElement>,
+    activate = false
+  ) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const rx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    const ry = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+    card.style.setProperty("--rx", `${rx.toFixed(1)}%`);
+    card.style.setProperty("--ry", `${ry.toFixed(1)}%`);
+
+    const rippleEl = rippleRefs.current[idx];
+    if (rippleEl) {
+      rippleEl.classList.remove(styles.cardRippleActive);
+      void rippleEl.offsetWidth;
+      rippleEl.classList.add(styles.cardRippleActive);
     }
-  }, [cursorPos, cursorClicking]);
+
+    if (activate) {
+      setActiveCardIdx(idx);
+      if (rippleTimerRef.current) clearTimeout(rippleTimerRef.current);
+      rippleTimerRef.current = setTimeout(() => {
+        setActiveCardIdx(null);
+      }, 420);
+    }
+  };
 
   useEffect(() => {
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -155,40 +170,6 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
       parallaxRaf = requestAnimationFrame(runParallax);
     }
 
-    const tourTargets = [
-      { x: 450, y: 115 },
-      { x: 95, y: 235 },
-      { x: 165, y: 418 },
-      { x: 455, y: 392 },
-    ];
-    let tourStep = 0;
-    let clickTimeout: ReturnType<typeof setTimeout> | undefined;
-    let releaseTimeout: ReturnType<typeof setTimeout> | undefined;
-
-    const runTourStep = () => {
-      if (rm || !isVisible || userInteractingRef.current) return;
-      const idx = tourStep % tourTargets.length;
-      const target = tourTargets[idx];
-      setCursorPos(target);
-
-      clickTimeout = setTimeout(() => {
-        if (userInteractingRef.current) return;
-        setCursorClicking(true);
-        setActiveCardIdx(idx);
-        releaseTimeout = setTimeout(() => {
-          setCursorClicking(false);
-          setActiveCardIdx(null);
-        }, 420);
-      }, 750);
-
-      tourStep += 1;
-    };
-
-    const tourStart = setTimeout(runTourStep, 900);
-    const tourInterval = !rm
-      ? setInterval(runTourStep, ANIMATION_TIMING.CURSOR_TOUR_MS)
-      : undefined;
-
     const animateValue = (
       to: number,
       dec: number,
@@ -277,10 +258,7 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
     return () => {
       clearTimeout(initTimer);
       clearTimeout(liveEnableTimer);
-      clearTimeout(tourStart);
-      if (clickTimeout) clearTimeout(clickTimeout);
-      if (releaseTimeout) clearTimeout(releaseTimeout);
-      if (tourInterval) clearInterval(tourInterval);
+      if (rippleTimerRef.current) clearTimeout(rippleTimerRef.current);
       if (walkInterval) clearInterval(walkInterval);
       cancelAnimationFrame(parallaxRaf);
       hero.removeEventListener("pointermove", onHeroPointerMove);
@@ -367,16 +345,7 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
             </div>
           </div>
 
-          <div
-            ref={wrapRef}
-            onMouseEnter={() => {
-              userInteractingRef.current = true;
-            }}
-            onMouseLeave={() => {
-              userInteractingRef.current = false;
-            }}
-            className={styles.stageWrap}
-          >
+          <div ref={wrapRef} className={styles.stageWrap}>
             <div ref={stageRef} className={styles.stage}>
               <div
                 ref={(el) => {
@@ -386,10 +355,19 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
               >
                 <div className={styles.persp}>
                   <div
+                    onMouseEnter={(e) => triggerCardRipple(0, e)}
+                    onClick={(e) => triggerCardRipple(0, e, true)}
                     className={`${styles.card} ${
                       activeCardIdx === 0 ? styles.cardActive : ""
                     }`}
                   >
+                    <span
+                      ref={(el) => {
+                        rippleRefs.current[0] = el;
+                      }}
+                      aria-hidden="true"
+                      className={styles.cardRipple}
+                    />
                     <h6 className={styles.cardHeader}>
                       <Cloud className={styles.cardIcon} />
                       Data &amp; Analytics
@@ -453,10 +431,19 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
               >
                 <div className={styles.persp}>
                   <div
+                    onMouseEnter={(e) => triggerCardRipple(1, e)}
+                    onClick={(e) => triggerCardRipple(1, e, true)}
                     className={`${styles.card} ${
                       activeCardIdx === 1 ? styles.cardActive : ""
                     }`}
                   >
+                    <span
+                      ref={(el) => {
+                        rippleRefs.current[1] = el;
+                      }}
+                      aria-hidden="true"
+                      className={styles.cardRipple}
+                    />
                     <h6 className={styles.cardHeader}>
                       <Database className={styles.cardIcon} />
                       Data Processed
@@ -478,10 +465,19 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
               >
                 <div className={styles.persp}>
                   <div
+                    onMouseEnter={(e) => triggerCardRipple(2, e)}
+                    onClick={(e) => triggerCardRipple(2, e, true)}
                     className={`${styles.card} ${
                       activeCardIdx === 2 ? styles.cardActive : ""
                     }`}
                   >
+                    <span
+                      ref={(el) => {
+                        rippleRefs.current[2] = el;
+                      }}
+                      aria-hidden="true"
+                      className={styles.cardRipple}
+                    />
                     <h6 className={styles.cardHeader}>
                       <Cpu className={styles.cardIcon} />
                       AI Workloads
@@ -506,10 +502,19 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
               >
                 <div className={styles.persp}>
                   <div
+                    onMouseEnter={(e) => triggerCardRipple(3, e)}
+                    onClick={(e) => triggerCardRipple(3, e, true)}
                     className={`${styles.card} ${
                       activeCardIdx === 3 ? styles.cardActive : ""
                     }`}
                   >
+                    <span
+                      ref={(el) => {
+                        rippleRefs.current[3] = el;
+                      }}
+                      aria-hidden="true"
+                      className={styles.cardRipple}
+                    />
                     <h6 className={styles.cardHeader}>
                       <Cloud className={styles.cardIcon} />
                       Cloud Usage
@@ -520,43 +525,6 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <div
-                ref={cursorRef}
-                aria-hidden="true"
-                className={styles.cursorWrap}
-              >
-                {cursorClicking && <span className={styles.cursorRipple} />}
-                <svg
-                  width="46"
-                  height="46"
-                  viewBox="0 0 54 54"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className={styles.cursorSvg}
-                >
-                  <defs>
-                    <linearGradient
-                      id="heroCursorGrad"
-                      x1="6"
-                      y1="6"
-                      x2="46"
-                      y2="46"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop offset="0%" stopColor="#FFFFFF" />
-                      <stop offset="100%" stopColor="#CBE0FF" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M11 8L46 25L29 30L24 47L11 8Z"
-                    fill="url(#heroCursorGrad)"
-                    stroke="#FFFFFF"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
-                </svg>
               </div>
             </div>
           </div>

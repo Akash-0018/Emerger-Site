@@ -1,0 +1,993 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ceo-pill-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pageRoot {
+  min-height: 100vh;
+  background-color: $color-bg;
+  color: $color-ink;
+}
+
+.navContainer {
+  @include container($container-wide);
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.containerWide {
+  @include container($container-wide);
+}
+
+.heroSection {
+  @include container($container-wide);
+  padding-top: 0.5rem;
+  padding-bottom: 3rem;
+}
+
+.heroCard {
+  @include hero-card-surface;
+  padding: 2.25rem 1.5rem;
+
+  @include respond-min($bp-md) {
+    padding: 3rem 3.5rem;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  @include reveal-base;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+  box-shadow: 0 6px 18px -10px rgba(20, 81, 245, 0.25);
+}
+
+.badgeBar {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.95rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heroHeading {
+  margin: 1.35rem 0 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.5rem;
+  }
+
+  @include respond-min($bp-lg) {
+    font-size: 2.75rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.heroDesc {
+  margin: 1.15rem 0 0;
+  max-width: 31rem;
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  color: $color-muted;
+
+  @include respond-min($bp-md) {
+    font-size: 1rem;
+  }
+}
+
+.heroOrbitWrap {
+  position: relative;
+  height: 18rem;
+  @include flex-center;
+  @include reveal-base;
+
+  &:hover {
+    .orbitRingOuter {
+      border-color: rgba(20, 81, 245, 0.35);
+      animation-duration: 14s;
+    }
+
+    .orbitRingInner {
+      border-color: rgba(20, 81, 245, 0.42);
+      animation-duration: 10s;
+    }
+  }
+}
+
+.orbitRingOuter {
+  position: absolute;
+  width: 17.5rem;
+  height: 17.5rem;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(20, 81, 245, 0.18);
+  animation: orbit-cw 24s linear infinite;
+}
+
+.orbitRingInner {
+  position: absolute;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 81, 245, 0.14);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(220, 234, 255, 0.25) 100%
+  );
+  animation: orbit-ccw 18s linear infinite;
+}
+
+.orbitDot {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  box-shadow: 0 0 8px rgba(20, 81, 245, 0.5);
+}
+
+.orbitDotA { top: -0.22rem; left: 50%; }
+.orbitDotB { bottom: -0.22rem; left: 50%; }
+.orbitDotC { top: 50%; left: -0.22rem; }
+.orbitDotD { top: 50%; right: -0.22rem; }
+
+.orbitNode {
+  position: absolute;
+  z-index: $z-base;
+  @include flex-center;
+  width: 4.35rem;
+  height: 4.35rem;
+  border-radius: 1.15rem;
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 30px -12px rgba(20, 81, 245, 0.28);
+  transition: transform 0.3s $ease-executive, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 18px 36px -10px rgba(20, 81, 245, 0.4);
+  }
+}
+
+.orbitNodeInner {
+  @include flex-center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #2575fc 0%, #0b52f5 100%);
+  color: #ffffff;
+}
+
+.nodeTopLeft { top: 0.75rem; left: calc(50% - 8.25rem); }
+.nodeTopRight { top: 0.75rem; right: calc(50% - 8.25rem); }
+.nodeBotLeft { bottom: 0.75rem; left: calc(50% - 8.25rem); }
+.nodeBotRight { bottom: 0.75rem; right: calc(50% - 8.25rem); }
+
+.centerLogoHalo {
+  position: relative;
+  z-index: $z-base;
+  @include flex-center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 44px -14px rgba(20, 81, 245, 0.32);
+}
+
+.centerLogoCircle {
+  @include flex-center;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1b65ff 0%, #093cc4 100%);
+}
+
+.centerLogoSquare {
+  @include flex-center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  background-color: #ffffff;
+  box-shadow: 0 6px 14px -4px rgba(5, 12, 43, 0.25);
+}
+
+.centerLogoMark {
+  display: block;
+  width: 1.55rem;
+  height: 1.55rem;
+  object-fit: contain;
+}
+
+/* How We Work */
+.workSection {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  @include reveal-base;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.25rem;
+  }
+}
+
+.headingWithBar {
+  position: relative;
+  display: inline-block;
+}
+
+.headingTopBar {
+  position: absolute;
+  top: -0.45rem;
+  left: 0;
+  width: 1.5rem;
+  height: 3px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.workGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 3.5rem;
+  }
+}
+
+.workDiagramWrap {
+  @include reveal-base;
+  display: flex;
+  justify-content: center;
+}
+
+.workDiagramImg {
+  display: block;
+  width: 100%;
+  max-width: 33rem;
+  height: auto;
+  border-radius: $radius-2xl;
+  box-shadow: 0 18px 42px -24px rgba(20, 81, 245, 0.22);
+  transition: transform 0.35s $ease-executive;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.workCopyCol {
+  @include reveal-base;
+}
+
+.workDesc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: $color-muted;
+
+  @include respond-min($bp-md) {
+    font-size: 1rem;
+  }
+}
+
+/* Founder / CEO Note */
+.founderSection {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.founderGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+  }
+}
+
+.founderNoteCol {
+  @include reveal-base;
+}
+
+.founderBody {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: $color-muted;
+}
+
+.quoteCard {
+  margin: 1.5rem 0 0;
+  max-width: 24.5rem;
+  border-radius: $radius-lg;
+  border: 1px solid $color-line;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+  padding: 0.95rem 1.25rem;
+  box-shadow: 0 14px 30px -18px rgba(20, 81, 245, 0.22);
+  transition: transform 0.35s $ease-executive,
+    border-color 0.25s ease,
+    box-shadow 0.35s $ease-executive;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: $color-line-hover;
+    box-shadow: 0 18px 36px -16px rgba(20, 81, 245, 0.28);
+  }
+}
+
+.quoteText {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-style: italic;
+  color: $color-ink;
+}
+
+.founderMeta {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.founderAuthor {
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: $color-blue;
+}
+
+.linkedinBtn {
+  @include flex-center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background-color: $color-blue;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(20, 81, 245, 0.4);
+  transition: transform 0.25s $ease-executive,
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: $color-blue-deep;
+  }
+}
+
+.founderPortraitCol {
+  @include reveal-base;
+  display: flex;
+  justify-content: center;
+}
+
+.portraitStage {
+  position: relative;
+  width: 100%;
+  max-width: 29rem;
+  height: 25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+
+  &:hover {
+    .portraitBlueBg {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .portraitImg {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .founderPill {
+      border-color: $color-line-hover;
+      box-shadow: 0 20px 36px -12px rgba(20, 81, 245, 0.35);
+      transform: translate(-4px, -4px);
+    }
+  }
+}
+
+.portraitBlueBg {
+  position: absolute;
+  right: 2.25rem;
+  bottom: 0;
+  width: 44%;
+  height: 82%;
+  border-radius: $radius-xl;
+  object-fit: cover;
+  mask-image: linear-gradient(to bottom, #000000 72%, transparent 100%);
+  box-shadow: 0 24px 48px -18px rgba(10, 56, 185, 0.35);
+  transition: transform 0.55s $ease-executive, opacity 0.6s $ease-executive;
+}
+
+.portraitImg {
+  position: relative;
+  z-index: $z-base;
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  margin-right: 1.5rem;
+  mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%);
+  transition: transform 0.55s $ease-executive, opacity 0.65s $ease-executive;
+}
+
+.founderPill {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 24%;
+  z-index: $z-elevated;
+  max-width: 13.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: rgba(255, 255, 255, 0.96);
+  padding: 0.6rem 0.95rem;
+  box-shadow: 0 14px 28px -12px rgba(5, 12, 43, 0.28);
+  animation: ceo-pill-float 4.5s ease-in-out infinite;
+  transition: transform 0.4s $ease-executive,
+    border-color 0.25s ease,
+    box-shadow 0.4s $ease-executive;
+}
+
+.founderPillRole {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: $color-ink;
+}
+
+.founderPillOrg {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: $color-muted;
+}
+
+/* Recognition Cards */
+.awardsGrid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 1.5rem;
+  }
+}
+
+.awardFeaturedCard {
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1.25rem;
+  box-shadow: 0 16px 38px -22px rgba(20, 81, 245, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  @include reveal-base;
+  @include card-float-glow;
+}
+
+.awardFeaturedVisual {
+  position: relative;
+  height: 13.5rem;
+  border-radius: $radius-xl;
+  background: linear-gradient(145deg, #1b65ff 0%, #0a3bc2 100%);
+  @include flex-center;
+  overflow: hidden;
+}
+
+.awardFeaturedImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trophyBadge {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  @include flex-center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $radius-pill;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #f59e0b;
+  box-shadow: 0 10px 22px -8px rgba(5, 12, 43, 0.35);
+}
+
+.ribbonBadge {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.85rem;
+  @include flex-center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  border: 3px solid #ffffff;
+  color: #ffffff;
+}
+
+.awardFeaturedBody {
+  padding: 1.15rem 0.25rem 0.25rem;
+}
+
+.awardPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: $radius-pill;
+  background-color: $color-chip;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $color-blue;
+}
+
+.awardDot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.awardTitle {
+  margin: 0.65rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: $color-ink;
+}
+
+.awardSubtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $color-blue;
+}
+
+.awardNote {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  color: $color-muted;
+}
+
+.awardsRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.awardSideCard {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.15rem;
+  align-items: center;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1rem;
+  box-shadow: 0 14px 32px -20px rgba(20, 81, 245, 0.16);
+  @include reveal-base;
+  @include card-float-glow;
+}
+
+.awardSideThumb {
+  position: relative;
+  height: 7.25rem;
+  border-radius: $radius-lg;
+  background-color: #f4f8ff;
+  overflow: hidden;
+  @include flex-center;
+}
+
+.awardSideImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ribbonBadgeSmall {
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  @include flex-center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.awardSideBody {
+  min-width: 0;
+}
+
+/* Work, the Emergere Way */
+.waySection {
+  padding: 1.5rem 0 3.5rem;
+}
+
+.wayStickyTrack {
+  position: relative;
+
+  @include respond-min($bp-lg) {
+    height: 360vh;
+  }
+}
+
+.wayStickyStage {
+  @include respond-min($bp-lg) {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.wayContainer {
+  border-radius: $radius-2xl;
+  border: 1px solid rgba(217, 228, 251, 0.85);
+  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 55%, #deebff 100%);
+  padding: 2rem 1.5rem;
+  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.16);
+
+  @include respond-min($bp-md) {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.wayHeader {
+  text-align: center;
+  max-width: 44rem;
+  margin: 0 auto 1.75rem;
+  @include reveal-base;
+}
+
+.wayDesc {
+  margin: 0.9rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $color-muted;
+}
+
+.wayShowcase {
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  box-shadow: 0 24px 52px -20px rgba(5, 12, 43, 0.45);
+  aspect-ratio: 1144 / 561;
+  @include reveal-base;
+}
+
+.waySliderTrack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.65s $ease-executive;
+}
+
+.waySlideItem {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.wayBannerWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.wayBannerImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wayOverlaySlot {
+  position: absolute;
+  top: 12.6%;
+  right: 4.5%;
+  width: 55.4%;
+  height: 74.8%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  @include flex-center;
+  background-color: #ffffff;
+}
+
+.wayOverlayImg {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+}
+
+.wayOverlayTriple {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.wayOverlayTripleImg {
+  max-width: 100%;
+  max-height: 82%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.wayCustomSlide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+      circle at 10% 92%,
+      rgba(20, 81, 245, 0.45) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 92% 45%,
+      rgba(20, 81, 245, 0.35) 0%,
+      transparent 48%
+    ),
+    linear-gradient(135deg, #020824 0%, #061850 55%, #0a2a88 100%);
+}
+
+.wayOrbitRings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    right: -6%;
+    top: -12%;
+    width: 54%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(147, 197, 253, 0.14);
+    box-shadow: 0 0 0 3.5rem rgba(147, 197, 253, 0.03),
+      0 0 0 3.5rem transparent,
+      inset 0 0 0 3.5rem transparent;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: -8%;
+    bottom: -24%;
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(147, 197, 253, 0.16);
+  }
+}
+
+.waySlideLeft {
+  position: absolute;
+  left: 5.5%;
+  top: 18%;
+  width: 32%;
+  z-index: $z-base;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wayPinLine {
+  width: 1.5px;
+  height: 3.5rem;
+  margin-left: 0.25rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(37, 99, 235, 0.65) 100%
+  );
+}
+
+.wayPin {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: $radius-pill;
+  background-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+  margin-bottom: 0.9rem;
+}
+
+.wayNum {
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  color: rgba(37, 99, 235, 0.38);
+}
+
+.waySlideTitle {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.25rem, 2.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.waySlidePhotoWrap {
+  position: absolute;
+  top: 12.2%;
+  right: 4.1%;
+  width: 56%;
+  height: 75.5%;
+  z-index: $z-base;
+  border-radius: 1.35rem;
+  border: 1.5px solid rgba(147, 197, 253, 0.35);
+  padding: 0.45rem;
+  background-color: rgba(15, 45, 130, 0.35);
+  overflow: hidden;
+  @include flex-center;
+}
+
+.waySlidePhoto {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.wayControls {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wayDots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wayDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 0;
+  padding: 0;
+  border-radius: $radius-pill;
+  background-color: rgba(20, 81, 245, 0.22);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.wayDotActive {
+  width: 1.5rem;
+  background-color: $color-blue;
+}
+
+.wayArrows {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.wayArrowBtn {
+  @include flex-center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  color: $color-blue;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(20, 81, 245, 0.25);
+  transition: transform 0.25s $ease-executive,
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: $color-blue;
+    color: #ffffff;
+  }
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.revealHidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+.delay0 { transition-delay: 0ms; }
+.delay1 { transition-delay: 90ms; }
+.delay2 { transition-delay: 180ms; }
