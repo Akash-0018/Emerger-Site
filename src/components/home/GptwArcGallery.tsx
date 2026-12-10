@@ -8,7 +8,7 @@ import styles from "./GptwArcGallery.module.scss";
 const BADGE_DELAYS = [styles.bd0, styles.bd1, styles.bd2];
 
 export function GptwArcGallery() {
-  const { ref: revealRef, visible } = useReveal<HTMLDivElement>(0.1);
+  const { ref: revealRef, visible } = useReveal<HTMLDivElement>(0.1, false);
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const arcRef = useRef<HTMLDivElement>(null);

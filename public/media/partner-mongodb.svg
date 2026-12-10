@@ -1,6 +1,6 @@
-<svg width="200" height="48" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M24 8C24 8 32 16 32 25C32 32 27 36 24 38C21 36 16 32 16 25C16 16 24 8 24 8Z" fill="#00ED64"/>
-  <path d="M24 8C24 8 32 16 32 25C32 32 27 36 24 38V8Z" fill="#00AA47"/>
+<svg viewBox="10 5 148 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M24 8C24 8 32 16 32 25C32 32 27 36 24 38C21 36 16 32 16 25C16 16 24 8 24 8Z" fill="#47A248"/>
+  <path d="M24 8C24 8 32 16 32 25C32 32 27 36 24 38V8Z" fill="#2A7A31"/>
   <path d="M24 35V41" stroke="#589636" stroke-width="2" stroke-linecap="round"/>
-  <text x="42" y="31" font-family="Georgia,serif" font-size="22" font-weight="500" fill="#3F3E42">mongoDB</text>
+  <text x="40" y="31.5" font-family="Georgia,serif" font-size="22.5" font-weight="500" fill="#3D3122">mongo<tspan fill="#8A7254">DB</tspan></text>
 </svg>

@@ -74,26 +74,26 @@ export function TestimonialsSection() {
       W = arc.clientWidth;
       H = arc.clientHeight;
       if (W < 640) {
-        cardW = Math.max(250, Math.min(300, W - 44));
-        gap = 20;
+        cardW = Math.max(250, Math.min(296, W - 44));
+        gap = 32;
         Ry = 22;
         startCenter = 0;
         maxSteps = N - 1;
       } else if (W < 1024) {
-        cardW = 300;
-        gap = 24;
+        cardW = 292;
+        gap = 42;
         Ry = 32;
         startCenter = 0;
         maxSteps = N - 1;
       } else if (W < 1280) {
-        cardW = 296;
-        gap = 26;
+        cardW = 286;
+        gap = 46;
         Ry = 40;
         startCenter = 1;
         maxSteps = N - 3;
       } else {
-        cardW = 344;
-        gap = 34;
+        cardW = 330;
+        gap = 54;
         Ry = 46;
         startCenter = 1;
         maxSteps = N - 3;
@@ -118,7 +118,7 @@ export function TestimonialsSection() {
         const card = cardRefs.current[i];
         if (!card) continue;
 
-        if (Math.abs(slot) > 2.1) {
+        if (Math.abs(slot) > 1.6) {
           card.style.opacity = "0";
           card.style.pointerEvents = "none";
           card.style.zIndex = "1";
@@ -130,7 +130,7 @@ export function TestimonialsSection() {
         const y = cy - Ry * archCurve;
         const tilt = slot * 4.5;
         const sc = 0.94 + 0.06 * archCurve;
-        const o = clamp(1.85 - Math.abs(slot) * 0.65, 0, 1);
+        const o = clamp(1 - (Math.abs(slot) - 1.05) / 0.5, 0, 1);
 
         card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(
           1

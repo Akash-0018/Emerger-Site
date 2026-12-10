@@ -96,11 +96,11 @@ export const NAV_INDUSTRIES = [
 
 export const FOOTER_INDUSTRIES = [
   { label: "Supply Chain", href: "/industries/supply-chain" },
-  { label: "Retail", href: "/industries/retail" },
   { label: "Healthcare", href: "/industries/healthcare" },
-  { label: "Banking & Financial Services", href: "/industries/banking-financial-services" },
-  { label: "Telecom & Media", href: "/industries/telecom-media" },
+  { label: "Financial Services", href: "/industries/banking-financial-services" },
   { label: "Manufacturing", href: "/industries/manufacturing" },
+  { label: "Retail", href: "/industries/retail" },
+  { label: "Technology", href: "/industries/telecom-media" },
 ];
 
 export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
@@ -211,7 +211,7 @@ export const PRESENCE_LOCATIONS: OfficeLocation[] = [
     x: 37,
     y: 22,
     tz: "America/Toronto",
-    addr: "Address coming soon",
+    addr: "",
     q: "",
   },
   {
@@ -237,8 +237,8 @@ export const GPTW_BADGES = [
 export const GPTW_GALLERY_PHOTOS = [
   { src: "/media/gptw-team-01.svg", alt: "Emergere Team Hike" },
   { src: "/media/gptw-team-02.svg", alt: "Emergere Office Life" },
-  { src: "/media/gptw-team-03.svg", alt: "Emergere Leadership Retreat" },
-  { src: "/media/gptw-team-04.svg", alt: "Emergere Cricket League" },
+  { src: "/media/gptw-cricket-league.png", alt: "Emergere Cricket League" },
+  { src: "/media/gptw-team-hike.png", alt: "Emergere Team Hike" },
   { src: "/media/gptw-team-05.svg", alt: "Emergere Festive Celebration" },
   { src: "/media/gptw-team-06.svg", alt: "Emergere Engineering Summit" },
 ];

@@ -63,6 +63,12 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
     if (!hero || !wrap || !stage) return;
 
     let isVisible = true;
+    let nx = 0;
+    let ny = 0;
+    let tx = 0;
+    let ty = 0;
+    let parallaxRaf = 0;
+    const cardDepths = [16, 12, 18, 14];
 
     const layout = () => {
       const sc = Math.min(1, wrap.clientWidth / 560);
@@ -102,6 +108,7 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
     const io = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        setHeroReady(isVisible);
         if (video && !rm) {
           if (isVisible) {
             video.play().catch(() => {});
@@ -110,9 +117,43 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
           }
         }
       },
-      { threshold: 0 }
+      { threshold: 0.05 }
     );
     io.observe(hero);
+
+    const onHeroPointerMove = (e: PointerEvent) => {
+      if (rm) return;
+      const r = hero.getBoundingClientRect();
+      nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    };
+
+    const onHeroPointerLeave = () => {
+      nx = 0;
+      ny = 0;
+    };
+
+    hero.addEventListener("pointermove", onHeroPointerMove);
+    hero.addEventListener("pointerleave", onHeroPointerLeave);
+
+    const runParallax = () => {
+      if (!rm && isVisible) {
+        tx += (nx - tx) * 0.08;
+        ty += (ny - ty) * 0.08;
+        if (video) {
+          video.style.transform = `translate3d(${(-tx * 12).toFixed(1)}px, ${(-ty * 10).toFixed(1)}px, 0) scale(1.03)`;
+        }
+        pcRefs.current.forEach((pc, idx) => {
+          if (!pc) return;
+          const depth = cardDepths[idx] ?? 14;
+          pc.style.transform = `translate3d(${(tx * depth).toFixed(1)}px, ${(ty * (depth * 0.85)).toFixed(1)}px, 0)`;
+        });
+      }
+      parallaxRaf = requestAnimationFrame(runParallax);
+    };
+    if (!rm) {
+      parallaxRaf = requestAnimationFrame(runParallax);
+    }
 
     const tourTargets = [
       { x: 450, y: 115 },
@@ -241,6 +282,9 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
       if (releaseTimeout) clearTimeout(releaseTimeout);
       if (tourInterval) clearInterval(tourInterval);
       if (walkInterval) clearInterval(walkInterval);
+      cancelAnimationFrame(parallaxRaf);
+      hero.removeEventListener("pointermove", onHeroPointerMove);
+      hero.removeEventListener("pointerleave", onHeroPointerLeave);
       window.removeEventListener("resize", layout);
       ro.disconnect();
       io.disconnect();

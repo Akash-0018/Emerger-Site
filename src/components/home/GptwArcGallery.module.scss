@@ -159,13 +159,9 @@
   }
 
   small {
-    width: 165px;
+    width: auto;
     margin-left: auto;
-    text-align: left;
-
-    @include respond-min($bp-xl) {
-      width: 215px;
-    }
+    text-align: right;
   }
 
   i {

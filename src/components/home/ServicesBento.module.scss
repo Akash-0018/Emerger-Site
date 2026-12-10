@@ -230,12 +230,12 @@
 .chartWrap {
   pointer-events: none;
   position: absolute;
-  bottom: -0.5rem;
+  bottom: 1rem;
   right: 1.5rem;
   display: none;
   align-items: flex-end;
-  gap: 0.75rem;
-  opacity: 0.7;
+  gap: 0.7rem;
+  opacity: 0.78;
 
   @include respond-min($bp-sm) {
     display: flex;
@@ -245,10 +245,22 @@
 .chartRing {
   pointer-events: none;
   position: absolute;
-  bottom: -2.5rem;
-  right: -2rem;
-  height: 12rem;
-  width: 12rem;
+  bottom: -19rem;
+  right: -13.5rem;
+  height: 27.5rem;
+  width: 27.5rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  transition: transform 0.5s ease;
+}
+
+.chartRingInner {
+  pointer-events: none;
+  position: absolute;
+  bottom: -16rem;
+  right: -10.5rem;
+  height: 21.5rem;
+  width: 21.5rem;
   border-radius: $radius-pill;
   border: 1px solid $color-line;
   transition: transform 0.5s ease;
@@ -257,16 +269,16 @@
 .chartBar {
   width: 1.25rem;
   transform-origin: bottom;
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(to top, #eef4ff, #d5e5ff);
+  border-radius: 6px;
+  background: linear-gradient(to top, #f0f6ff, #d4e5ff);
   transition: transform 0.5s ease, background 0.5s ease;
 }
 
-.b0 { height: 48px; transition-delay: 0ms; }
-.b1 { height: 72px; transition-delay: 35ms; }
-.b2 { height: 58px; transition-delay: 70ms; }
-.b3 { height: 108px; transition-delay: 105ms; }
-.b4 { height: 86px; transition-delay: 140ms; }
+.b0 { height: 58px; transition-delay: 0ms; }
+.b1 { height: 98px; transition-delay: 35ms; }
+.b2 { height: 76px; transition-delay: 70ms; }
+.b3 { height: 128px; transition-delay: 105ms; }
+.b4 { height: 102px; transition-delay: 140ms; }
 
 .motifWrap {
   pointer-events: none;

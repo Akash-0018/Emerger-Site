@@ -21,33 +21,37 @@
 
 .heroSection {
   @include container($container-wide);
-  padding-top: 0.5rem;
-  padding-bottom: 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1.75rem;
 
   @include respond-min($bp-md) {
-    padding-top: 0.75rem;
+    padding-top: 1.75rem;
+    padding-bottom: 2.25rem;
+  }
+
+  @include respond-min($bp-lg) {
+    padding-top: 2.25rem;
     padding-bottom: 2.5rem;
   }
 }
 
 .heroCard {
   border-radius: $radius-xl;
-  border: 1px solid rgba(217, 228, 251, 0.85);
-  background: linear-gradient(155deg, #ffffff 0%, #f1f6ff 58%, #dceaff 100%);
-  padding: 1.5rem 1.15rem;
-  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.22);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(244, 248, 255, 0.65) 45%,
+    rgba(218, 234, 255, 0.85) 100%
+  );
+  padding: 1.5rem 1.25rem 2.25rem;
 
   @include respond-min($bp-sm) {
     border-radius: $radius-2xl;
-    padding: 2.25rem 2rem;
+    padding: 2rem 2rem 2.75rem;
   }
 
   @include respond-min($bp-md) {
-    padding: 2.75rem 2.5rem;
-  }
-
-  @include respond-min($bp-lg) {
-    padding: 3rem 3.25rem;
+    padding: 2.25rem 2.75rem 3rem;
   }
 }
 
@@ -89,13 +93,12 @@
   align-items: center;
   gap: 0.6rem;
   border-radius: $radius-sm;
-  border: 1px solid $color-line;
-  background-color: $color-bg;
+  border: 1px solid rgba(217, 228, 251, 0.9);
+  background-color: transparent;
   padding: 0.45rem 0.9rem;
   font-size: 0.875rem;
   font-weight: 700;
   color: $color-ink;
-  box-shadow: 0 6px 18px -10px rgba(20, 81, 245, 0.25);
 }
 
 @keyframes hero-float {
@@ -128,7 +131,8 @@
 }
 
 .heroHeading {
-  margin-top: 1.125rem;
+  margin-top: 0.875rem;
+  margin-bottom: 0;
   font-size: 1.6875rem;
   font-weight: 800;
   line-height: 1.15;
@@ -137,7 +141,7 @@
   color: $color-ink;
 
   @include respond-min($bp-sm) {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     font-size: 2.15rem;
   }
 
@@ -160,10 +164,11 @@
 }
 
 .heroDesc {
-  margin-top: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
   max-width: 34rem;
   font-size: 0.9375rem;
-  line-height: 1.68;
+  line-height: 1.6;
   color: $color-muted;
 
   @include respond-min($bp-md) {
@@ -174,9 +179,12 @@
 .heroVisualWrap {
   position: relative;
   overflow: hidden;
-  border-radius: $radius-xl;
-  background-color: $color-navy;
-  box-shadow: 0 24px 48px -18px rgba(5, 12, 43, 0.45);
+  padding: 0.625rem;
+  border-radius: $radius-3xl;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
   aspect-ratio: 16 / 10;
   @include reveal-base;
   transition: opacity 0.7s $ease-executive,
@@ -224,6 +232,14 @@
   }
 }
 
+.heroImageInner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  background-color: $color-navy;
+}
+
 .heroImage {
   display: block;
   width: 100%;
@@ -233,22 +249,22 @@
 }
 
 .valueSection {
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 0.75rem;
 
   @include respond-min($bp-md) {
-    padding-top: 3.25rem;
-    padding-bottom: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
   }
 }
 
 .valueSectionCarousel {
-  padding-top: 0;
-  padding-bottom: 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 0;
 
   @include respond-min($bp-md) {
-    padding-top: 0;
-    padding-bottom: 2rem;
+    padding-top: 1.25rem;
+    padding-bottom: 0.25rem;
   }
 }
 
@@ -258,7 +274,7 @@
 
 .valueHeader {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.25rem;
   @include reveal-base;
 }
 
@@ -324,24 +340,28 @@
 
 .stickyTrack {
   position: relative;
-  height: 165vh;
+  height: 130vh;
 
   @include respond-min($bp-md) {
-    height: 185vh;
+    height: 140vh;
   }
 }
 
 .stickyStage {
   position: sticky;
   top: 0;
-  height: 100svh;
-  min-height: 540px;
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
-  padding-top: 5.5rem;
-  padding-bottom: 1.5rem;
+  padding-top: 1.75rem;
+  padding-bottom: 0.5rem;
+
+  @include respond-min($bp-md) {
+    padding-top: 2.5rem;
+    padding-bottom: 0.75rem;
+  }
 }
 
 .carouselViewport {
@@ -380,17 +400,17 @@
 }
 
 .erpPlatformsSection {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   @include reveal-base;
 
   @include respond-min($bp-md) {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
 }
 
 .erpIntro {
-  max-width: 44rem;
-  margin: 0 auto 2.5rem;
+  max-width: 28rem;
+  margin: 0 auto 2rem;
   text-align: center;
   font-size: 1.0625rem;
   line-height: 1.68;
@@ -599,16 +619,22 @@
   transition: opacity 0.3s ease, transform 0.42s $ease-executive;
 }
 
-.delay0 {
-  transition-delay: 0ms;
+.revealVisible {
+  &.delay0 { transition-delay: 0ms; }
+  &.delay1 { transition-delay: 140ms; }
+  &.delay2 { transition-delay: 280ms; }
+  &.delay3 { transition-delay: 420ms; }
+  &.delay4 { transition-delay: 560ms; }
 }
 
-.delay1 {
-  transition-delay: 90ms;
-}
-
-.delay2 {
-  transition-delay: 180ms;
+.revealHidden {
+  &.delay0,
+  &.delay1,
+  &.delay2,
+  &.delay3,
+  &.delay4 {
+    transition-delay: 0ms;
+  }
 }
 
 .pillarNum {
@@ -641,7 +667,7 @@
 }
 
 .pillarDesc {
-  margin-top: 0.85rem;
+  margin-top: 0.65rem;
   font-size: 0.875rem;
   line-height: 1.65;
   color: $color-muted;

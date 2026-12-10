@@ -83,7 +83,7 @@
   border-radius: $radius-lg;
   border: 1px solid #e3ecfc;
   background-color: $color-bg;
-  padding: 0 1.75rem;
+  padding: 0 0.875rem;
   box-shadow: 0 8px 24px -16px rgba(20, 81, 245, 0.18);
 
   &:hover {
@@ -124,9 +124,10 @@
 }
 
 .logo {
-  height: 3.15rem;
-  width: auto;
-  max-width: 100%;
+  width: 90%;
+  max-width: 240px;
+  height: auto;
+  max-height: 5.25rem;
   object-fit: contain;
   transition: transform 0.3s ease;
 }

@@ -128,16 +128,24 @@
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
 }
 
-.planetGreen {
+.planetGreen,
+.planetGreenOpposite {
   position: absolute;
   left: 50%;
-  bottom: -4.5px;
   margin-left: -4.5px;
   height: 9px;
   width: 9px;
   border-radius: $radius-pill;
   background-color: $color-green-bright;
   box-shadow: 0 0 12px rgba(74, 222, 128, 0.9);
+}
+
+.planetGreen {
+  bottom: -4.5px;
+}
+
+.planetGreenOpposite {
+  top: -4.5px;
 }
 
 .planetSky {

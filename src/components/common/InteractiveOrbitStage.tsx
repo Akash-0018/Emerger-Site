@@ -125,6 +125,7 @@ export function InteractiveOrbitStage({
           }`}
         >
           <span className={styles.planetGreen} />
+          <span className={styles.planetGreenOpposite} />
         </div>
         <div
           className={`${styles.orbitTrack3} ${

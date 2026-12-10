@@ -375,7 +375,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     ctaEyebrow: "let's build what's next",
     ctaTitlePrefix: "Ready to power critical workloads\nwith reliable",
     ctaTitleHighlight: "infrastructure?",
-    ctaButtonLabel: "Talk to our infrastructure team",
+    ctaButtonLabel: "Talk to our infra team",
   },
   "application-engineering": {
     slug: "application-engineering",

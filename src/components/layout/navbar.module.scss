@@ -66,12 +66,12 @@
 
 .homeBtn {
   border-radius: 10px;
-  background-color: $color-chip;
+  background-color: transparent;
   padding: 0.45rem 0.5rem;
-  color: $color-blue;
+  color: $color-ink;
   display: inline-flex;
   align-items: center;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
   &:hover,
   &:focus-visible {
@@ -80,6 +80,11 @@
     color: #ffffff;
     box-shadow: 0 10px 22px -8px rgba(20, 81, 245, 0.45);
   }
+}
+
+.homeBtnActive {
+  background-color: $color-chip;
+  color: $color-blue;
 }
 
 .navLink {
@@ -99,6 +104,11 @@
   &:hover {
     background-color: $color-chip;
   }
+}
+
+.navLinkActive {
+  background-color: $color-chip;
+  color: $color-blue;
 }
 
 .dropdownWrap {
@@ -132,6 +142,11 @@
   &:hover {
     background-color: $color-chip;
   }
+}
+
+.navLinkActive {
+  background-color: $color-chip;
+  color: $color-blue;
 }
 
 .dropdownBtnActive {

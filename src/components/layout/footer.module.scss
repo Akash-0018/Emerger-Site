@@ -4,7 +4,13 @@
 .footer {
   margin-top: 4rem;
   border-top: 1px solid $color-line;
-  background: linear-gradient(to bottom, #ffffff, #f5f9ff, #e9f1ff);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5f9ff 38%,
+    #dceaff 78%,
+    #cfe2ff 100%
+  );
   padding-top: 4rem;
 }
 
@@ -80,11 +86,11 @@
 
 .colList {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 1.125rem;
   font-size: 0.875rem;
   color: $color-ink;
 }
@@ -212,7 +218,7 @@
 .bottomBar {
   margin-top: 2.5rem;
   border-top: 1px solid $color-line;
-  background-color: rgba(228, 239, 255, 0.7);
+  background-color: rgba(210, 229, 255, 0.78);
   padding: 1.25rem 0;
 }
 

@@ -20,7 +20,6 @@
   );
   padding: 2.25rem 1.25rem;
   color: #ffffff;
-  box-shadow: 0 28px 60px -20px rgba(4, 18, 77, 0.65);
 
   @include respond-min($bp-sm) {
     padding: 3rem 2.25rem;
@@ -128,8 +127,8 @@
   border: 0;
   border-radius: $radius-pill;
   background-color: #2b6bff;
-  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
-  font-size: 0.875rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.75rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: #ffffff;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
@@ -147,8 +146,8 @@
 
 .primaryIcon {
   @include flex-center;
-  height: 2rem;
-  width: 2rem;
+  height: 2.375rem;
+  width: 2.375rem;
   border-radius: $radius-pill;
   background-color: #ffffff;
   color: $color-blue;

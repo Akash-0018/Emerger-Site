@@ -24,9 +24,9 @@ function formatPillarTitle(title: string): string {
 export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
   const [contactOpen, setContactOpen] = useState(false);
   const [activePillar, setActivePillar] = useState<string | null>(null);
-  const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.1, false);
-  const { ref: valueRef, visible: valueVisible } = useReveal<HTMLElement>(0.22, false);
-  const { ref: erpRef, visible: erpVisible } = useReveal<HTMLDivElement>(0.2, false);
+  const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.08, false);
+  const { ref: valueRef, visible: valueVisible } = useReveal<HTMLDivElement>(0.18, false);
+  const { ref: erpRef, visible: erpVisible } = useReveal<HTMLDivElement>(0.15, false);
 
   const isCarousel = service.valuePillars.length > 3;
   const { trackRef, stageRef, viewportRef, railRef, isDragging } =
@@ -75,18 +75,19 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                   heroVisible ? styles.revealVisible : styles.revealHidden
                 } ${styles.delay1}`}
               >
-                <img
-                  src={service.heroImage}
-                  alt={service.heroImageAlt}
-                  className={styles.heroImage}
-                />
+                <div className={styles.heroImageInner}>
+                  <img
+                    src={service.heroImage}
+                    alt={service.heroImageAlt}
+                    className={styles.heroImage}
+                  />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         <section
-          ref={valueRef}
           className={`${styles.valueSection} ${
             isCarousel ? styles.valueSectionCarousel : ""
           }`}
@@ -99,7 +100,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
               ref={isCarousel ? stageRef : undefined}
               className={isCarousel ? styles.stickyStage : undefined}
             >
-              <div className={styles.valueInner}>
+              <div ref={valueRef} className={styles.valueInner}>
                 <div
                   className={`${styles.valueHeader} ${
                     valueVisible ? styles.revealVisible : styles.revealHidden
@@ -145,7 +146,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                           activePillar === pillar.num
                             ? styles.valueCardActive
                             : ""
-                        } ${styles[`delay${Math.min(idx, 2)}`] ?? ""}`}
+                        } ${styles[`delay${Math.min(idx, 4)}`] ?? ""}`}
                       >
                         <span
                           className={styles.cardTopAccent}
@@ -210,7 +211,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                       key={partner.name}
                       className={`${styles.erpLogoCard} ${
                         erpVisible ? styles.revealVisible : styles.revealHidden
-                      } ${styles[`delay${Math.min(idx, 2)}`] ?? ""}`}
+                      } ${styles[`delay${Math.min(idx, 4)}`] ?? ""}`}
                     >
                       <span className={styles.cardTopAccent} aria-hidden="true" />
                       <img

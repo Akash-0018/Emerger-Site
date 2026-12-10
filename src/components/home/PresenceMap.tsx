@@ -113,7 +113,7 @@ const DWELL = ANIMATION_TIMING.DWELL_MS;
 
 export function PresenceMap({ onOpenContact }: { onOpenContact: () => void }) {
   const { ref: sectionRef, visible: sectionVisible } =
-    useReveal<HTMLElement>(0.15);
+    useReveal<HTMLElement>(0.15, false);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const perspRef = useRef<HTMLDivElement>(null);
@@ -542,7 +542,9 @@ export function PresenceMap({ onOpenContact }: { onOpenContact: () => void }) {
                   <span>{currentLoc.cn}</span>
                 </h3>
 
-                <p className={styles.address}>{currentLoc.addr}</p>
+                {currentLoc.addr && (
+                  <p className={styles.address}>{currentLoc.addr}</p>
+                )}
 
                 <div className={styles.actions}>
                   {currentLoc.q && (

@@ -70,6 +70,13 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   const pathname = usePathname();
   const isServicesRoute = pathname.startsWith("/services");
   const isIndustriesRoute = pathname.startsWith("/industries");
+  const [activeHash, setActiveHash] = useState<string>("");
+  const isHomeRoute = pathname === ROUTES.HOME;
+  const isCompanyActive = isHomeRoute && activeHash === "#stats";
+  const isPerspectivesActive = isHomeRoute && activeHash === "#partners";
+  const isCareersActive = isHomeRoute && activeHash === "#culture";
+  const isHomeActive =
+    isHomeRoute && !isCompanyActive && !isPerspectivesActive && !isCareersActive;
   const [openMenu, setOpenMenu] = useState<"services" | "industries" | null>(
     null
   );
@@ -81,6 +88,13 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   >(null);
   const navRef = useRef<HTMLElement>(null);
   const hoverOpenedRef = useRef(false);
+
+  useEffect(() => {
+    const syncHash = () => setActiveHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
 
   useEffect(() => {
     const handlePointerDown = (e: PointerEvent) => {
@@ -148,11 +162,24 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           setOpenMenu(null);
         }}
       >
-        <Link href={ROUTES.HOME} aria-label="Home" className={styles.homeBtn}>
+        <Link
+          href={ROUTES.HOME}
+          aria-label="Home"
+          onClick={() => setActiveHash("")}
+          className={`${styles.homeBtn} ${
+            isHomeActive ? styles.homeBtnActive : ""
+          }`}
+        >
           <Home size={16} />
         </Link>
 
-        <Link href={ROUTES.COMPANY} className={styles.navLink}>
+        <Link
+          href={ROUTES.COMPANY}
+          onClick={() => setActiveHash("#stats")}
+          className={`${styles.navLink} ${
+            isCompanyActive ? styles.navLinkActive : ""
+          }`}
+        >
           About Us
         </Link>
 
@@ -309,11 +336,23 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           )}
         </div>
 
-        <Link href={ROUTES.PARTNERS} className={styles.navLink}>
+        <Link
+          href={ROUTES.PARTNERS}
+          onClick={() => setActiveHash("#partners")}
+          className={`${styles.navLink} ${
+            isPerspectivesActive ? styles.navLinkActive : ""
+          }`}
+        >
           Perspectives
         </Link>
 
-        <Link href={ROUTES.CULTURE} className={styles.navLink}>
+        <Link
+          href={ROUTES.CULTURE}
+          onClick={() => setActiveHash("#culture")}
+          className={`${styles.navLink} ${
+            isCareersActive ? styles.navLinkActive : ""
+          }`}
+        >
           Careers
         </Link>
 
