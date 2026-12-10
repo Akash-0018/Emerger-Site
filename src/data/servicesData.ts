@@ -9,6 +9,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "As enterprises generate and depend on increasing volumes of information, having a clear direction for managing, governing and leveraging data is essential. We help enterprises define and execute data strategies that connect business priorities with technology roadmaps, data architecture and governance frameworks.",
     heroImage: "/media/service-data-strategy.png",
+    heroVideo: "/media/service-data-strategy.mp4",
     heroImageAlt:
       "3D glowing blue glass panels illustrating a structured enterprise data strategy roadmap",
     valueSectionPrefix: "How We",
@@ -46,6 +47,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "As enterprises manage growing data across diverse systems, bringing it together securely and consistently is essential. We build modern data ecosystems that simplify complexity, improve data quality and enable seamless integration, creating scalable, governed foundations for analytics, AI adoption and evolving business needs.",
     heroImage: "/media/service-data-foundations.png",
+    heroVideo: "/media/service-data-foundations.mp4",
     heroImageAlt:
       "3D glowing blue interconnected cubes illustrating scalable enterprise data foundations",
     valueSectionPrefix: "How We",

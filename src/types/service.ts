@@ -24,6 +24,7 @@ export interface ServiceDetailData {
   titleSuffix?: string;
   description: string;
   heroImage: string;
+  heroVideo?: string;
   heroImageAlt: string;
   valueSectionPrefix: string;
   valueSectionSuffix: string;

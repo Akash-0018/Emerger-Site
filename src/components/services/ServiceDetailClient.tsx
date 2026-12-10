@@ -72,15 +72,31 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
 
               <div
                 className={`${styles.heroVisualWrap} ${
+                  service.heroVideo ? styles.heroVisualVideo : ""
+                } ${
                   heroVisible ? styles.revealVisible : styles.revealHidden
                 } ${styles.delay1}`}
               >
                 <div className={styles.heroImageInner}>
-                  <img
-                    src={service.heroImage}
-                    alt={service.heroImageAlt}
-                    className={styles.heroImage}
-                  />
+                  {service.heroVideo ? (
+                    <video
+                      src={service.heroVideo}
+                      poster={service.heroImage}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={service.heroImageAlt}
+                      className={styles.heroVideo}
+                    />
+                  ) : (
+                    <img
+                      src={service.heroImage}
+                      alt={service.heroImageAlt}
+                      className={styles.heroImage}
+                    />
+                  )}
                 </div>
               </div>
             </div>
