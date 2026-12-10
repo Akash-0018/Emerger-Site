@@ -53,6 +53,19 @@
   transition: opacity 0.7s $ease-executive, transform 0.7s $ease-executive;
 }
 
+@mixin hero-card-surface {
+  border-radius: $radius-2xl;
+  border: 0;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f1f8ff 35%,
+    #e6f2ff 65%,
+    #d8eaff 100%
+  );
+  box-shadow: none;
+}
+
 @mixin respond-min($bp) {
   @media (min-width: $bp) {
     @content;

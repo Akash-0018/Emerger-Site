@@ -13,9 +13,8 @@
   position: relative;
   margin: 0 auto;
   max-width: $container-max;
+  @include hero-card-surface;
   border-radius: $radius-3xl;
-  border: 1px solid $color-line;
-  background: linear-gradient(180deg, #f2f9fb 0%, #e1edf7 100%);
   padding: 1.25rem 1.25rem 3.5rem;
 
   @include respond-min($bp-sm) {
@@ -407,26 +406,30 @@
   background-color: $color-blue;
 }
 
-.cursorWrap {
+.cardRipple {
   pointer-events: none;
   position: absolute;
-  left: 0;
-  top: 0;
-  z-index: $z-overlay;
-  transition: transform 0.7s $ease-executive;
-}
-
-.cursorRipple {
-  position: absolute;
-  left: -0.5rem;
-  top: -0.5rem;
-  height: 1.5rem;
-  width: 1.5rem;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  width: 2rem;
+  height: 2rem;
   border-radius: $radius-pill;
   background-color: rgba(20, 81, 245, 0.35);
-  animation: ping-soft 0.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
 }
 
-.cursorSvg {
-  filter: drop-shadow(0 14px 20px rgba(20, 81, 245, 0.35));
+.cardRippleActive {
+  animation: card-ripple-out 0.65s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes card-ripple-out {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.5);
+    opacity: 0;
+  }
 }

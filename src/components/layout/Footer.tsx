@@ -105,14 +105,10 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                 </li>
               ))}
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenContact}
-                  className={styles.colLink}
-                >
+                <Link href={ROUTES.CONTACT} className={styles.colLink}>
                   <Play className={styles.colBullet} />
                   Contact Us
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -187,7 +183,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             © 2026 Emergere Technologies. All Rights Reserved.
           </p>
           <div className={styles.legalRight}>
-            <Link href="#top" className={styles.privacyPill}>
+            <Link href={ROUTES.PRIVACY_POLICY} className={styles.privacyPill}>
               <span className={styles.privacyDot} />
               Privacy Policy
             </Link>

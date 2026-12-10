@@ -1,13 +1,16 @@
 export const ROUTES = {
   HOME: "/",
-  COMPANY: "/#stats",
+  COMPANY: "/about",
   SERVICES: "/#services",
   PRESENCE: "/#presence",
-  CULTURE: "/#culture",
+  CULTURE: "/careers",
+  CAREERS: "/careers",
+  CONTACT: "/contact",
   PARTNERS: "/#partners",
   TESTIMONIALS: "/#testimonials",
   SERVICE_DETAIL: (slug: string) => `/services/${slug}`,
   INDUSTRY_DETAIL: (slug: string) => `/industries/${slug}`,
+  PRIVACY_POLICY: "/privacy-policy",
 } as const;
 
 export const API_ROUTES = {

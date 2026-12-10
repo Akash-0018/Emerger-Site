@@ -1,0 +1,863 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+@keyframes contact-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes contact-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.pageRoot {
+  min-height: 100vh;
+  background-color: $color-bg;
+  color: $color-ink;
+}
+
+.navContainer {
+  @include container($container-wide);
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.containerWide {
+  @include container($container-wide);
+}
+
+/* Hero */
+.heroSection {
+  @include container($container-wide);
+  padding-top: 0.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.heroCard {
+  @include hero-card-surface;
+  padding: 2.25rem 1.5rem;
+
+  @include respond-min($bp-md) {
+    padding: 3rem 3.5rem;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  @include reveal-base;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+  box-shadow: 0 6px 18px -10px rgba(20, 81, 245, 0.25);
+}
+
+.badgeBar {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.95rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heroHeading {
+  margin: 1.35rem 0 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.5rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.heroDesc {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $color-muted;
+}
+
+.heroOrbitWrap {
+  position: relative;
+  height: 16.5rem;
+  @include flex-center;
+  @include reveal-base;
+
+  &:hover {
+    .orbitRingOuter {
+      border-color: rgba(20, 81, 245, 0.35);
+      animation-duration: 14s;
+    }
+    .orbitRingInner {
+      border-color: rgba(20, 81, 245, 0.42);
+      animation-duration: 10s;
+    }
+  }
+}
+
+.orbitRingOuter {
+  position: absolute;
+  width: 16.5rem;
+  height: 16.5rem;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(20, 81, 245, 0.18);
+  animation: contact-orbit-cw 24s linear infinite;
+}
+
+.orbitRingInner {
+  position: absolute;
+  width: 10.5rem;
+  height: 10.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 81, 245, 0.14);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(220, 234, 255, 0.25) 100%
+  );
+  animation: contact-orbit-ccw 18s linear infinite;
+}
+
+.orbitDot {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  box-shadow: 0 0 8px rgba(20, 81, 245, 0.5);
+}
+
+.orbitDotA { top: -0.22rem; left: 50%; }
+.orbitDotB { bottom: -0.22rem; left: 50%; }
+.orbitDotC { top: 50%; left: -0.22rem; }
+
+.orbitNode {
+  position: absolute;
+  z-index: $z-base;
+  @include flex-center;
+  width: 4.1rem;
+  height: 4.1rem;
+  border-radius: 1.1rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 30px -12px rgba(20, 81, 245, 0.28);
+  transition: transform 0.3s $ease-executive;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+.orbitNodeInner {
+  @include flex-center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.72rem;
+  background: linear-gradient(135deg, #2575fc 0%, #0b52f5 100%);
+  color: #ffffff;
+}
+
+.nodeTop { top: 0.35rem; left: calc(50% - 4.75rem); }
+.nodeBotLeft { bottom: 0.75rem; left: calc(50% - 5.25rem); }
+.nodeRight { top: calc(50% - 1.65rem); right: calc(50% - 7.75rem); }
+
+.centerHalo {
+  position: relative;
+  z-index: $z-base;
+  @include flex-center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 38px -14px rgba(20, 81, 245, 0.32);
+}
+
+.centerCircle {
+  @include flex-center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 1px solid $color-line;
+  background-color: $color-chip;
+  color: $color-blue;
+}
+
+/* Main Form + Direct Card */
+.mainSection {
+  padding: 1rem 0 3.5rem;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: stretch;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 2rem;
+  }
+}
+
+.formCard {
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 18px 42px -24px rgba(20, 81, 245, 0.16);
+  @include reveal-base;
+
+  @include respond-min($bp-md) {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+.formHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.formIconBox {
+  @include flex-center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: #f4f8ff;
+  color: $color-blue;
+}
+
+.formHeading {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: $color-ink;
+}
+
+.formSub {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  color: $color-muted;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.formRowTwo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @include respond-min($bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.fieldLabel {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.95rem;
+  color: $color-muted;
+  pointer-events: none;
+}
+
+.input {
+  font-family: inherit;
+  width: 100%;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: #f8fbff;
+  padding: 0.72rem 0.95rem 0.72rem 2.45rem;
+  font-size: 0.875rem;
+  color: $color-ink;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:focus {
+    border-color: $color-blue;
+    background-color: #ffffff;
+  }
+}
+
+.textarea {
+  font-family: inherit;
+  width: 100%;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: #f8fbff;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.875rem;
+  color: $color-ink;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:focus {
+    border-color: $color-blue;
+    background-color: #ffffff;
+  }
+}
+
+.errorText {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.successText {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #16a34a;
+}
+
+.submitBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 0;
+  border-radius: $radius-sm;
+  background-color: $color-blue;
+  padding: 0.72rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -10px rgba(20, 81, 245, 0.45);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-blue-deep;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+/* Reach Us Directly Card */
+.directCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  background: linear-gradient(155deg, #0b47e6 0%, #06288f 55%, #04195c 100%);
+  padding: 2.25rem 2rem 11.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  color: #ffffff;
+  box-shadow: 0 24px 52px -20px rgba(5, 12, 43, 0.45);
+  @include reveal-base;
+}
+
+.directBody {
+  position: relative;
+  z-index: $z-base;
+}
+
+.directHeading {
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.directList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.directItem {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.25s ease;
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  &:hover {
+    transform: translateX(4px);
+  }
+}
+
+.directIcon {
+  @include flex-center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.inGlyph {
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.directLabel {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.directValue {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.globeWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.globeSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 -8px 24px rgba(56, 189, 248, 0.22));
+}
+
+/* Locations */
+.locSection {
+  padding: 1.5rem 0 3.5rem;
+}
+
+.locHeader {
+  text-align: center;
+  margin-bottom: 2.25rem;
+  @include reveal-base;
+}
+
+.locHeading {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.25rem;
+  }
+}
+
+.headingWithBar {
+  position: relative;
+  display: inline-block;
+}
+
+.headingTopBar {
+  position: absolute;
+  top: -0.45rem;
+  left: 0;
+  width: 1.5rem;
+  height: 3px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.primaryOfficesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.officeCard {
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1.5rem;
+  box-shadow: 0 14px 32px -20px rgba(20, 81, 245, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.15rem;
+  @include reveal-base;
+  @include card-float-glow;
+}
+
+.officeTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.officeCodeCircle {
+  @include flex-center;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex-shrink: 0;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.officeTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.officeAddr {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: $color-muted;
+  white-space: pre-line;
+}
+
+.directionsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: $radius-pill;
+  background-color: $color-chip;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: $color-blue;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: $color-blue;
+    color: #ffffff;
+  }
+}
+
+/* India Dark Container */
+.indiaCard {
+  margin-top: 1.5rem;
+  border-radius: $radius-2xl;
+  background: linear-gradient(135deg, #030a26 0%, #071e66 55%, #0c35a3 100%);
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 24px 52px -20px rgba(5, 12, 43, 0.45);
+  @include reveal-base;
+
+  @include respond-min($bp-md) {
+    padding: 2rem;
+  }
+}
+
+.indiaHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.indiaBadge {
+  @include flex-center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: $radius-pill;
+  background-color: rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.indiaTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.indiaGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.indiaSubCard {
+  border-radius: $radius-xl;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: opacity 0.7s $ease-executive,
+    transform 0.7s $ease-executive,
+    border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(147, 197, 253, 0.45);
+  }
+}
+
+.indiaSubHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.indiaPinCircle {
+  @include flex-center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: $radius-pill;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.indiaCity {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.indiaSubLabel {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.indiaAddr {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-line;
+}
+
+.mapBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+  }
+}
+
+/* Newsletter Strip */
+.newsletterBar {
+  margin-top: 2rem;
+  border-radius: $radius-2xl;
+  border: 1px solid rgba(217, 228, 251, 0.85);
+  background: linear-gradient(155deg, #f6faff 0%, #e4efff 100%);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: stretch;
+  justify-content: space-between;
+  @include reveal-base;
+
+  @include respond-min($bp-lg) {
+    flex-direction: row;
+    align-items: center;
+    padding: 1.75rem 2.25rem;
+  }
+}
+
+.newsletterLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.newsletterIconBox {
+  @include flex-center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  background-color: $color-blue;
+  color: #ffffff;
+}
+
+.newsletterTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $color-ink;
+}
+
+.newsletterSub {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  color: $color-muted;
+}
+
+.newsletterForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.newsletterInputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 15rem;
+}
+
+.newsletterInputIcon {
+  position: absolute;
+  left: 0.9rem;
+  color: $color-muted;
+  pointer-events: none;
+}
+
+.newsletterInput {
+  font-family: inherit;
+  width: 100%;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background-color: #ffffff;
+  padding: 0.68rem 0.95rem 0.68rem 2.35rem;
+  font-size: 0.8125rem;
+  color: $color-ink;
+  outline: none;
+
+  &:focus {
+    border-color: $color-blue;
+  }
+}
+
+.subscribeBtn {
+  border: 0;
+  border-radius: $radius-sm;
+  background-color: $color-blue;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: $color-blue-deep;
+    transform: translateY(-1px);
+  }
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.revealHidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+.delay0 { transition-delay: 0ms; }
+.delay1 { transition-delay: 90ms; }
+.delay2 { transition-delay: 180ms; }

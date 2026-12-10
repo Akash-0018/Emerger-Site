@@ -77,15 +77,17 @@ interface NavbarProps {
 
 export function Navbar({ onOpenContact }: NavbarProps) {
   const pathname = usePathname();
+  const isAboutRoute = pathname === "/about";
+  const isCareersRoute = pathname === "/careers";
   const isServicesRoute = pathname.startsWith("/services");
   const isIndustriesRoute = pathname.startsWith("/industries");
   const [activeHash, setActiveHash] = useState<string>("");
   const isHomeRoute = pathname === ROUTES.HOME;
-  const isCompanyActive = isHomeRoute && activeHash === "#stats";
-  const isPerspectivesActive = isHomeRoute && activeHash === "#partners";
-  const isCareersActive = isHomeRoute && activeHash === "#culture";
+  const isAboutActive = isAboutRoute || (isHomeRoute && activeHash === "#stats");
+  const isInsightsActive = isHomeRoute && activeHash === "#partners";
+  const isCareersActive = isCareersRoute || (isHomeRoute && activeHash === "#culture");
   const isHomeActive =
-    isHomeRoute && !isCompanyActive && !isPerspectivesActive && !isCareersActive;
+    isHomeRoute && !isAboutActive && !isInsightsActive && !isCareersActive;
   const [openMenu, setOpenMenu] = useState<"services" | "industries" | null>(
     null
   );
@@ -144,6 +146,11 @@ export function Navbar({ onOpenContact }: NavbarProps) {
     setOpenMenu(openMenu === menu ? null : menu);
   };
 
+  const closeMenus = () => {
+    hoverOpenedRef.current = false;
+    setOpenMenu(null);
+  };
+
   const closeMobile = () => {
     setMobileOpen(false);
     setMobileSection(null);
@@ -174,6 +181,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         <Link
           href={ROUTES.HOME}
           aria-label="Home"
+          onMouseEnter={closeMenus}
           onClick={() => setActiveHash("")}
           className={`${styles.homeBtn} ${
             isHomeActive ? styles.homeBtnActive : ""
@@ -184,9 +192,10 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
         <Link
           href={ROUTES.COMPANY}
-          onClick={() => setActiveHash("#stats")}
+          onMouseEnter={closeMenus}
+          onClick={() => setActiveHash("")}
           className={`${styles.navLink} ${
-            isCompanyActive ? styles.navLinkActive : ""
+            isAboutActive ? styles.navLinkActive : ""
           }`}
         >
           About Us
@@ -352,16 +361,18 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
         <Link
           href={ROUTES.PARTNERS}
+          onMouseEnter={closeMenus}
           onClick={() => setActiveHash("#partners")}
           className={`${styles.navLink} ${
-            isPerspectivesActive ? styles.navLinkActive : ""
+            isInsightsActive ? styles.navLinkActive : ""
           }`}
         >
-          Perspectives
+          Insights
         </Link>
 
         <Link
           href={ROUTES.CULTURE}
+          onMouseEnter={closeMenus}
           onClick={() => setActiveHash("#culture")}
           className={`${styles.navLink} ${
             isCareersActive ? styles.navLinkActive : ""
@@ -370,19 +381,23 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           Careers
         </Link>
 
-        <button type="button" onClick={onOpenContact} className={styles.ctaBtn}>
+        <Link
+          href={ROUTES.CONTACT}
+          onMouseEnter={closeMenus}
+          className={styles.ctaBtn}
+        >
           Get in Touch <ArrowUpRight size={16} />
-        </button>
+        </Link>
       </nav>
 
       <div className={styles.mobileControls}>
-        <button
-          type="button"
-          onClick={onOpenContact}
+        <Link
+          href={ROUTES.CONTACT}
+          onClick={closeMobile}
           className={styles.mobileCta}
         >
           Get in Touch
-        </button>
+        </Link>
         <button
           type="button"
           aria-label="Toggle Menu"
@@ -532,7 +547,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               onClick={closeMobile}
               className={styles.mobileLink}
             >
-              Perspectives
+              Insights
             </Link>
             <Link
               href={ROUTES.CULTURE}
