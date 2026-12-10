@@ -70,6 +70,23 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
     ],
   },
   {
+    title: "Fusefy",
+    items: [
+      {
+        title: "AI Testing & Evaluation",
+        href: "https://www.fusefy.ai/ai-services/testing-eval/",
+      },
+      {
+        title: "AI Governance & Compliance",
+        href: "https://www.fusefy.ai/ai-services/governance-compliance/",
+      },
+      {
+        title: "AI Risk Management",
+        href: "https://www.fusefy.ai/ai-services/risk-management/",
+      },
+    ],
+  },
+  {
     title: "Application Engineering",
     href: "/services/application-engineering",
     items: [],

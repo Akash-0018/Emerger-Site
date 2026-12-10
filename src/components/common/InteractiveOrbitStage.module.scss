@@ -173,13 +173,13 @@
 }
 
 .centerIconImg {
-  height: 24px;
-  width: 24px;
+  height: 36px;
+  width: 36px;
   object-fit: contain;
 
   @include respond-min($bp-sm) {
-    height: 30px;
-    width: 30px;
+    height: 46px;
+    width: 46px;
   }
 }
 

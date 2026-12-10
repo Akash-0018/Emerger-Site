@@ -325,7 +325,12 @@
 .valueGrid {
   display: grid;
   grid-template-columns: 1fr;
+  align-items: stretch;
   gap: 1.125rem;
+
+  &.valueGridExpandable {
+    align-items: start;
+  }
 
   @include respond-min($bp-sm) {
     grid-template-columns: repeat(2, 1fr);
@@ -373,10 +378,15 @@
 
 .valueCarouselRail {
   display: flex;
+  align-items: stretch;
   gap: 1.25rem;
   cursor: grab;
   user-select: none;
   will-change: transform;
+
+  &.valueCarouselRailExpandable {
+    align-items: flex-start;
+  }
 
   @include respond-min($bp-md) {
     gap: 1.5rem;
@@ -388,7 +398,7 @@
 }
 
 .valueCardSlide {
-  flex: 0 0 85%;
+  flex: 0 0 100%;
 
   @include respond-min($bp-sm) {
     flex: 0 0 calc((100% - 1.25rem) / 2);
@@ -480,9 +490,19 @@
     transition: transform 0.65s $ease-executive;
   }
 
+  &.revealVisible {
+    animation: erp-logo-float 4.2s ease-in-out infinite;
+
+    &.delay0 { animation-delay: 0s; }
+    &.delay1 { animation-delay: 0.55s; }
+    &.delay2 { animation-delay: 1.1s; }
+    &.delay3 { animation-delay: 1.65s; }
+  }
+
   &:hover,
   &:active,
   &:focus-within {
+    animation-play-state: paused;
     transition-delay: 0ms;
     transform: translateY(-8px);
     border-color: $color-line-hover;
@@ -529,8 +549,8 @@
   border-radius: $radius-xl;
   border: 1px solid rgba(217, 228, 251, 0.45);
   background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 36%, #dceaff 100%);
-  padding: 1.75rem 1.25rem 1.25rem;
-  min-height: 16.5rem;
+  padding: 1.75rem 1.25rem 1.125rem;
+  min-height: 13.5rem;
   cursor: pointer;
   @include reveal-base;
   @include card-float-glow;
@@ -540,18 +560,33 @@
     border-color 0.3s ease;
 
   @include respond-min($bp-sm) {
-    padding: 2rem 1.5rem 1.5rem;
-    min-height: 18.5rem;
+    padding: 2rem 1.5rem 1.25rem;
+    min-height: 14.5rem;
   }
 
   @include respond-min($bp-lg) {
-    padding: 2rem 1.75rem 1.5rem;
-    min-height: 20rem;
+    padding: 2rem 1.75rem 1.25rem;
+    min-height: 15.5rem;
+  }
+
+  &.valueCardExpanded {
+    min-height: 28rem;
+
+    @include respond-min($bp-sm) {
+      min-height: 33rem;
+    }
+
+    @include respond-min($bp-lg) {
+      min-height: 34.5rem;
+    }
+
+    @include respond-min($bp-xl) {
+      min-height: 32.75rem;
+    }
   }
 
   &:hover,
   &:active,
-  &:focus-within,
   &.valueCardActive {
     transition-delay: 0ms;
     transform: translateY(-8px);
@@ -661,6 +696,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
+  min-height: 2.6em;
   white-space: pre-line;
   color: $color-ink;
   transition: color 0.25s ease;
@@ -673,12 +709,39 @@
   color: $color-muted;
 }
 
+.pillarDescClamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.showMoreBtn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-blue;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: $color-blue-hover;
+  }
+}
+
 .pillarFooter {
   position: relative;
   z-index: $z-base;
   display: flex;
-  justify-content: flex-end;
-  margin-top: 1.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
 }
 
 .pillarBtn {
@@ -707,9 +770,22 @@
   }
 }
 
+@keyframes erp-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 12px 30px -18px rgba(20, 81, 245, 0.2);
+  }
+  50% {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 36px -14px rgba(20, 81, 245, 0.28);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .badgeBar,
-  .heroVisualWrap.revealVisible {
+  .heroVisualWrap.revealVisible,
+  .erpLogoCard.revealVisible {
     animation: none;
   }
 }

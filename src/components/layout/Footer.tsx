@@ -14,6 +14,7 @@ const FOOTER_SERVICES = [
   { label: "Application Engineering", href: "/services/application-engineering" },
   { label: "ERP Services", href: "/services/erp-services" },
   { label: "Cloud & Managed Services", href: "/services/cloud-platform-services" },
+  { label: "Fusefy Services", href: "https://www.fusefy.ai/", external: true },
   { label: "Talent Augmentation", href: "/services/technology-staffing" },
 ];
 
@@ -122,7 +123,12 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <ul className={styles.colList}>
               {FOOTER_SERVICES.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.href} className={styles.colLink}>
+                  <Link
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    className={styles.colLink}
+                  >
                     <Play className={styles.colBullet} />
                     {item.label}
                   </Link>

@@ -8,6 +8,7 @@ import {
   BarChart3,
   Building2,
   ChevronDown,
+  ClipboardCheck,
   Cloud,
   Code2,
   Compass,
@@ -18,7 +19,9 @@ import {
   Menu,
   Play,
   RefreshCw,
+  Scale,
   Server,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   Users,
@@ -57,6 +60,12 @@ function renderServiceIcon(href?: string) {
       return <Layers size={20} />;
     case "/services/technology-staffing":
       return <Users size={20} />;
+    case "https://www.fusefy.ai/ai-services/testing-eval/":
+      return <ClipboardCheck size={20} />;
+    case "https://www.fusefy.ai/ai-services/governance-compliance/":
+      return <Scale size={20} />;
+    case "https://www.fusefy.ai/ai-services/risk-management/":
+      return <ShieldAlert size={20} />;
     default:
       return <BarChart3 size={20} />;
   }
@@ -262,19 +271,24 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
                   {serviceHasSubPages && (
                     <div className={styles.subGrid}>
-                      {activeCategory.items.map((sub) => (
-                        <Link
-                          key={sub.title}
-                          href={sub.href ?? ROUTES.SERVICES}
-                          onClick={() => setOpenMenu(null)}
-                          className={styles.subLink}
-                        >
-                          <div className={styles.subIcon}>
-                            {renderServiceIcon(sub.href)}
-                          </div>
-                          <span className={styles.subTitle}>{sub.title}</span>
-                        </Link>
-                      ))}
+                      {activeCategory.items.map((sub) => {
+                        const isExternal = Boolean(sub.href?.startsWith("http"));
+                        return (
+                          <Link
+                            key={sub.title}
+                            href={sub.href ?? ROUTES.SERVICES}
+                            target={isExternal ? "_blank" : undefined}
+                            rel={isExternal ? "noopener noreferrer" : undefined}
+                            onClick={() => setOpenMenu(null)}
+                            className={styles.subLink}
+                          >
+                            <div className={styles.subIcon}>
+                              {renderServiceIcon(sub.href)}
+                            </div>
+                            <span className={styles.subTitle}>{sub.title}</span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -422,19 +436,24 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           {cat.title}
                         </div>
                         <div className={styles.mobileGroupLinks}>
-                          {cat.items.map((sub) => (
-                            <Link
-                              key={sub.title}
-                              href={sub.href ?? ROUTES.SERVICES}
-                              onClick={closeMobile}
-                              className={styles.mobileSubLink}
-                            >
-                              <span className={styles.mobileSubIcon}>
-                                {renderServiceIcon(sub.href)}
-                              </span>
-                              <span>{sub.title}</span>
-                            </Link>
-                          ))}
+                          {cat.items.map((sub) => {
+                            const isExternal = Boolean(sub.href?.startsWith("http"));
+                            return (
+                              <Link
+                                key={sub.title}
+                                href={sub.href ?? ROUTES.SERVICES}
+                                target={isExternal ? "_blank" : undefined}
+                                rel={isExternal ? "noopener noreferrer" : undefined}
+                                onClick={closeMobile}
+                                className={styles.mobileSubLink}
+                              >
+                                <span className={styles.mobileSubIcon}>
+                                  {renderServiceIcon(sub.href)}
+                                </span>
+                                <span>{sub.title}</span>
+                              </Link>
+                            );
+                          })}
                         </div>
                       </>
                     ) : (
