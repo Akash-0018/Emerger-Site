@@ -8,7 +8,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     titleHighlight: "data roadmap.",
     description:
       "As enterprises generate and depend on increasing volumes of information, having a clear direction for managing, governing and leveraging data is essential. We help enterprises define and execute data strategies that connect business priorities with technology roadmaps, data architecture and governance frameworks.",
-    heroImage: "/media/service-data-strategy.jpg",
+    heroImage: "/media/service-data-strategy.png",
     heroImageAlt:
       "3D glowing blue glass panels illustrating a structured enterprise data strategy roadmap",
     valueSectionPrefix: "How We",
@@ -41,111 +41,114 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
   "data-foundations": {
     slug: "data-foundations",
     badge: "Data Foundations",
-    titlePrefix: "Enterprise-grade foundations,",
-    titleHighlight: "without the fragility.",
+    titlePrefix: "Build the foundation for connected,",
+    titleHighlight: "intelligent enterprises.",
     description:
-      "Your analytics are only as reliable as the pipelines beneath them. We design and engineer unified data architectures that ensure seamless ingestion, clean transformation, and dependable delivery, giving every team access to data they can actually trust.",
-    heroImage: "/media/service-data-foundations.svg",
-    heroImageAlt: "Data Foundations Architecture Visualization",
-    valueSectionPrefix: "Core",
-    valueSectionSuffix: "Capabilities",
+      "As enterprises manage growing data across diverse systems, bringing it together securely and consistently is essential. We build modern data ecosystems that simplify complexity, improve data quality and enable seamless integration, creating scalable, governed foundations for analytics, AI adoption and evolving business needs.",
+    heroImage: "/media/service-data-foundations.png",
+    heroImageAlt:
+      "3D glowing blue interconnected cubes illustrating scalable enterprise data foundations",
+    valueSectionPrefix: "How We",
+    valueSectionSuffix: "Create Value",
     valuePillars: [
       {
         num: "01",
-        title: "Architecture Design",
+        title: "Data Platform\nEngineering",
         description:
-          "Enterprise-wide data blueprints spanning ingestion, storage, integration, and consumption layers.",
+          "We design and build modern data platforms, from cloud warehouses to lake house architectures, that handle structured and unstructured data, real-time streams and heavy analytics workloads.",
       },
       {
         num: "02",
-        title: "Pipeline Engineering",
+        title: "Data Integration & Pipelines",
         description:
-          "Reliable batch and streaming pipelines built for high throughput, resilience, and low latency.",
+          "We engineer the pipelines that bring data from ERPs, applications, files and external sources into a single, consistent flow. Reusable, configuration-driven frameworks accelerate delivery.",
       },
       {
         num: "03",
-        title: "Governance & Quality Frameworks",
+        title: "Data Quality & Governance",
         description:
-          "Embedded data validation, lineage tracking, and access controls that keep your data accurate, compliant, and audit-ready.",
+          "We build quality checks, lineage, security and access controls directly into the foundation, along with a shared set of business definitions so every team reads from one source of truth.",
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Power Your",
-    ctaTitleHighlight: "Next Move",
-    ctaButtonLabel: "Talk to a Data Architect",
+    ctaTitlePrefix: "Build a data foundation that scales with",
+    ctaTitleHighlight: "your business",
+    ctaButtonLabel: "Talk to our data engineering team",
   },
   "data-modernization": {
     slug: "data-modernization",
     badge: "Data Modernization",
-    titlePrefix: "Evolve your",
-    titleHighlight: "data ecosystem",
-    titleSuffix: "for what comes next",
+    titlePrefix: "Transform your legacy environments into",
+    titleHighlight: "platforms\nfor future growth.",
     description:
-      "Outdated systems slow everything down. We help organizations move from rigid, on-premise infrastructure to scalable, cloud-native data platforms with minimal disruption, turning legacy environments into agile engines for analytics, AI, and real-time decision-making.",
-    heroImage: "/media/service-data-modernization.svg",
-    heroImageAlt: "Cloud Data Modernization Visualization",
-    valueSectionPrefix: "Core",
-    valueSectionSuffix: "Capabilities",
+      "As business needs evolve, legacy data environments struggle to deliver agility, scalability and real-time intelligence. Disconnected systems, rising costs and complex migrations slow innovation. Emergere modernizes data ecosystems through cloud migration, platform transformation and architectural re-engineering.",
+    heroImage: "/media/service-data-modernization.png",
+    heroImageAlt:
+      "3D glowing blue interconnected cubes representing data modernization across analytics, orchestration, and cloud storage",
+    valueSectionPrefix: "How We",
+    valueSectionSuffix: "Create Value",
     valuePillars: [
       {
         num: "01",
-        title: "Cloud Platform Migration",
+        title: "Modernization & Portfolio Optimization",
         description:
-          "Seamless transition from legacy warehouses and silos to modern cloud data platforms.",
+          "We assess your current data estate against business value, cost and risk, to rationalize it into a clear modernization portfolio. Each workload is assigned a disposition and target architecture.",
       },
       {
         num: "02",
-        title: "Architecture Re-Engineering",
+        title: "Platform Transformation\n& Re-Architecture",
         description:
-          "Redesigning data models and workflows for scalability, cost efficiency, and real-time analytics readiness.",
+          "We move beyond lift-and-shift to re-architect data platforms as cloud-native, scalable and cost-efficient environments. Modern architectures, open standards and automated pipelines power growth.",
       },
       {
         num: "03",
-        title: "Legacy Decommissioning",
+        title: "Migration Assurance\n& Value Realization",
         description:
-          "Phased retirement of outdated systems with zero data loss and minimal operational disruption.",
+          "We execute in phased waves with parallel runs, reconciliation and rollback controls, so continuity and data integrity are protected throughout.",
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Modernize",
-    ctaTitleHighlight: "With Confidence",
-    ctaButtonLabel: "Schedule a Migration Review",
+    ctaTitlePrefix: "Discover and Unlock the Power of",
+    ctaTitleHighlight: "Your Data",
+    ctaButtonLabel: "Talk to our data team",
   },
   "data-operations": {
     slug: "data-operations",
     badge: "Data Operations",
-    titlePrefix: "Data operations that run like",
-    titleHighlight: "clockwork.",
+    titlePrefix: "Uphold your enterprise",
+    titleHighlight: "\ndata reliable",
     description:
-      "Great data systems don't maintain themselves. Our DataOps services bring automation, observability, and continuous quality monitoring to your data pipelines so issues are caught before they reach downstream teams and your data stays reliable at scale.",
-    heroImage: "/media/service-data-operations.svg",
-    heroImageAlt: "DataOps Pipeline Observability Visualization",
-    valueSectionPrefix: "Core",
-    valueSectionSuffix: "Capabilities",
+      "As data becomes central to everyday business decisions and AI-driven processes, maintaining its quality, availability and reliability is crucial. Emergere enables proactive and streamlined data operations through continuous monitoring, automation, performance optimization and data observability.",
+    heroImage: "/media/service-data-operations.png",
+    heroImageAlt:
+      "3D glowing blue hand supporting an ascending analytics bar chart for enterprise data operations",
+    valueSectionPrefix: "How We",
+    valueSectionSuffix: "Create Value",
     valuePillars: [
       {
         num: "01",
-        title: "Pipeline Orchestration & Automation",
+        title: "Observability & Service Assurance",
         description:
-          "CI/CD-driven data workflows with automated testing, scheduling, and deployment across environments.",
+          "We monitor pipelines, platforms and data products continuously against defined service levels, with alerting, root-cause analysis and incident response built in. Issues are detected and resolved proactively.",
       },
       {
         num: "02",
-        title: "Observability & Quality Monitoring",
+        title: "Quality, Lineage & Control",
         description:
-          "Proactive anomaly detection, SLA tracking, and end-to-end lineage visibility across all data pipelines.",
+          "We embed automated quality checks, reconciliation, lineage tracking and access controls directly into operational workflows. Every figure can be traced to its source with full confidence.",
       },
       {
         num: "03",
-        title: "Performance & Cost Optimization",
+        title: "Automation & Operational Efficiency",
         description:
-          "Continuous tuning of compute, storage, and query workloads to maximize efficiency at scale.",
+          "We automate deployment, testing and recurring tasks through DataOps practices, and continuously tune performance and platform spend. Operations scale reliably without manual overhead.",
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Optimize Your",
-    ctaTitleHighlight: "Data Operations",
-    ctaButtonLabel: "Speak With Our DataOps Team",
+    ctaTitlePrefix: "Streamline Your",
+    ctaTitleHighlight: "Data",
+    ctaTitleSuffix: "Ecosystem",
+    ctaButtonLabel: "Talk to our team",
   },
   "decision-intelligence": {
     slug: "decision-intelligence",
@@ -154,35 +157,37 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     titleHighlight: "right insight",
     titleSuffix: "in front of every decision-maker.",
     description:
-      "Data only creates value when the right people have the right insight at the moment of decision. We turn scattered data into clear, governed insights that leaders and teams can act on, whether through intuitive dashboards, executive-ready reporting, or embedded analytics built into the applications they already use.",
-    heroImage: "/media/service-decision-intelligence.svg",
-    heroImageAlt: "Decision Intelligence & BI Analytics Visualization",
+      "Data only creates value when the right person sees the right answer at the moment of decision. We turn trusted data into clear, governed insight that leaders and teams can act on, through a dashboard, a question asked in plain language or analytics built into the applications they already use.",
+    heroImage: "/media/service-decision-intelligence.png",
+    heroImageAlt:
+      "3D glowing blue glass tiles connecting analytics, targets, and decision intelligence",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
     valuePillars: [
       {
         num: "01",
-        title: "Executive Reporting",
+        title: "Executive\nReporting",
         description:
-          "We transform raw data into structured, real-time business intelligence tailored to each leader's KPIs, frameworks, and decision workflows.",
+          "We define the metrics that reflect how your business measures success and build role-based dashboards and reports around the decisions each audience must make, from the boardroom to operations.",
       },
       {
         num: "02",
         title: "Self-Service & Conversational Analytics",
         description:
-          "We empower business users with intuitive tools to explore data, build reports, and ask natural-language questions without waiting on IT or data teams.",
+          "We give business users the freedom to explore data, build their own views and ask questions in plain language, inside certified data models and role-based access controls.",
       },
       {
         num: "03",
-        title: "Embedded Analytics",
+        title: "Embedded\nAnalytics",
         description:
-          "We integrate analytics directly into core enterprise applications, portals, and workflows so insights are delivered in context without switching tools.",
+          "We build analytics directly into the applications, portals and workflows where decisions are made, for employees, customers and partners alike. Each audience sees only what is relevant.",
       },
     ],
     ctaEyebrow: "let's build what's next",
     ctaTitlePrefix: "Power Your",
-    ctaTitleHighlight: "Next Move",
-    ctaButtonLabel: "Talk to a BI & Analytics Specialist",
+    ctaTitleHighlight: "Next",
+    ctaTitleSuffix: "Move",
+    ctaButtonLabel: "Talk to our analytics team",
   },
   "data-science": {
     slug: "data-science",
@@ -190,35 +195,36 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     titlePrefix: "Put the science behind your data to work for",
     titleHighlight: "better business decisions.",
     description:
-      "We help organizations move from retrospective reporting to forward-looking intelligence. By applying statistical modeling, predictive analytics, and machine learning to real business problems, we enable teams to anticipate outcomes, optimize operations, and act with greater speed and confidence.",
-    heroImage: "/media/service-data-science.svg",
-    heroImageAlt: "Data Science & Predictive Modeling Visualization",
+      "Move beyond understanding what has happened to anticipating what comes next and making informed decisions with confidence. We leverage statistical modelling, predictive analytics and machine learning to uncover patterns, forecast business outcomes and identify opportunities across demand, risk and behavior.",
+    heroImage: "/media/service-data-science.png",
+    heroImageAlt:
+      "3D glowing blue database cylinder surrounded by predictive analytics charts and models",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
     valuePillars: [
       {
         num: "01",
-        title: "Predictive Modeling",
+        title: "Predictive\nModeling",
         description:
-          "We build forecasting and classification models that help teams anticipate demand, customer behavior, performance trends, and emerging risks.",
+          "We build forecasting and risk models on your trusted data to anticipate demand, customer behavior, performance and emerging issues. Predictions come with the context teams need to act.",
       },
       {
         num: "02",
         title: "Optimization & Recommendation",
         description:
-          "We go beyond prediction to prescribe action using scenario modeling, recommendation engines, and optimization algorithms.",
+          "We go beyond prediction to prescribe action, using segmentation, recommendation and optimization models that point to the best offer, allocation or course of action.",
       },
       {
         num: "03",
-        title: "Model Operations",
+        title: "Model\nOperations",
         description:
-          "We take models from prototype to production with MLOps, drift monitoring, retraining pipelines, and governance frameworks that keep models accurate over time.",
+          "We take models from prototype to production, with monitoring, retraining and governance built in so accuracy holds as conditions change. Every model is tracked end to end.",
       },
     ],
     ctaEyebrow: "let's build what's next",
     ctaTitlePrefix: "Unlock Predictive",
-    ctaTitleHighlight: "Possibilities",
-    ctaButtonLabel: "Speak With Our Data Science Team",
+    ctaTitleHighlight: "\nPossibilities",
+    ctaButtonLabel: "Get in touch with our data scientists",
   },
   "gen-ai": {
     slug: "gen-ai",
@@ -254,14 +260,14 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     ctaEyebrow: "let's build what's next",
     ctaTitlePrefix: "Unlock",
     ctaTitleHighlight: "Generative AI",
-    ctaTitleSuffix: "Potential",
+    ctaTitleSuffix: "\nPotential",
     ctaButtonLabel: "Explore Gen AI Use Cases",
   },
   "cloud-platform-services": {
     slug: "cloud-platform-services",
     badge: "Cloud Platform Services",
     titlePrefix: "Build once.",
-    titleHighlight: "Scale anywhere.",
+    titleHighlight: "\nScale anywhere.",
     description:
       "Enterprises need cloud environments that adapt as quickly as their business priorities. We architect and operate cloud platforms across AWS, Azure, and GCP that are modular, resilient, and built for modern workloads with governance and cost control baked in from day one.",
     heroImage: "/media/service-cloud-platform.png",
@@ -271,7 +277,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     valuePillars: [
       {
         num: "01",
-        title: "Multi-Cloud Hosting",
+        title: "Multi-Cloud\nHosting",
         description:
           "Unified architecture across Azure, AWS, and GCP for flexibility and resilience.",
       },
@@ -283,7 +289,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       },
       {
         num: "03",
-        title: "Container & Application Hosting",
+        title: "Container & Application\nHosting",
         description:
           "Managed Kubernetes and serverless platforms for modern, scalable application delivery.",
       },
@@ -295,15 +301,15 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Power Your",
-    ctaTitleHighlight: "Next Move",
-    ctaButtonLabel: "Talk to a Cloud Architect",
+    ctaTitlePrefix: "Ready to make your cloud\nwork smarter as",
+    ctaTitleHighlight: "you grow?",
+    ctaButtonLabel: "Talk to our cloud team",
   },
   "cloud-security-governance": {
     slug: "cloud-security-governance",
     badge: "Cloud Security & Governance",
     titlePrefix: "Security and control,",
-    titleHighlight: "built into every layer.",
+    titleHighlight: "\nbuilt into every layer.",
     description:
       "As workloads scale across the cloud, protecting identities, data, and compliance becomes critical. We design zero-trust security frameworks, automated policy governance, and continuous threat protection so your teams can innovate with confidence.",
     heroImage: "/media/service-cloud-security.png",
@@ -319,21 +325,21 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       },
       {
         num: "02",
-        title: "Robust Data Governance",
+        title: "Robust Data\nGovernance",
         description:
           "Compliance and risk management frameworks using Microsoft Purview and automated policy enforcement.",
       },
       {
         num: "03",
-        title: "End-to-End Cloud Security",
+        title: "End-to-End Cloud\nSecurity",
         description:
           "Continuous threat detection, posture management, and vulnerability remediation with Microsoft Defender for Cloud.",
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Secure Your",
-    ctaTitleHighlight: "Cloud Environment",
-    ctaButtonLabel: "Schedule a Security Assessment",
+    ctaTitlePrefix: "Ready to make your cloud\nmore secure and",
+    ctaTitleHighlight: "controlled?",
+    ctaButtonLabel: "Talk to our security team",
   },
   "infrastructure-services": {
     slug: "infrastructure-services",
@@ -349,7 +355,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     valuePillars: [
       {
         num: "01",
-        title: "Scalable & Reliable Architecture",
+        title: "Scalable & Reliable\nArchitecture",
         description:
           "Enterprise-grade infrastructure engineered for high availability, fault tolerance, and predictable growth.",
       },
@@ -367,9 +373,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Power Your",
-    ctaTitleHighlight: "Next Move",
-    ctaButtonLabel: "Speak With an Infrastructure Expert",
+    ctaTitlePrefix: "Ready to power critical workloads\nwith reliable",
+    ctaTitleHighlight: "infrastructure?",
+    ctaButtonLabel: "Talk to our infra team",
   },
   "application-engineering": {
     slug: "application-engineering",
@@ -391,7 +397,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       },
       {
         num: "02",
-        title: "Low-Code Development",
+        title: "Low-Code\nDevelopment",
         description:
           "Rapid application delivery using modern low-code platforms to accelerate workflows while maintaining enterprise governance.",
       },
@@ -403,14 +409,14 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Engineering Smarter Solutions for a",
+    ctaTitlePrefix: "Engineering Smarter Solutions\nfor a",
     ctaTitleHighlight: "Better Tomorrow",
-    ctaButtonLabel: "Discuss Your Application Needs",
+    ctaButtonLabel: "Get in touch with our architects",
   },
   "erp-services": {
     slug: "erp-services",
     badge: "ERP Services",
-    titlePrefix: "From strategy to steady state, one partner for the full",
+    titlePrefix: "From strategy to steady\nstate, one partner for the\nfull",
     titleHighlight: "ERP journey",
     description:
       "Whichever ERP platform you run, we stay with you across every stage from advisory and implementation to upgrades, integrations, and ongoing managed support so your core systems remain agile, reliable, and aligned with your business.",
@@ -421,25 +427,25 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     valuePillars: [
       {
         num: "01",
-        title: "ERP Implementation",
+        title: "ERP\nImplementation",
         description:
           "End-to-end blueprinting, configuration, testing, and deployment of leading ERP platforms.",
       },
       {
         num: "02",
-        title: "ERP Customization & Integration",
+        title: "ERP Customization\n& Integration",
         description:
           "Tailored extensions, workflows, and API integrations connecting ERP with your broader enterprise ecosystem.",
       },
       {
         num: "03",
-        title: "ERP Migration & Upgrades",
+        title: "ERP Migration\n& Upgrades",
         description:
           "Seamless transitions from legacy ERP systems to modern cloud releases with minimal downtime.",
       },
       {
         num: "04",
-        title: "ERP Managed Services",
+        title: "ERP Managed\nServices",
         description:
           "Proactive monitoring, incident resolution, user support, and continuous enhancements post-go-live.",
       },
@@ -463,14 +469,14 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       ],
     },
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Engineering Smarter Solutions for a",
+    ctaTitlePrefix: "Engineering Smarter Solutions\nfor a",
     ctaTitleHighlight: "Better Tomorrow",
     ctaButtonLabel: "Talk to an ERP Specialist",
   },
   "technology-staffing": {
     slug: "technology-staffing",
     badge: "Technology Staffing",
-    titlePrefix: "Powering Your Growth with the Right",
+    titlePrefix: "Powering Your Growth with\nthe Right",
     titleHighlight: "Tech Talent",
     description:
       "We connect enterprises with vetted technology professionals across data, cloud, AI, and application engineering. Whether you need specialized individuals or full delivery pods, we help you scale capability quickly without compromising quality.",
@@ -481,7 +487,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     valuePillars: [
       {
         num: "01",
-        title: "AI and Data Talent",
+        title: "AI and Data\nTalent",
         description:
           "Machine learning engineers, data engineers, data scientists, and analytics specialists vetted for real-world enterprise delivery.",
       },
@@ -493,22 +499,22 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
       },
       {
         num: "03",
-        title: "Software Engineering and QA Teams",
+        title: "Software Engineering\nand QA Teams",
         description:
           "Full-stack developers, UI/UX designers, and QA automation engineers ready to integrate into your delivery teams.",
       },
       {
         num: "04",
-        title: "Flexible Hiring Models",
+        title: "Flexible Hiring\nModels",
         description:
           "Contract, contract-to-hire, and dedicated pod engagements tailored to your project timeline and budget.",
       },
     ],
     ctaEyebrow: "let's build what's next",
-    ctaTitlePrefix: "Build the Technology Team Your Next",
+    ctaTitlePrefix: "Build the Technology Team\nYour Next",
     ctaTitleHighlight: "Phase",
     ctaTitleSuffix: "Demands",
-    ctaButtonLabel: "Find Your Tech Talent",
+    ctaButtonLabel: "Schedule a Consultation",
   },
 };
 

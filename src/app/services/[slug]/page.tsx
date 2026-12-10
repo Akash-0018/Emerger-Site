@@ -37,5 +37,5 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     notFound();
   }
 
-  return <ServiceDetailClient service={service} />;
+  return <ServiceDetailClient key={service.slug} service={service} />;
 }

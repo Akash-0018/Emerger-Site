@@ -1,5 +1,5 @@
-<svg width="200" height="48" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="10 6 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M26 10L38 17V31L26 38L14 31V17L26 10Z" fill="#1AD674"/>
   <path d="M20 28L25 19L29 26L32 21" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="48" y="31" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700" fill="#1AD674" letter-spacing="-0.5">matillion</text>
+  <text x="46" y="31.5" font-family="Inter,system-ui,sans-serif" font-size="22.5" font-weight="700" fill="#1AD674" letter-spacing="-0.5">matillion</text>
 </svg>

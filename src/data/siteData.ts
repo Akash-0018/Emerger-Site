@@ -40,7 +40,6 @@ export const NAV_SERVICES = [
 export interface MegaMenuCategory {
   title: string;
   href?: string;
-  description?: string;
   items: { title: string; href?: string }[];
 }
 
@@ -73,22 +72,16 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Application Engineering",
     href: "/services/application-engineering",
-    description:
-      "UI design & prototyping, low-code development, and AI-led SDLC for resilient enterprise applications.",
     items: [],
   },
   {
     title: "Enterprise Resource Planning (ERP)",
     href: "/services/erp-services",
-    description:
-      "End-to-end ERP implementation, customization, migration, and managed services across leading enterprise platforms.",
     items: [],
   },
   {
     title: "Technology Staffing",
     href: "/services/technology-staffing",
-    description:
-      "Vetted AI, data, cloud, DevOps, security, and software engineering talent with flexible hiring models.",
     items: [],
   },
 ];
@@ -103,54 +96,42 @@ export const NAV_INDUSTRIES = [
 
 export const FOOTER_INDUSTRIES = [
   { label: "Supply Chain", href: "/industries/supply-chain" },
-  { label: "Retail", href: "/industries/retail" },
   { label: "Healthcare", href: "/industries/healthcare" },
-  { label: "Banking & Financial Services", href: "/industries/banking-financial-services" },
-  { label: "Telecom & Media", href: "/industries/telecom-media" },
+  { label: "Financial Services", href: "/industries/banking-financial-services" },
   { label: "Manufacturing", href: "/industries/manufacturing" },
+  { label: "Retail", href: "/industries/retail" },
+  { label: "Technology", href: "/industries/telecom-media" },
 ];
 
 export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Supply Chain",
     href: "/industries/supply-chain",
-    description:
-      "Unified ERP, procurement, inventory, and logistics intelligence across every link of the supply chain.",
     items: [],
   },
   {
     title: "Retail",
     href: "/industries/retail",
-    description:
-      "AI-driven demand forecasting, inventory optimization, customer personalization, and margin intelligence.",
     items: [],
   },
   {
     title: "Healthcare",
     href: "/industries/healthcare",
-    description:
-      "Compliant data foundations, clinical catalog intelligence, and procurement analytics for healthcare organizations.",
     items: [],
   },
   {
     title: "Banking & Financial Services",
     href: "/industries/banking-financial-services",
-    description:
-      "Governed data platforms, risk & fraud analytics, customer master data, and automated payments engineering.",
     items: [],
   },
   {
     title: "Telecom & Media",
     href: "/industries/telecom-media",
-    description:
-      "Network & operational analytics, subscriber master data, revenue assurance, and content intelligence.",
     items: [],
   },
   {
     title: "Manufacturing",
     href: "/industries/manufacturing",
-    description:
-      "Connected plant data, BOM standardization, predictive maintenance, and computer-vision quality assurance.",
     items: [],
   },
 ];
@@ -230,7 +211,7 @@ export const PRESENCE_LOCATIONS: OfficeLocation[] = [
     x: 37,
     y: 22,
     tz: "America/Toronto",
-    addr: "Address coming soon",
+    addr: "",
     q: "",
   },
   {
@@ -256,8 +237,8 @@ export const GPTW_BADGES = [
 export const GPTW_GALLERY_PHOTOS = [
   { src: "/media/gptw-team-01.svg", alt: "Emergere Team Hike" },
   { src: "/media/gptw-team-02.svg", alt: "Emergere Office Life" },
-  { src: "/media/gptw-team-03.svg", alt: "Emergere Leadership Retreat" },
-  { src: "/media/gptw-team-04.svg", alt: "Emergere Cricket League" },
+  { src: "/media/gptw-cricket-league.png", alt: "Emergere Cricket League" },
+  { src: "/media/gptw-team-hike.png", alt: "Emergere Team Hike" },
   { src: "/media/gptw-team-05.svg", alt: "Emergere Festive Celebration" },
   { src: "/media/gptw-team-06.svg", alt: "Emergere Engineering Summit" },
 ];

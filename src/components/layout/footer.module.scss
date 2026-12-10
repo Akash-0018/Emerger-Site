@@ -4,7 +4,13 @@
 .footer {
   margin-top: 4rem;
   border-top: 1px solid $color-line;
-  background: linear-gradient(to bottom, #ffffff, #f5f9ff, #e9f1ff);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5f9ff 38%,
+    #dceaff 78%,
+    #cfe2ff 100%
+  );
   padding-top: 4rem;
 }
 
@@ -80,11 +86,11 @@
 
 .colList {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 1.125rem;
   font-size: 0.875rem;
   color: $color-ink;
 }
@@ -212,7 +218,7 @@
 .bottomBar {
   margin-top: 2.5rem;
   border-top: 1px solid $color-line;
-  background-color: rgba(228, 239, 255, 0.7);
+  background-color: rgba(210, 229, 255, 0.78);
   padding: 1.25rem 0;
 }
 
@@ -265,14 +271,18 @@
 
 .scrollTopBtn {
   @include flex-center;
-  height: 2.25rem;
-  width: 2.25rem;
+  position: fixed;
+  right: 1.5rem;
+  bottom: 4.5rem;
+  z-index: $z-overlay;
+  height: 2.75rem;
+  width: 2.75rem;
   cursor: pointer;
   border: 0;
   border-radius: $radius-pill;
   background-color: $color-blue;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(20, 81, 245, 0.35);
+  box-shadow: 0 8px 20px rgba(20, 81, 245, 0.38);
   transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {

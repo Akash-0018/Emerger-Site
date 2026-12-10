@@ -53,7 +53,7 @@ function FlagBadge({ code }: { code: string }) {
 
 export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
   const { ref: officeRef, visible: officeVisible } =
-    useReveal<HTMLDivElement>(0.15);
+    useReveal<HTMLDivElement>(0.15, false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -92,8 +92,8 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <ul className={styles.colList}>
               {[
                 { label: "Home", href: "#top" },
-                { label: "Company", href: ROUTES.COMPANY },
-                { label: "Perspectives", href: ROUTES.PARTNERS },
+                { label: "About Us", href: ROUTES.COMPANY },
+                { label: "Insights", href: ROUTES.PARTNERS },
                 { label: "Careers", href: ROUTES.CULTURE },
               ].map((item) => (
                 <li key={item.label}>

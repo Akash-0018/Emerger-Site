@@ -8,11 +8,10 @@ import styles from "./GptwArcGallery.module.scss";
 const BADGE_DELAYS = [styles.bd0, styles.bd1, styles.bd2];
 
 export function GptwArcGallery() {
-  const { ref: revealRef, visible } = useReveal<HTMLDivElement>(0.1);
+  const { ref: revealRef, visible } = useReveal<HTMLDivElement>(0.1, false);
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const arcRef = useRef<HTMLDivElement>(null);
-  const arcLineRef = useRef<SVGPathElement>(null);
   const progRef = useRef<HTMLElement>(null);
   const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -20,7 +19,6 @@ export function GptwArcGallery() {
     const track = trackRef.current;
     const stage = stageRef.current;
     const arc = arcRef.current;
-    const arcLine = arcLineRef.current;
     const prog = progRef.current;
     if (!track || !stage || !arc) return;
 
@@ -44,9 +42,9 @@ export function GptwArcGallery() {
     const layout = () => {
       W = arc.clientWidth;
       H = arc.clientHeight;
-      tw = Math.max(96, Math.min(168, W * 0.125));
+      tw = Math.max(88, Math.min(148, W * 0.115));
       th = tw * 0.7;
-      Rx = Math.min(W * 0.43, 590);
+      Rx = Math.min(W * 0.43, 600);
       cx = W / 2;
       cy = H - th / 2 - 36;
       Ry = Math.min(76, Math.max(40, cy - th / 2 - 12));
@@ -57,17 +55,6 @@ export function GptwArcGallery() {
         t.style.marginLeft = `${-tw / 2}px`;
         t.style.marginTop = `${-th / 2}px`;
       });
-
-      if (arcLine) {
-        const x1 = cx - Rx;
-        const x2 = cx + Rx;
-        arcLine.setAttribute(
-          "d",
-          `M ${x1.toFixed(1)} ${cy.toFixed(1)} A ${Rx.toFixed(1)} ${Ry.toFixed(
-            1
-          )} 0 0 1 ${x2.toFixed(1)} ${cy.toFixed(1)}`
-        );
-      }
     };
 
     const render = (rot: number) => {
@@ -76,13 +63,12 @@ export function GptwArcGallery() {
         const normA = a < 0 ? a + TOTAL : a;
         const r = (normA * Math.PI) / 180;
         const s = Math.sin(r);
-        const c = Math.cos(r);
+        const linearU = (normA / 180) * 2 - 1;
         const o = clamp(normA / 14, 0, 1) * clamp((180 - normA) / 14, 0, 1);
-        const x = cx + Rx * c;
+        const x = cx - Rx * linearU;
         const y = cy - Ry * s;
-        const tilt =
-          ((Math.atan2(Ry * c, Rx * Math.max(s, 0.15)) * 180) / Math.PI) * 0.42;
-        const sc = 0.86 + 0.16 * Math.max(s, 0);
+        const tilt = linearU * -14;
+        const sc = 0.88 + 0.14 * Math.max(s, 0);
         const t = tileRefs.current[i];
         if (!t) continue;
         t.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(
@@ -243,16 +229,6 @@ export function GptwArcGallery() {
         </div>
 
         <div ref={arcRef} className={styles.arc}>
-          <svg aria-hidden="true" className={styles.arcLineSvg}>
-            <path
-              ref={arcLineRef}
-              fill="none"
-              stroke="rgba(159, 182, 255, 0.25)"
-              strokeWidth="1.5"
-              strokeDasharray="6 8"
-            />
-          </svg>
-
           {GPTW_GALLERY_PHOTOS.map((photo, i) => (
             <div
               key={photo.src}
@@ -272,7 +248,6 @@ export function GptwArcGallery() {
         </div>
 
         <div className={styles.hint}>
-          <span>Scroll or drag to rotate</span>
           <div className={styles.progTrack}>
             <i ref={progRef} className={styles.progFill} />
           </div>

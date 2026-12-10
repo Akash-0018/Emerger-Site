@@ -30,7 +30,7 @@ export function BottomCtaBanner({
   showSecondaryCta = true,
   orbitVariant = "arrow",
 }: BottomCtaBannerProps) {
-  const { ref, visible } = useReveal<HTMLElement>(0.18);
+  const { ref, visible } = useReveal<HTMLElement>(0.18, false);
 
   return (
     <section ref={ref} className={styles.section}>

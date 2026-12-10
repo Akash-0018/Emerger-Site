@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Cloud, Cpu, Database, GitFork } from "lucide-react";
-import styles from "./interactiveOrbitStage.module.scss";
+import styles from "./InteractiveOrbitStage.module.scss";
 
 interface InteractiveOrbitStageProps {
   visible: boolean;
@@ -125,6 +125,7 @@ export function InteractiveOrbitStage({
           }`}
         >
           <span className={styles.planetGreen} />
+          <span className={styles.planetGreenOpposite} />
         </div>
         <div
           className={`${styles.orbitTrack3} ${

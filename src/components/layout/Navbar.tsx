@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   BarChart3,
+  Building2,
   ChevronDown,
   Cloud,
   Code2,
@@ -69,12 +70,75 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   const pathname = usePathname();
   const isServicesRoute = pathname.startsWith("/services");
   const isIndustriesRoute = pathname.startsWith("/industries");
+  const [activeHash, setActiveHash] = useState<string>("");
+  const isHomeRoute = pathname === ROUTES.HOME;
+  const isCompanyActive = isHomeRoute && activeHash === "#stats";
+  const isPerspectivesActive = isHomeRoute && activeHash === "#partners";
+  const isCareersActive = isHomeRoute && activeHash === "#culture";
+  const isHomeActive =
+    isHomeRoute && !isCompanyActive && !isPerspectivesActive && !isCareersActive;
   const [openMenu, setOpenMenu] = useState<"services" | "industries" | null>(
     null
   );
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeIndustryIdx, setActiveIndustryIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<
+    "services" | "industries" | null
+  >(null);
+  const navRef = useRef<HTMLElement>(null);
+  const hoverOpenedRef = useRef(false);
+
+  useEffect(() => {
+    const syncHash = () => setActiveHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        navRef.current &&
+        e.target instanceof Node &&
+        !navRef.current.contains(e.target)
+      ) {
+        setOpenMenu(null);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const handleMenuMouseEnter = (menu: "services" | "industries") => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      hoverOpenedRef.current = true;
+      setOpenMenu(menu);
+    }
+  };
+
+  const handleMenuClick = (menu: "services" | "industries") => {
+    if (openMenu === menu && hoverOpenedRef.current) {
+      hoverOpenedRef.current = false;
+      return;
+    }
+    hoverOpenedRef.current = false;
+    setOpenMenu(openMenu === menu ? null : menu);
+  };
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileSection(null);
+  };
 
   const activeCategory = SERVICES_MEGA_MENU[activeServiceIdx];
   const serviceHasSubPages = activeCategory.items.length > 0;
@@ -90,27 +154,43 @@ export function Navbar({ onOpenContact }: NavbarProps) {
       </Link>
 
       <nav
+        ref={navRef}
         aria-label="Primary Navigation"
         className={styles.desktopNav}
-        onMouseLeave={() => setOpenMenu(null)}
+        onMouseLeave={() => {
+          hoverOpenedRef.current = false;
+          setOpenMenu(null);
+        }}
       >
-        <Link href={ROUTES.HOME} aria-label="Home" className={styles.homeBtn}>
+        <Link
+          href={ROUTES.HOME}
+          aria-label="Home"
+          onClick={() => setActiveHash("")}
+          className={`${styles.homeBtn} ${
+            isHomeActive ? styles.homeBtnActive : ""
+          }`}
+        >
           <Home size={16} />
         </Link>
 
-        <Link href={ROUTES.COMPANY} className={styles.navLink}>
+        <Link
+          href={ROUTES.COMPANY}
+          onClick={() => setActiveHash("#stats")}
+          className={`${styles.navLink} ${
+            isCompanyActive ? styles.navLinkActive : ""
+          }`}
+        >
           About Us
         </Link>
 
         <div
           className={styles.megaWrap}
-          onMouseEnter={() => setOpenMenu("services")}
+          onMouseEnter={() => handleMenuMouseEnter("services")}
         >
           <button
             type="button"
-            onClick={() =>
-              setOpenMenu(openMenu === "services" ? null : "services")
-            }
+            onClick={() => handleMenuClick("services")}
+            aria-expanded={openMenu === "services"}
             className={`${styles.dropdownBtn} ${
               openMenu === "services" || isServicesRoute
                 ? styles.dropdownBtnActive
@@ -205,13 +285,12 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
         <div
           className={styles.industriesWrap}
-          onMouseEnter={() => setOpenMenu("industries")}
+          onMouseEnter={() => handleMenuMouseEnter("industries")}
         >
           <button
             type="button"
-            onClick={() =>
-              setOpenMenu(openMenu === "industries" ? null : "industries")
-            }
+            onClick={() => handleMenuClick("industries")}
+            aria-expanded={openMenu === "industries"}
             className={`${styles.dropdownBtn} ${
               openMenu === "industries" || isIndustriesRoute
                 ? styles.dropdownBtnActive
@@ -257,11 +336,23 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           )}
         </div>
 
-        <Link href={ROUTES.PARTNERS} className={styles.navLink}>
+        <Link
+          href={ROUTES.PARTNERS}
+          onClick={() => setActiveHash("#partners")}
+          className={`${styles.navLink} ${
+            isPerspectivesActive ? styles.navLinkActive : ""
+          }`}
+        >
           Perspectives
         </Link>
 
-        <Link href={ROUTES.CULTURE} className={styles.navLink}>
+        <Link
+          href={ROUTES.CULTURE}
+          onClick={() => setActiveHash("#culture")}
+          className={`${styles.navLink} ${
+            isCareersActive ? styles.navLinkActive : ""
+          }`}
+        >
           Careers
         </Link>
 
@@ -291,22 +382,146 @@ export function Navbar({ onOpenContact }: NavbarProps) {
       {mobileOpen && (
         <div className={styles.mobileDrawer}>
           <div className={styles.mobileList}>
-            {[
-              { label: "Company", href: ROUTES.COMPANY },
-              { label: "Services", href: ROUTES.SERVICES },
-              { label: "Presence", href: ROUTES.PRESENCE },
-              { label: "Perspectives", href: ROUTES.PARTNERS },
-              { label: "Careers", href: ROUTES.CULTURE },
-            ].map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={styles.mobileLink}
-              >
-                {link.label}
-              </Link>
-            ))}
+            <Link
+              href={ROUTES.COMPANY}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              About Us
+            </Link>
+
+            <button
+              type="button"
+              onClick={() =>
+                setMobileSection(
+                  mobileSection === "services" ? null : "services"
+                )
+              }
+              aria-expanded={mobileSection === "services"}
+              className={`${styles.mobileAccordionBtn} ${
+                mobileSection === "services" || isServicesRoute
+                  ? styles.mobileAccordionBtnActive
+                  : ""
+              }`}
+            >
+              <span>Services</span>
+              <ChevronDown
+                className={`${styles.mobileChevron} ${
+                  mobileSection === "services" ? styles.mobileChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            {mobileSection === "services" && (
+              <div className={styles.mobileSubmenu}>
+                {SERVICES_MEGA_MENU.map((cat) => (
+                  <div key={cat.title} className={styles.mobileGroup}>
+                    {cat.items.length > 0 ? (
+                      <>
+                        <div className={styles.mobileGroupTitle}>
+                          {cat.title}
+                        </div>
+                        <div className={styles.mobileGroupLinks}>
+                          {cat.items.map((sub) => (
+                            <Link
+                              key={sub.title}
+                              href={sub.href ?? ROUTES.SERVICES}
+                              onClick={closeMobile}
+                              className={styles.mobileSubLink}
+                            >
+                              <span className={styles.mobileSubIcon}>
+                                {renderServiceIcon(sub.href)}
+                              </span>
+                              <span>{sub.title}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <Link
+                        href={cat.href ?? ROUTES.SERVICES}
+                        onClick={closeMobile}
+                        className={styles.mobileSubLink}
+                      >
+                        <span className={styles.mobileSubIcon}>
+                          {renderServiceIcon(cat.href)}
+                        </span>
+                        <span>{cat.title}</span>
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() =>
+                setMobileSection(
+                  mobileSection === "industries" ? null : "industries"
+                )
+              }
+              aria-expanded={mobileSection === "industries"}
+              className={`${styles.mobileAccordionBtn} ${
+                mobileSection === "industries"
+                  ? styles.mobileAccordionBtnActive
+                  : ""
+              }`}
+            >
+              <span>Industries</span>
+              <ChevronDown
+                className={`${styles.mobileChevron} ${
+                  mobileSection === "industries" ? styles.mobileChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            {mobileSection === "industries" && (
+              <div className={styles.mobileSubmenu}>
+                {INDUSTRIES_MEGA_MENU.map((ind) => (
+                  <div key={ind.title} className={styles.mobileGroup}>
+                    <div className={styles.mobileGroupTitle}>{ind.title}</div>
+                    <div className={styles.mobileGroupLinks}>
+                      {ind.items.map((sub) => (
+                        <Link
+                          key={sub.title}
+                          href={ROUTES.TESTIMONIALS}
+                          onClick={closeMobile}
+                          className={styles.mobileSubLink}
+                        >
+                          <span className={styles.mobileSubIcon}>
+                            <Building2 size={16} />
+                          </span>
+                          <span>{sub.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <Link
+              href={ROUTES.PRESENCE}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              Presence
+            </Link>
+            <Link
+              href={ROUTES.PARTNERS}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              Perspectives
+            </Link>
+            <Link
+              href={ROUTES.CULTURE}
+              onClick={closeMobile}
+              className={styles.mobileLink}
+            >
+              Careers
+            </Link>
           </div>
         </div>
       )}

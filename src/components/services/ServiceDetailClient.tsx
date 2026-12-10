@@ -16,26 +16,28 @@ interface ServiceDetailClientProps {
   service: ServiceDetailData;
 }
 
+function formatPillarTitle(title: string): string {
+  if (title.includes("\n")) return title;
+  return title.replace(" & ", " &\n");
+}
+
 export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
   const [contactOpen, setContactOpen] = useState(false);
-  const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05);
-  const { ref: valueRef, visible: valueVisible } = useReveal<HTMLElement>(0.02);
-  const { ref: erpRef, visible: erpVisible } = useReveal<HTMLDivElement>(0.08);
+  const [activePillar, setActivePillar] = useState<string | null>(null);
+  const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.08, false);
+  const { ref: valueRef, visible: valueVisible } = useReveal<HTMLDivElement>(0.18, false);
+  const { ref: erpRef, visible: erpVisible } = useReveal<HTMLDivElement>(0.15, false);
 
   const isCarousel = service.valuePillars.length > 3;
-  const {
-    trackRef,
-    stageRef,
-    viewportRef,
-    railRef,
-    progRef,
-    isDragging,
-  } = useStickyHorizontalRail({
-    enabled: isCarousel,
-    grabbingClassName: styles.isDragging,
-  });
+  const { trackRef, stageRef, viewportRef, railRef, isDragging } =
+    useStickyHorizontalRail({
+      enabled: isCarousel,
+      grabbingClassName: styles.isDragging,
+    });
 
   const openContact = () => setContactOpen(true);
+  const toggleActivePillar = (num: string) =>
+    setActivePillar((prev) => (prev === num ? null : num));
 
   return (
     <AppLayout>
@@ -73,139 +75,116 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                   heroVisible ? styles.revealVisible : styles.revealHidden
                 } ${styles.delay1}`}
               >
-                <img
-                  src={service.heroImage}
-                  alt={service.heroImageAlt}
-                  className={styles.heroImage}
-                />
+                <div className={styles.heroImageInner}>
+                  <img
+                    src={service.heroImage}
+                    alt={service.heroImageAlt}
+                    className={styles.heroImage}
+                  />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section ref={valueRef} className={styles.valueSection}>
-          {isCarousel ? (
-            <div ref={trackRef} className={styles.stickyTrack}>
-              <div ref={stageRef} className={styles.stickyStage}>
-                <div className={styles.valueInner}>
+        <section
+          className={`${styles.valueSection} ${
+            isCarousel ? styles.valueSectionCarousel : ""
+          }`}
+        >
+          <div
+            ref={isCarousel ? trackRef : undefined}
+            className={isCarousel ? styles.stickyTrack : undefined}
+          >
+            <div
+              ref={isCarousel ? stageRef : undefined}
+              className={isCarousel ? styles.stickyStage : undefined}
+            >
+              <div ref={valueRef} className={styles.valueInner}>
+                <div
+                  className={`${styles.valueHeader} ${
+                    valueVisible ? styles.revealVisible : styles.revealHidden
+                  }`}
+                >
+                  <h2 className={styles.valueHeading}>
+                    <span className={styles.headingBlueWithBar}>
+                      <span
+                        className={styles.headingTopBar}
+                        aria-hidden="true"
+                      />
+                      {service.valueSectionPrefix}
+                    </span>{" "}
+                    {service.valueSectionSuffix}
+                  </h2>
+                </div>
+
+                <div
+                  ref={isCarousel ? viewportRef : undefined}
+                  className={isCarousel ? styles.carouselViewport : undefined}
+                >
                   <div
-                    className={`${styles.valueHeader} ${
-                      valueVisible ? styles.revealVisible : styles.revealHidden
-                    }`}
+                    ref={isCarousel ? railRef : undefined}
+                    className={
+                      isCarousel
+                        ? `${styles.valueCarouselRail} ${
+                            isDragging ? styles.isDragging : ""
+                          }`
+                        : styles.valueGrid
+                    }
                   >
-                    <h2 className={styles.valueHeading}>
-                      <span className={styles.headingBlueWithBar}>
-                        <span className={styles.headingTopBar} aria-hidden="true" />
-                        {service.valueSectionPrefix}
-                      </span>{" "}
-                      {service.valueSectionSuffix}
-                    </h2>
-                  </div>
-                  <div ref={viewportRef} className={styles.carouselViewport}>
-                    <div
-                      ref={railRef}
-                      className={`${styles.valueCarouselRail} ${
-                        isDragging ? styles.isDragging : ""
-                      }`}
-                    >
-                      {service.valuePillars.map((pillar, idx) => (
-                        <article
-                          key={pillar.num}
-                          className={`${styles.valueCard} ${
-                            styles.valueCardSlide
-                          } ${
-                            valueVisible
-                              ? styles.revealVisible
-                              : styles.revealHidden
-                          } ${styles[`delay${Math.min(idx, 2)}`] ?? ""}`}
-                        >
-                          <span className={styles.cardTopAccent} aria-hidden="true" />
-                          <span className={styles.pillarNum} aria-hidden="true">
-                            {pillar.num}
-                          </span>
+                    {service.valuePillars.map((pillar, idx) => (
+                      <article
+                        key={pillar.num}
+                        onClick={() => toggleActivePillar(pillar.num)}
+                        className={`${styles.valueCard} ${
+                          isCarousel ? styles.valueCardSlide : ""
+                        } ${
+                          valueVisible
+                            ? styles.revealVisible
+                            : styles.revealHidden
+                        } ${
+                          activePillar === pillar.num
+                            ? styles.valueCardActive
+                            : ""
+                        } ${styles[`delay${Math.min(idx, 4)}`] ?? ""}`}
+                      >
+                        <span
+                          className={styles.cardTopAccent}
+                          aria-hidden="true"
+                        />
+                        <span className={styles.pillarNum} aria-hidden="true">
+                          {pillar.num}
+                        </span>
 
-                          <div className={styles.pillarBody}>
-                            <h3 className={styles.pillarTitle}>{pillar.title}</h3>
-                            <p className={styles.pillarDesc}>
-                              {pillar.description}
-                            </p>
-                          </div>
+                        <div className={styles.pillarBody}>
+                          <h3 className={styles.pillarTitle}>
+                            {formatPillarTitle(pillar.title)}
+                          </h3>
+                          <p className={styles.pillarDesc}>
+                            {pillar.description}
+                          </p>
+                        </div>
 
-                          <div className={styles.pillarFooter}>
-                            <button
-                              type="button"
-                              onClick={openContact}
-                              aria-label={`Learn more about ${pillar.title}`}
-                              className={styles.pillarBtn}
-                            >
-                              <ArrowUpRight size={16} />
-                            </button>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className={styles.progressRow}>
-                    <div className={styles.progressTrack} aria-hidden="true">
-                      <span ref={progRef} className={styles.progressFill} />
-                    </div>
-                    <span className={styles.progressHint}>
-                      Scroll or drag to explore
-                    </span>
+                        <div className={styles.pillarFooter}>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openContact();
+                            }}
+                            aria-label={`Learn more about ${pillar.title}`}
+                            className={styles.pillarBtn}
+                          >
+                            <ArrowUpRight size={16} />
+                          </button>
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
-          ) : (
-            <div className={styles.valueInner}>
-              <div
-                className={`${styles.valueHeader} ${
-                  valueVisible ? styles.revealVisible : styles.revealHidden
-                }`}
-              >
-                <h2 className={styles.valueHeading}>
-                  <span className={styles.headingBlueWithBar}>
-                    <span className={styles.headingTopBar} aria-hidden="true" />
-                    {service.valueSectionPrefix}
-                  </span>{" "}
-                  {service.valueSectionSuffix}
-                </h2>
-              </div>
-
-              <div className={styles.valueGrid}>
-                {service.valuePillars.map((pillar, idx) => (
-                  <article
-                    key={pillar.num}
-                    className={`${styles.valueCard} ${
-                      valueVisible ? styles.revealVisible : styles.revealHidden
-                    } ${styles[`delay${Math.min(idx, 2)}`] ?? ""}`}
-                  >
-                    <span className={styles.cardTopAccent} aria-hidden="true" />
-                    <span className={styles.pillarNum} aria-hidden="true">
-                      {pillar.num}
-                    </span>
-
-                    <div className={styles.pillarBody}>
-                      <h3 className={styles.pillarTitle}>{pillar.title}</h3>
-                      <p className={styles.pillarDesc}>{pillar.description}</p>
-                    </div>
-
-                    <div className={styles.pillarFooter}>
-                      <button
-                        type="button"
-                        onClick={openContact}
-                        aria-label={`Learn more about ${pillar.title}`}
-                        className={styles.pillarBtn}
-                      >
-                        <ArrowUpRight size={16} />
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
+          </div>
 
           {service.erpPlatforms && (
             <div className={styles.valueInner}>
@@ -227,8 +206,14 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                 </p>
 
                 <div className={styles.erpLogoGrid}>
-                  {service.erpPlatforms.partners.map((partner) => (
-                    <div key={partner.name} className={styles.erpLogoCard}>
+                  {service.erpPlatforms.partners.map((partner, idx) => (
+                    <div
+                      key={partner.name}
+                      className={`${styles.erpLogoCard} ${
+                        erpVisible ? styles.revealVisible : styles.revealHidden
+                      } ${styles[`delay${Math.min(idx, 4)}`] ?? ""}`}
+                    >
+                      <span className={styles.cardTopAccent} aria-hidden="true" />
                       <img
                         src={partner.src}
                         alt={partner.name}
