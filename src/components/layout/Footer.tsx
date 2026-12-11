@@ -14,7 +14,7 @@ const FOOTER_SERVICES = [
   { label: "Application Engineering", href: "/services/application-engineering" },
   { label: "ERP Services", href: "/services/erp-services" },
   { label: "Cloud & Managed Services", href: "/services/cloud-platform-services" },
-  { label: "Fusefy Services", href: "https://www.fusefy.ai/", external: true },
+  { label: "AI Assurance", href: "https://www.fusefy.ai/", external: true },
   { label: "Talent Augmentation", href: "/services/technology-staffing" },
 ];
 

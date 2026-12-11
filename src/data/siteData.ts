@@ -70,7 +70,7 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
     ],
   },
   {
-    title: "Fusefy",
+    title: "AI Assurance",
     items: [
       {
         title: "AI Testing & Evaluation",

@@ -22,6 +22,21 @@
   }
 }
 
+.stageIndustries {
+  height: 280px;
+  max-width: 500px;
+
+  @include respond-min($bp-sm) {
+    height: 315px;
+    max-width: 540px;
+  }
+
+  @include respond-min($bp-lg) {
+    height: 330px;
+    max-width: 580px;
+  }
+}
+
 .ringsLayer {
   pointer-events: none;
   position: absolute;
@@ -172,6 +187,17 @@
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
 }
 
+.centerGridSvg {
+  height: 24px;
+  width: 24px;
+  color: $color-blue;
+
+  @include respond-min($bp-sm) {
+    height: 28px;
+    width: 28px;
+  }
+}
+
 .centerIconImg {
   height: 36px;
   width: 36px;
@@ -268,12 +294,16 @@
   }
 
   &:hover {
+    transform: translateY(-6px) scale(1.03);
     border-color: rgba(255, 255, 255, 0.65);
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.24),
       rgba(255, 255, 255, 0.12)
     );
+    box-shadow:
+      0 18px 34px -10px rgba(8, 22, 68, 0.55),
+      0 0 20px rgba(111, 176, 255, 0.35);
 
     .pillIcon {
       background-color: #ffffff;
@@ -285,25 +315,73 @@
 .pillPos0 {
   left: 0;
   top: 2%;
-  transition-delay: 120ms;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 0ms;
+    animation: ind-orbit-pulse 6s ease-in-out 0.5s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
 }
 
 .pillPos1 {
   right: 0;
   top: 18%;
-  transition-delay: 200ms;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 750ms;
+    animation: ind-orbit-pulse 6s ease-in-out 2s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
 }
 
 .pillPos2 {
   left: 0;
   bottom: 16%;
-  transition-delay: 280ms;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 2250ms;
+    animation: ind-orbit-pulse 6s ease-in-out 5s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
 }
 
 .pillPos3 {
   right: 0;
   bottom: 0;
-  transition-delay: 360ms;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 1500ms;
+    animation: ind-orbit-pulse 6s ease-in-out 3.5s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
 }
 
 .pillHidden {
@@ -349,5 +427,327 @@
 
   @include respond-min($bp-sm) {
     font-size: 11px;
+  }
+}
+
+.indSpoke {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 120px;
+  transform-origin: top center;
+  border-left: 1px dashed rgba(255, 255, 255, 0.22);
+
+  @include respond-min($bp-sm) {
+    height: 162px;
+  }
+
+  @include respond-min($bp-lg) {
+    height: 175px;
+  }
+}
+
+.indSpoke0 { transform: rotate(180deg); }
+.indSpoke1 { transform: rotate(252deg); }
+.indSpoke2 { transform: rotate(324deg); }
+.indSpoke3 { transform: rotate(36deg); }
+.indSpoke4 { transform: rotate(108deg); }
+
+.indPill {
+  border: 0;
+  min-width: 0;
+  max-width: none;
+  padding: 0.35rem 0.45rem;
+  gap: 0.32rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        65% 115% at 8% 0%,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0) 65%
+      ),
+      radial-gradient(
+        65% 115% at 92% 100%,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0) 65%
+      ),
+      rgba(255, 255, 255, 0.22);
+    -webkit-mask: linear-gradient(#ffffff 0 0) content-box,
+      linear-gradient(#ffffff 0 0);
+    mask: linear-gradient(#ffffff 0 0) content-box, linear-gradient(#ffffff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @include respond-min($bp-sm) {
+    max-width: none;
+    min-width: 152px;
+    padding: 0.55rem 0.8rem;
+    gap: 0.65rem;
+  }
+
+  @include respond-min($bp-lg) {
+    min-width: 148px;
+    padding: 0.55rem 0.75rem;
+  }
+
+  @include respond-min($bp-xl) {
+    min-width: 164px;
+    padding: 0.625rem 0.9rem;
+    gap: 0.7rem;
+  }
+
+  .pillTitle {
+    font-size: 0.625rem;
+    white-space: nowrap;
+
+    @include respond-min($bp-sm) {
+      font-size: 0.875rem;
+    }
+
+    @include respond-min($bp-xl) {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .pillSub {
+    font-size: 7.5px;
+    white-space: nowrap;
+
+    @include respond-min($bp-sm) {
+      font-size: 10.5px;
+    }
+
+    @include respond-min($bp-xl) {
+      font-size: 11px;
+    }
+  }
+
+  &:hover {
+    .indPillIcon {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(111, 176, 255, 0.55);
+    }
+  }
+}
+
+.indPillIcon {
+  border-radius: $radius-sm;
+  background-color: $color-blue;
+  color: #ffffff;
+  height: 22px;
+  width: 22px;
+
+  @include respond-min($bp-sm) {
+    border-radius: $radius-md;
+    height: 32px;
+    width: 32px;
+  }
+
+  @include respond-min($bp-xl) {
+    height: 34px;
+    width: 34px;
+  }
+}
+
+.indIconImg {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+
+  @include respond-min($bp-sm) {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.indPillTop {
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+
+  &.pillHidden {
+    transition-delay: 0ms;
+    transform: translate(-50%, 14px) scale(0.95);
+  }
+
+  &.pillVisible {
+    transition-delay: 0ms;
+    transform: translateX(-50%) scale(1);
+    animation: ind-orbit-pulse-top 7.5s ease-in-out 0.6s infinite;
+  }
+
+  &:hover {
+    animation: none;
+    transform: translate(-50%, -6px) scale(1.03);
+  }
+}
+
+.indPillRight {
+  right: 0;
+  top: 28%;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 900ms;
+    animation: ind-orbit-pulse 7.5s ease-in-out 2.1s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
+
+  @include respond-min($bp-sm) {
+    right: -4%;
+    top: 29%;
+  }
+
+  @include respond-min($bp-lg) {
+    right: -6%;
+    top: 29%;
+  }
+}
+
+.indPillBotRight {
+  right: 0;
+  bottom: 0;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 1800ms;
+    animation: ind-orbit-pulse 7.5s ease-in-out 3.6s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
+
+  @include respond-min($bp-sm) {
+    right: 4%;
+    bottom: 2%;
+  }
+
+  @include respond-min($bp-lg) {
+    right: -4%;
+    bottom: 2%;
+  }
+
+  @include respond-min($bp-xl) {
+    right: 4%;
+    bottom: 2%;
+  }
+}
+
+.indPillBotLeft {
+  left: 0;
+  bottom: 0;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 2700ms;
+    animation: ind-orbit-pulse 7.5s ease-in-out 5.1s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
+
+  @include respond-min($bp-sm) {
+    left: 4%;
+    bottom: 2%;
+  }
+
+  @include respond-min($bp-lg) {
+    left: -4%;
+    bottom: 2%;
+  }
+
+  @include respond-min($bp-xl) {
+    left: 4%;
+    bottom: 2%;
+  }
+}
+
+.indPillLeft {
+  left: 0;
+  top: 28%;
+
+  &.pillHidden {
+    transition-delay: 0ms;
+  }
+
+  &.pillVisible {
+    transition-delay: 3600ms;
+    animation: ind-orbit-pulse 7.5s ease-in-out 6.6s infinite;
+  }
+
+  &:hover {
+    animation: none;
+  }
+
+  @include respond-min($bp-sm) {
+    left: -4%;
+    top: 29%;
+  }
+
+  @include respond-min($bp-lg) {
+    left: -6%;
+    top: 29%;
+  }
+}
+
+@keyframes ind-orbit-pulse {
+  0%,
+  26%,
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: none;
+  }
+  12% {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow:
+      0 14px 28px -8px rgba(8, 22, 68, 0.5),
+      0 0 18px rgba(111, 176, 255, 0.42);
+  }
+}
+
+@keyframes ind-orbit-pulse-top {
+  0%,
+  26%,
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+    box-shadow: none;
+  }
+  12% {
+    transform: translateX(-50%) translateY(-5px) scale(1.03);
+    box-shadow:
+      0 14px 28px -8px rgba(8, 22, 68, 0.5),
+      0 0 18px rgba(111, 176, 255, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .domainPill.pillVisible,
+  .indPill.pillVisible {
+    animation: none;
   }
 }

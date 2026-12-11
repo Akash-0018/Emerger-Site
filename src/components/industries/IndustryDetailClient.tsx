@@ -73,8 +73,10 @@ function renderMidDiagramIcon(slug: string) {
 export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
   const [contactOpen, setContactOpen] = useState(false);
   const [hoveredCapIdx, setHoveredCapIdx] = useState<number | null>(null);
-  const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05);
-  const { ref: capRef, visible: capVisible } = useReveal<HTMLElement>(0.02);
+  const [activeCapIdx, setActiveCapIdx] = useState<number | null>(null);
+  const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05, false);
+  const { ref: capRef, visible: capVisible } = useReveal<HTMLElement>(0.04, false);
+  const syncedCapIdx = hoveredCapIdx ?? activeCapIdx;
 
   const hasOverflowCaps = industry.capabilities.length > 4;
   const { trackRef, stageRef, viewportRef, railRef, atEnd } =
@@ -83,7 +85,9 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
   const openContact = () => setContactOpen(true);
 
   const isMidRight =
-    industry.slug === "manufacturing" || industry.slug === "retail";
+    industry.slug === "manufacturing" ||
+    industry.slug === "retail" ||
+    industry.slug === "banking-financial-services";
 
   return (
     <AppLayout>
@@ -189,7 +193,14 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
                               key={item.num}
                               onMouseEnter={() => setHoveredCapIdx(idx)}
                               onMouseLeave={() => setHoveredCapIdx(null)}
+                              onClick={() =>
+                                setActiveCapIdx((prev) =>
+                                  prev === idx ? null : idx
+                                )
+                              }
                               className={`${styles.capRow} ${
+                                activeCapIdx === idx ? styles.capRowActive : ""
+                              } ${
                                 capVisible
                                   ? styles.revealVisible
                                   : styles.revealHidden
@@ -253,7 +264,7 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
                                   ? styles.diagEnterVisible
                                   : styles.diagEnterTopHidden
                               } ${
-                                hoveredCapIdx === 0 ? styles.diagCardSynced : ""
+                                syncedCapIdx === 0 ? styles.diagCardSynced : ""
                               }`}
                             />
                             <img
@@ -268,7 +279,7 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
                                     ? styles.diagEnterRightHidden
                                     : styles.diagEnterLeftHidden
                               } ${
-                                hoveredCapIdx === 1 ? styles.diagCardSynced : ""
+                                syncedCapIdx === 1 ? styles.diagCardSynced : ""
                               }`}
                             />
                             <img
@@ -281,7 +292,7 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
                                   ? styles.diagEnterVisible
                                   : styles.diagEnterBotHidden
                               } ${
-                                hoveredCapIdx === 2 ? styles.diagCardSynced : ""
+                                syncedCapIdx === 2 ? styles.diagCardSynced : ""
                               }`}
                             />
                           </>
@@ -387,7 +398,7 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
           lead={null}
           ctaLabel={industry.ctaButtonLabel}
           showSecondaryCta={false}
-          orbitVariant="contact"
+          orbitVariant="industries"
         />
 
         <Footer onOpenContact={openContact} />

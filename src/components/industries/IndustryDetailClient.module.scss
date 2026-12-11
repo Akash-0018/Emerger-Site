@@ -3,6 +3,7 @@
 
 .pageRoot {
   min-height: 100vh;
+  overflow-x: clip;
   background-color: $color-bg;
   color: $color-ink;
 }
@@ -16,7 +17,8 @@
 .heroSection {
   @include container($container-wide);
   padding-top: 0.5rem;
-  padding-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(217, 228, 251, 0.85);
 }
 
 .heroBannerWrap {
@@ -81,13 +83,17 @@
 .heroTextWrap {
   position: relative;
   z-index: $z-base;
-  margin: -1.6rem auto 0;
-  max-width: 52rem;
+  margin: -1rem auto 0;
+  max-width: 64rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   @include reveal-base;
+
+  @include respond-min($bp-sm) {
+    margin-top: -1.6rem;
+  }
 }
 
 .badge {
@@ -113,18 +119,24 @@
 }
 
 .heroHeading {
-  margin: 1.35rem 0 0;
-  font-size: 1.875rem;
+  margin: 1.15rem 0 0;
+  font-size: 1.55rem;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
+  white-space: pre-line;
   color: $color-ink;
 
   @include respond-min($bp-sm) {
-    font-size: 2.375rem;
+    margin-top: 1.35rem;
+    font-size: 2.25rem;
   }
 
   @include respond-min($bp-lg) {
+    font-size: 2.5rem;
+  }
+
+  @include respond-min($bp-xl) {
     font-size: 2.625rem;
   }
 }
@@ -135,7 +147,7 @@
 
 .heroDesc {
   margin: 1rem auto 0;
-  max-width: 47rem;
+  max-width: 47.5rem;
   font-size: 0.9375rem;
   line-height: 1.68;
   color: $color-muted;
@@ -146,7 +158,8 @@
 }
 
 .capSection {
-  padding-top: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
   padding-bottom: 2.5rem;
 }
 
@@ -156,10 +169,15 @@
 
 .capCard {
   border-radius: $radius-2xl;
-  border: 1px solid rgba(217, 228, 251, 0.85);
-  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 55%, #deebff 100%);
+  border: 1px solid rgba(217, 228, 251, 0.65);
+  background: linear-gradient(
+    180deg,
+    rgba(248, 251, 255, 0.45) 0%,
+    rgba(235, 244, 255, 0.58) 55%,
+    rgba(218, 234, 255, 0.65) 100%
+  );
   padding: 2.25rem 1.5rem;
-  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.16);
+  box-shadow: none;
 
   @include respond-min($bp-md) {
     padding: 2.5rem 3rem;
@@ -230,7 +248,9 @@
   @include respond-min($bp-lg) {
     position: sticky;
     top: 0;
-    height: 100vh;
+    min-height: 100vh;
+    height: auto;
+    padding: 1.5rem 0;
     display: flex;
     align-items: center;
   }
@@ -293,10 +313,14 @@
   display: flex;
   align-items: flex-start;
   gap: 1.15rem;
-  padding: 0.35rem 0 0.35rem 0.85rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.85rem;
   margin-left: -0.85rem;
+  border-radius: $radius-md;
+  cursor: pointer;
   @include reveal-base;
-  transition: opacity 0.7s $ease-executive, transform 0.35s $ease-executive;
+  transition: opacity 0.7s $ease-executive,
+    transform 0.35s $ease-executive,
+    background-color 0.25s ease;
 
   &::before {
     content: "";
@@ -312,9 +336,12 @@
     transition: opacity 0.25s ease, transform 0.25s $ease-executive;
   }
 
-  &:hover {
+  &:hover,
+  &.capRowActive {
     transition-delay: 0ms;
-    transform: translateX(4px);
+    transform: translate3d(4px, -4px, 0);
+    background-color: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 14px 30px -14px rgba(20, 81, 245, 0.24);
 
     &::before {
       opacity: 1;
@@ -322,7 +349,7 @@
     }
 
     .capNum {
-      color: $color-blue;
+      -webkit-text-fill-color: $color-blue;
     }
 
     .capRowTitle {
@@ -337,8 +364,15 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: rgba(20, 81, 245, 0.18);
-  transition: color 0.25s ease;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 81, 245, 0.34) 0%,
+    rgba(20, 81, 245, 0.05) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.25s ease;
   min-width: 2.35rem;
 }
 
@@ -357,8 +391,9 @@
 
 .capRowDesc {
   margin: 0.45rem 0 0;
+  max-width: 29.5rem;
   font-size: 0.875rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: $color-muted;
 }
 
@@ -370,8 +405,12 @@
 .sCurveFrame {
   position: relative;
   width: 100%;
-  max-width: 28.5rem;
+  max-width: 30.5rem;
   aspect-ratio: 591 / 650;
+
+  &:hover .sCurveBg {
+    filter: drop-shadow(0 20px 42px rgba(20, 81, 245, 0.36));
+  }
 }
 
 .sCurveBg {
@@ -420,8 +459,9 @@
   transition: transform 0.35s $ease-executive, box-shadow 0.35s $ease-executive;
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 26px 42px -10px rgba(6, 32, 118, 0.52);
+    z-index: $z-elevated;
+    transform: translateY(-4px);
+    box-shadow: 0 24px 40px -10px rgba(6, 32, 118, 0.5);
   }
 }
 
@@ -445,26 +485,55 @@
   z-index: $z-base;
   display: block;
   height: auto;
+  cursor: pointer;
   pointer-events: auto;
-  transition: opacity 0.65s $ease-executive,
-    transform 0.45s $ease-executive,
+  transition: opacity 0.45s $ease-executive,
+    transform 0.42s $ease-executive,
     filter 0.35s ease;
 
   &:hover {
+    z-index: $z-elevated;
+    animation: none;
     transition-delay: 0ms;
-    transform: translateY(-4px) scale(1.015);
+    transform: translateY(-4px);
+    filter: drop-shadow(0 14px 22px rgba(6, 32, 118, 0.34)) brightness(1.02);
   }
 }
 
 .diagCardSynced {
+  z-index: $z-elevated;
+  animation: none;
   transition-delay: 0ms;
-  transform: translateY(-5px) scale(1.02);
-  filter: brightness(1.02);
+  transform: translateY(-4px);
+  filter: drop-shadow(0 14px 22px rgba(6, 32, 118, 0.34)) brightness(1.02);
 }
 
 .diagEnterVisible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  animation: diag-float 5.2s ease-in-out infinite;
+}
+
+.diagTopImgCard.diagEnterVisible {
+  animation-delay: 0s;
+}
+
+.diagMidImgCard.diagEnterVisible {
+  animation-delay: 0.85s;
+}
+
+.diagBotImgCard.diagEnterVisible {
+  animation-delay: 1.7s;
+}
+
+@keyframes diag-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
 }
 
 .diagEnterTopHidden {
@@ -488,20 +557,20 @@
 }
 
 .diagTopImgCard {
-  top: -1.1%;
-  width: 65.8%;
+  top: 0.6%;
+  width: 61.5%;
   transition-delay: 140ms;
 }
 
 .diagMidImgCard {
-  top: 27.6%;
-  width: 56.9%;
+  top: 29%;
+  width: 53.5%;
   transition-delay: 260ms;
 }
 
 .diagBotImgCard {
-  top: 51.8%;
-  width: 61.4%;
+  top: 53.2%;
+  width: 57.5%;
   transition-delay: 380ms;
 }
 
@@ -516,15 +585,15 @@
   }
 
   .diagTopImgCard {
-    left: 40.3%;
+    left: 42.4%;
   }
 
   .diagMidImgCard {
-    left: -2.7%;
+    left: -0.9%;
   }
 
   .diagBotImgCard {
-    left: 42.6%;
+    left: 44.5%;
   }
 }
 
@@ -539,15 +608,15 @@
   }
 
   .diagTopImgCard {
-    left: -3.6%;
+    left: -1.5%;
   }
 
   .diagMidImgCard {
-    left: 48.3%;
+    left: 50%;
   }
 
   .diagBotImgCard {
-    left: -1.4%;
+    left: 0.5%;
   }
 }
 

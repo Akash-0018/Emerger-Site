@@ -16,7 +16,7 @@ interface BottomCtaBannerProps {
   lead?: string | null;
   ctaLabel?: string;
   showSecondaryCta?: boolean;
-  orbitVariant?: "arrow" | "contact";
+  orbitVariant?: "arrow" | "contact" | "industries";
 }
 
 export function BottomCtaBanner({

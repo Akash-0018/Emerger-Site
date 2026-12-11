@@ -162,17 +162,25 @@
 
 .megaPopover {
   position: absolute;
-  left: 0;
+  left: -13rem;
   top: 100%;
   padding-top: 0.75rem;
+
+  @include respond-min($bp-xl) {
+    left: -6rem;
+  }
 }
 
 .megaPopoverCompact {
   left: 0;
+
+  @include respond-min($bp-xl) {
+    left: 0;
+  }
 }
 
 .megaCard {
-  width: min(720px, calc(100vw - 3rem));
+  width: min(680px, calc(100vw - 3rem));
   border-radius: 24px;
   border: 1px solid $color-line;
   background-color: rgba(255, 255, 255, 0.95);
@@ -181,7 +189,7 @@
   backdrop-filter: blur(20px);
 
   @include respond-min($bp-xl) {
-    width: min(760px, calc(100vw - 3rem));
+    width: min(740px, calc(100vw - 3rem));
   }
 }
 
