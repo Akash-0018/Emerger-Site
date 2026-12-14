@@ -85,6 +85,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "As business demands evolve, legacy data environments often struggle to keep pace with the need for agility, scalability and real-time intelligence. Disconnected architectures, rising infrastructure costs and complex migration requirements can limit innovation and slow digital progress. Emergere helps enterprises modernize their data ecosystems through cloud migration, platform transformation and architectural re-engineering.",
     heroImage: "/media/service-data-modernization.png",
+    heroVideo: "/media/service-data-modernization.mp4",
     heroImageAlt:
       "3D glowing blue interconnected cubes representing data modernization across analytics, orchestration, and cloud storage",
     valueSectionPrefix: "How We",
@@ -122,6 +123,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "As data becomes central to everyday business decisions and AI-driven processes, maintaining its quality, availability and reliability is crucial. Emergere enables proactive and streamlined data operations through continuous monitoring, automation, performance optimization and data observability.",
     heroImage: "/media/service-data-operations.png",
+    heroVideo: "/media/service-data-operations.mp4",
     heroImageAlt:
       "3D glowing blue hand supporting an ascending analytics bar chart for enterprise data operations",
     valueSectionPrefix: "How We",
@@ -161,6 +163,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "Data only creates value when the right person sees the right answer at the moment of decision. We turn trusted data into clear, governed insight that leaders and teams can act on, through a dashboard, a question asked in plain language or analytics built into the applications they already use.",
     heroImage: "/media/service-decision-intelligence.png",
+    heroVideo: "/media/service-decision-intelligence.mp4",
     heroImageAlt:
       "3D glowing blue glass tiles connecting analytics, targets, and decision intelligence",
     valueSectionPrefix: "Core",
@@ -198,6 +201,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "Move beyond understanding what has happened to anticipating what comes next and making informed decisions with confidence. We leverage statistical modelling, predictive analytics and machine learning to uncover patterns, forecast business outcomes and identify opportunities across demand, risk and behaviour.",
     heroImage: "/media/service-data-science.png",
+    heroVideo: "/media/service-data-science.mp4",
     heroImageAlt:
       "3D glowing blue database cylinder surrounded by predictive analytics charts and models",
     valueSectionPrefix: "Core",
@@ -235,6 +239,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "Enterprise AI is evolving beyond conversational tools into intelligent systems capable of interpreting information, reasoning across enterprise data and executing actions across business workflows. We build generative and agentic AI that works alongside your teams: grounded in your own governed data, able to handle text, images and structured records together, and held to your standards for security and accountability.",
     heroImage: "/media/service-gen-ai.png",
+    heroVideo: "/media/service-gen-ai.mp4",
     heroImageAlt: "Generative AI & Agentic Systems Visualization",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
@@ -271,6 +276,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "Enterprises need cloud environments that adapt as quickly as the business does. We build and run multi-cloud platforms that are flexible, scalable and ready for modern applications, with governance and automation built in from the start.",
     heroImage: "/media/service-cloud-platform.png",
+    heroVideo: "/media/service-cloud-platform-services.mp4",
     heroImageAlt: "Multi-Cloud Platform Architecture Visualization",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
@@ -313,6 +319,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "As workloads move to the cloud, protecting identities, data and compliance becomes a first-order business concern. We secure your cloud estate end to end, with centralized access control, clear governance and continuous threat protection. Leaders get transparency into who can reach what, how data is governed and how risks are being managed.",
     heroImage: "/media/service-cloud-security.png",
+    heroVideo: "/media/service-cloud-security-governance.mp4",
     heroImageAlt: "Cloud Security & Zero-Trust Governance Visualization",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
@@ -349,6 +356,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "Some workloads can't afford to slow down or go offline. We design and run infrastructure for enterprises with demanding compute needs and mission-critical applications, whether in the cloud, on-premise or hybrid. Redundancy, performance tuning and specialized acceleration keep systems available and ready for AI-scale workloads.",
     heroImage: "/media/service-infrastructure.png",
+    heroVideo: "/media/service-infrastructure-services.mp4",
     heroImageAlt: "Enterprise Infrastructure & Server Architecture Visualization",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
@@ -385,6 +393,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "We design intuitive digital experiences, accelerate application development through low-code platforms and embed AI across the software development lifecycle. Our approach brings together usability, speed and engineering excellence to deliver scalable applications that integrate seamlessly with your enterprise ecosystem and evolve with business needs.",
     heroImage: "/media/service-application-engineering.png",
+    heroVideo: "/media/service-application-engineering.mp4",
     heroImageAlt: "Application Engineering & Modern Software Systems Visualization",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
@@ -421,6 +430,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "Whichever platform you run, our lifecycle services take you from the first strategy conversation to stable, optimized operations. Engage us for a single stage or the complete journey, and we'll minimize disruption, protect your data, and deliver value faster.",
     heroImage: "/media/service-erp-services.png",
+    heroVideo: "/media/service-erp-services.mp4",
     heroImageAlt: "Enterprise Resource Planning Systems Visualization",
     valueSectionPrefix: "Core",
     valueSectionSuffix: "Capabilities",
@@ -481,6 +491,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailData> = {
     description:
       "We connect businesses with skilled technology professionals for contract, permanent, and project-based needs. With vetted talent, faster hiring, and flexible engagement models, your team can grow without the hassle.",
     heroImage: "/media/service-technology-staffing.png",
+    heroVideo: "/media/service-technology-staffing.mp4",
     heroImageAlt: "Technology Staffing & Engineering Teams Visualization",
     valueSectionPrefix: "What",
     valueSectionSuffix: "We Offer",

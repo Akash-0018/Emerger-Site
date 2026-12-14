@@ -25,12 +25,12 @@ import {
 import { useReveal } from "@/hooks/useReveal";
 import styles from "./AboutClient.module.scss";
 
-const SLIDE_POSITION_CLASSES: readonly string[] = [
-  styles.slidePos0,
-  styles.slidePos1,
-  styles.slidePos2,
-  styles.slidePos3,
-  styles.slidePos4,
+const SLIDE_LAYER_CLASSES: readonly string[] = [
+  styles.slideLayer0,
+  styles.slideLayer1,
+  styles.slideLayer2,
+  styles.slideLayer3,
+  styles.slideLayer4,
 ];
 
 export function AboutClient() {
@@ -505,46 +505,24 @@ export function AboutClient() {
                       wayVisible ? styles.revealZoomVisible : styles.revealZoomHidden
                     } ${styles.delay1}`}
                   >
-                    <div
-                      className={`${styles.waySliderTrack} ${
-                        SLIDE_POSITION_CLASSES[activeSlideIdx] ?? styles.slidePos0
-                      }`}
-                    >
-                      {EMERGERE_WAY_SLIDES.map((slide) => (
-                        <div key={slide.num} className={styles.waySlideItem}>
-                          {slide.bannerImage ? (
-                            <div className={styles.wayBannerWrap}>
-                              <img
-                                src={slide.bannerImage}
-                                alt={`${slide.num} ${slide.title}`}
-                                className={styles.wayBannerImg}
-                              />
-                              {(slide.overlayPhotos || slide.overlayPhoto) && (
-                                <div className={styles.wayOverlaySlot}>
-                                  {slide.overlayPhotos ? (
-                                    <div className={styles.wayOverlayTriple}>
-                                      {slide.overlayPhotos.map((src, idx) => (
-                                        <img
-                                          key={src}
-                                          src={src}
-                                          alt={`${slide.title} badge ${idx + 1}`}
-                                          className={styles.wayOverlayTripleImg}
-                                        />
-                                      ))}
-                                    </div>
-                                  ) : (
-                                    slide.overlayPhoto && (
-                                      <img
-                                        src={slide.overlayPhoto}
-                                        alt={slide.title}
-                                        className={styles.wayOverlayImg}
-                                      />
-                                    )
-                                  )}
-                                </div>
-                              )}
-                            </div>
-                          ) : (
+                    <div className={styles.waySliderTrack}>
+                      {EMERGERE_WAY_SLIDES.map((slide, idx) => {
+                        const stateClass =
+                          idx < activeSlideIdx
+                            ? styles.waySlideCovered
+                            : idx === activeSlideIdx
+                              ? wayVisible
+                                ? styles.waySlideActive
+                                : styles.waySlideStandby
+                              : styles.waySlideUpcoming;
+
+                        return (
+                          <div
+                            key={slide.num}
+                            className={`${styles.waySlideItem} ${
+                              SLIDE_LAYER_CLASSES[idx] ?? ""
+                            } ${stateClass}`}
+                          >
                             <div className={styles.wayCustomSlide}>
                               <div
                                 className={styles.wayOrbitRings}
@@ -567,18 +545,31 @@ export function AboutClient() {
                                 </h3>
                               </div>
                               <div className={styles.waySlidePhotoWrap}>
-                                {slide.overlayPhoto && (
-                                  <img
-                                    src={slide.overlayPhoto}
-                                    alt={slide.title}
-                                    className={styles.waySlidePhoto}
-                                  />
+                                {slide.overlayPhotos ? (
+                                  <div className={styles.wayOverlayTriple}>
+                                    {slide.overlayPhotos.map((src, badgeIdx) => (
+                                      <img
+                                        key={src}
+                                        src={src}
+                                        alt={`${slide.title} badge ${badgeIdx + 1}`}
+                                        className={styles.wayOverlayTripleImg}
+                                      />
+                                    ))}
+                                  </div>
+                                ) : (
+                                  slide.overlayPhoto && (
+                                    <img
+                                      src={slide.overlayPhoto}
+                                      alt={slide.title}
+                                      className={styles.waySlidePhoto}
+                                    />
+                                  )
                                 )}
                               </div>
                             </div>
-                          )}
-                        </div>
-                      ))}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 

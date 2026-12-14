@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { AppLayout } from "@/app/AppLayout";
 import { BottomCtaBanner } from "@/components/common/BottomCtaBanner";
 import { ContactModal } from "@/components/common/ContactModal";
@@ -27,6 +27,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
   const [contactOpen, setContactOpen] = useState(false);
   const [activePillar, setActivePillar] = useState<string | null>(null);
   const [expandedPillars, setExpandedPillars] = useState<Record<string, boolean>>({});
+  const [hoveredPillar, setHoveredPillar] = useState<string | null>(null);
   const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.08, false);
   const { ref: valueRef, visible: valueVisible } = useReveal<HTMLDivElement>(0.18, false);
   const { ref: erpRef, visible: erpVisible } = useReveal<HTMLDivElement>(0.12, true);
@@ -163,12 +164,28 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                     {service.valuePillars.map((pillar, idx) => {
                       const canExpand =
                         pillar.description.length > SHOW_MORE_CHAR_THRESHOLD;
-                      const isExpanded = Boolean(expandedPillars[pillar.num]);
+                      const isExpanded =
+                        Boolean(expandedPillars[pillar.num]) ||
+                        hoveredPillar === pillar.num;
 
                       return (
                         <article
                           key={pillar.num}
                           onClick={() => toggleActivePillar(pillar.num)}
+                          onMouseEnter={() => {
+                            if (
+                              canExpand &&
+                              typeof window !== "undefined" &&
+                              window.innerWidth >= 1024
+                            ) {
+                              setHoveredPillar(pillar.num);
+                            }
+                          }}
+                          onMouseLeave={() => {
+                            if (hoveredPillar === pillar.num) {
+                              setHoveredPillar(null);
+                            }
+                          }}
                           className={`${styles.valueCard} ${
                             isCarousel ? styles.valueCardSlide : ""
                           } ${
@@ -212,32 +229,40 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  toggleExpandPillar(pillar.num);
+                                  if (
+                                    hoveredPillar === pillar.num &&
+                                    !expandedPillars[pillar.num]
+                                  ) {
+                                    setHoveredPillar(null);
+                                  } else {
+                                    toggleExpandPillar(pillar.num);
+                                  }
                                 }}
                                 aria-expanded={isExpanded}
-                                className={styles.showMoreBtn}
+                                aria-label={
+                                  isExpanded
+                                    ? `Show less about ${pillar.title}`
+                                    : `Show more about ${pillar.title}`
+                                }
+                                className={`${styles.pillarBtn} ${
+                                  isExpanded ? styles.pillarBtnExpanded : ""
+                                }`}
                               >
-                                <span>{isExpanded ? "Show less" : "Show more"}</span>
-                                {isExpanded ? (
-                                  <ChevronUp size={15} aria-hidden="true" />
-                                ) : (
-                                  <ChevronDown size={15} aria-hidden="true" />
-                                )}
+                                <ArrowDown size={16} aria-hidden="true" />
                               </button>
                             ) : (
-                              <span />
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openContact();
+                                }}
+                                aria-label={`Learn more about ${pillar.title}`}
+                                className={styles.pillarBtn}
+                              >
+                                <ArrowUpRight size={16} />
+                              </button>
                             )}
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                openContact();
-                              }}
-                              aria-label={`Learn more about ${pillar.title}`}
-                              className={styles.pillarBtn}
-                            >
-                              <ArrowUpRight size={16} />
-                            </button>
                           </div>
                         </article>
                       );
