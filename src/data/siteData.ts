@@ -252,12 +252,16 @@ export const GPTW_BADGES = [
 ];
 
 export const GPTW_GALLERY_PHOTOS = [
-  { src: "/media/gptw-team-01.svg", alt: "Emergere Team Hike" },
-  { src: "/media/gptw-team-02.svg", alt: "Emergere Office Life" },
+  { src: "/media/gptw-diwali-celebration.png", alt: "Emergere Diwali Celebration" },
+  { src: "/media/gptw-womens-day.png", alt: "Emergere Women's Day Celebration" },
   { src: "/media/gptw-cricket-league.png", alt: "Emergere Cricket League" },
   { src: "/media/gptw-team-hike.png", alt: "Emergere Team Hike" },
-  { src: "/media/gptw-team-05.svg", alt: "Emergere Festive Celebration" },
-  { src: "/media/gptw-team-06.svg", alt: "Emergere Engineering Summit" },
+  { src: "/media/gptw-team-games.png", alt: "Emergere Team Games & Recreation" },
+  { src: "/media/gptw-team-discussion.png", alt: "Emergere Team Collaboration" },
+  { src: "/media/gptw-badminton-match.png", alt: "Emergere Badminton Tournament" },
+  { src: "/media/gptw-tech-conference.png", alt: "Emergere Tech Conference" },
+  { src: "/media/gptw-carrom-break.png", alt: "Emergere Carrom & Break Time" },
+  { src: "/media/gptw-fun-friday.png", alt: "Emergere Fun Friday Games" },
 ];
 
 export const PARTNERS = [

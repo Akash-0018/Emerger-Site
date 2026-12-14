@@ -83,8 +83,9 @@
 }
 
 .homeBtnActive {
-  background-color: $color-chip;
-  color: $color-blue;
+  background-color: $color-blue;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(20, 81, 245, 0.45);
 }
 
 .navLink {

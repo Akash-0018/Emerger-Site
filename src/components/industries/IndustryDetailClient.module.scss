@@ -26,7 +26,7 @@
   overflow: hidden;
   border-radius: $radius-2xl;
   height: 14rem;
-  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.25);
+  box-shadow: none;
   transition: opacity 0.7s $ease-executive, transform 0.8s $ease-executive;
 
   @include respond-min($bp-sm) {
@@ -169,12 +169,12 @@
 
 .capCard {
   border-radius: $radius-2xl;
-  border: 1px solid rgba(217, 228, 251, 0.65);
+  border: none;
   background: linear-gradient(
     180deg,
-    rgba(248, 251, 255, 0.45) 0%,
-    rgba(235, 244, 255, 0.58) 55%,
-    rgba(218, 234, 255, 0.65) 100%
+    rgba(244, 248, 255, 0.7) 0%,
+    rgba(228, 239, 255, 0.85) 55%,
+    rgba(212, 230, 255, 0.92) 100%
   );
   padding: 2.25rem 1.5rem;
   box-shadow: none;

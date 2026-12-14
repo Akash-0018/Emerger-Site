@@ -2,18 +2,23 @@
 @use '@/styles/mixins' as *;
 
 @keyframes icon-shake {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(0deg);
   }
+
   20% {
     transform: rotate(-10deg) scale(1.06);
   }
+
   40% {
     transform: rotate(10deg) scale(1.06);
   }
+
   60% {
     transform: rotate(-7deg) scale(1.04);
   }
+
   80% {
     transform: rotate(5deg) scale(1.02);
   }
@@ -23,9 +28,11 @@
   0% {
     width: 88%;
   }
+
   50% {
     width: 58%;
   }
+
   100% {
     width: 96%;
   }
@@ -33,8 +40,8 @@
 
 .section {
   @include container(1100px);
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: 2.25rem;
+  padding-bottom: 2rem;
 }
 
 .grid {
@@ -79,12 +86,10 @@
 .heroCard {
   @extend .cardBase;
   @include card-float-glow-dark;
-  background: radial-gradient(
-    120% 140% at 0% 0%,
-    #2f7bff 0%,
-    $color-blue 40%,
-    $color-blue-deep 100%
-  );
+  background: radial-gradient(120% 140% at 0% 0%,
+      #2f7bff 0%,
+      $color-blue 40%,
+      $color-blue-deep 100%);
   color: #ffffff;
   box-shadow: 0 24px 50px -14px rgba(20, 81, 245, 0.7);
 
@@ -92,9 +97,11 @@
     .glowOrb {
       transform: scale(1.1);
     }
+
     .ringOrb {
       transform: scale(1.05);
     }
+
     .heroIconBox {
       animation: icon-shake 0.55s ease-in-out;
     }
@@ -112,9 +119,11 @@
     .lightIconBox {
       animation: icon-shake 0.55s ease-in-out;
     }
+
     .avatar:not(:first-child) {
       margin-left: -0.25rem;
     }
+
     .barFill {
       filter: brightness(1.1);
       animation: bar-oscillate 1.4s ease-in-out infinite;
@@ -300,15 +309,19 @@
 .av0 {
   background: linear-gradient(135deg, $color-sky, $color-blue);
 }
+
 .av1 {
   background: linear-gradient(135deg, #818cf8, #6366f1);
 }
+
 .av2 {
   background: linear-gradient(135deg, #e879f9, #c084fc);
 }
+
 .av3 {
   background: linear-gradient(135deg, #fbbf24, #d97706);
 }
+
 .av4 {
   background: linear-gradient(135deg, $color-sky, $color-blue);
 }
