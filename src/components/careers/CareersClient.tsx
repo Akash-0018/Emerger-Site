@@ -3,9 +3,8 @@
 import { useMemo, useState } from "react";
 import {
   ArrowUpRight,
-  BarChart3,
-  Briefcase,
   CheckCircle2,
+  ChevronDown,
   Search,
   X,
 } from "lucide-react";
@@ -24,12 +23,12 @@ import { useReveal } from "@/hooks/useReveal";
 import styles from "./CareersClient.module.scss";
 
 export function CareersClient() {
-  const [contactOpen, setContactOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [selectedRole, setSelectedRole] = useState<JobOpening | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All roles");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [locationFilter, setLocationFilter] = useState("All Location");
-  const [typeFilter, setTypeFilter] = useState("All Type");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [locationFilter, setLocationFilter] = useState<string>("All Location");
+  const [typeFilter, setTypeFilter] = useState<string>("All Type");
 
   const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05);
   const { ref: cultureRef, visible: cultureVisible } =
@@ -210,31 +209,45 @@ export function CareersClient() {
                   <Search size={15} className={styles.searchIcon} />
                 </div>
 
-                <select
-                  value={locationFilter}
-                  onChange={(e) => setLocationFilter(e.target.value)}
-                  aria-label="Filter by location"
-                  className={styles.filterSelect}
-                >
-                  {locations.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
+                <div className={styles.selectWrap}>
+                  <select
+                    value={locationFilter}
+                    onChange={(e) => setLocationFilter(e.target.value)}
+                    aria-label="Filter by location"
+                    className={styles.filterSelect}
+                  >
+                    {locations.map((loc) => (
+                      <option key={loc} value={loc}>
+                        {loc}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={15}
+                    className={styles.selectChevron}
+                    aria-hidden="true"
+                  />
+                </div>
 
-                <select
-                  value={typeFilter}
-                  onChange={(e) => setTypeFilter(e.target.value)}
-                  aria-label="Filter by employment type"
-                  className={styles.filterSelect}
-                >
-                  {types.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
+                <div className={styles.selectWrap}>
+                  <select
+                    value={typeFilter}
+                    onChange={(e) => setTypeFilter(e.target.value)}
+                    aria-label="Filter by employment type"
+                    className={styles.filterSelect}
+                  >
+                    {types.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={15}
+                    className={styles.selectChevron}
+                    aria-hidden="true"
+                  />
+                </div>
               </div>
             </div>
 
@@ -254,7 +267,11 @@ export function CareersClient() {
                   >
                     <div className={styles.jobMain}>
                       <span className={styles.jobIconBox} aria-hidden="true">
-                        <BarChart3 size={18} />
+                        <img
+                          src="/media/careers-job-icon.svg"
+                          alt=""
+                          className={styles.jobIconImg}
+                        />
                       </span>
                       <div>
                         <h3 className={styles.jobTitle}>{job.title}</h3>
@@ -265,7 +282,10 @@ export function CareersClient() {
                     </div>
 
                     <span className={styles.jobPosted}>
-                      Posted on {job.postedOn}
+                      Posted on{" "}
+                      <strong className={styles.jobPostedDate}>
+                        {job.postedOn}
+                      </strong>
                     </span>
 
                     <span className={styles.jobCatPill}>{job.category}</span>
@@ -300,7 +320,11 @@ export function CareersClient() {
             >
               <div className={styles.bannerLeft}>
                 <span className={styles.bannerIconBox} aria-hidden="true">
-                  <Briefcase size={22} />
+                  <img
+                    src="/media/careers-role-suitcase.svg"
+                    alt=""
+                    className={styles.bannerIconImg}
+                  />
                 </span>
                 <div>
                   <h3 className={styles.bannerHeading}>
