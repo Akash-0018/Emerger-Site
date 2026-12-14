@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  Award,
   Cpu,
   Globe,
   Share2,
@@ -26,9 +25,17 @@ import {
 import { useReveal } from "@/hooks/useReveal";
 import styles from "./AboutClient.module.scss";
 
+const SLIDE_POSITION_CLASSES: readonly string[] = [
+  styles.slidePos0,
+  styles.slidePos1,
+  styles.slidePos2,
+  styles.slidePos3,
+  styles.slidePos4,
+];
+
 export function AboutClient() {
-  const [contactOpen, setContactOpen] = useState(false);
-  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [contactOpen, setContactOpen] = useState<boolean>(false);
+  const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
 
   const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05);
   const { ref: workRef, visible: workVisible } = useReveal<HTMLElement>(0.1);
@@ -37,17 +44,70 @@ export function AboutClient() {
 
   const wayTrackRef = useRef<HTMLDivElement>(null);
   const wayStageRef = useRef<HTMLDivElement>(null);
-  const sliderTrackRef = useRef<HTMLDivElement>(null);
+  const heroCardRef = useRef<HTMLDivElement>(null);
+  const ringsLayerRef = useRef<HTMLDivElement>(null);
+  const centerHaloRef = useRef<HTMLDivElement>(null);
+  const nodeWrapRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const openContact = () => setContactOpen(true);
 
   useEffect(() => {
-    if (sliderTrackRef.current) {
-      sliderTrackRef.current.style.transform = `translate3d(-${
-        activeSlideIdx * 100
-      }%, 0, 0)`;
-    }
-  }, [activeSlideIdx]);
+    const heroCard = heroCardRef.current;
+    const ringsLayer = ringsLayerRef.current;
+    const centerHalo = centerHaloRef.current;
+    if (!heroCard || !ringsLayer || !centerHalo) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return;
+
+    let nx = 0;
+    let ny = 0;
+    let tx = 0;
+    let ty = 0;
+    let rafId = 0;
+    const nodeDepths: readonly number[] = [14, 18, 12, 16];
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = heroCard.getBoundingClientRect();
+      nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+      ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+    };
+
+    const onPointerLeave = () => {
+      nx = 0;
+      ny = 0;
+    };
+
+    heroCard.addEventListener("pointermove", onPointerMove);
+    heroCard.addEventListener("pointerleave", onPointerLeave);
+
+    const runParallax = () => {
+      if (heroVisible) {
+        tx += (nx - tx) * 0.08;
+        ty += (ny - ty) * 0.08;
+
+        ringsLayer.style.transform = `translate3d(${(-tx * 10).toFixed(1)}px, ${(-ty * 10).toFixed(1)}px, 0)`;
+        centerHalo.style.transform = `translate3d(${(tx * 7).toFixed(1)}px, ${(ty * 7).toFixed(1)}px, 0)`;
+
+        nodeWrapRefs.current.forEach((nodeEl, idx) => {
+          if (!nodeEl) return;
+          const depth = nodeDepths[idx] ?? 14;
+          nodeEl.style.transform = `translate3d(${(tx * depth).toFixed(1)}px, ${(ty * depth * 0.85).toFixed(1)}px, 0)`;
+        });
+      }
+      rafId = requestAnimationFrame(runParallax);
+    };
+
+    rafId = requestAnimationFrame(runParallax);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      heroCard.removeEventListener("pointermove", onPointerMove);
+      heroCard.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, [heroVisible]);
 
   useEffect(() => {
     const track = wayTrackRef.current;
@@ -108,11 +168,11 @@ export function AboutClient() {
 
         {/* Hero Section */}
         <section ref={heroRef} className={styles.heroSection}>
-          <div className={styles.heroCard}>
+          <div ref={heroCardRef} className={styles.heroCard}>
             <div className={styles.heroGrid}>
               <div
                 className={`${styles.heroContent} ${
-                  heroVisible ? styles.revealVisible : styles.revealHidden
+                  heroVisible ? styles.revealLeftVisible : styles.revealLeftHidden
                 }`}
               >
                 <span className={styles.badge}>
@@ -132,47 +192,83 @@ export function AboutClient() {
 
               <div
                 className={`${styles.heroOrbitWrap} ${
-                  heroVisible ? styles.revealVisible : styles.revealHidden
+                  heroVisible ? styles.revealZoomVisible : styles.revealZoomHidden
                 } ${styles.delay1}`}
               >
-                <div className={styles.orbitRingOuter} aria-hidden="true">
-                  <span className={`${styles.orbitDot} ${styles.orbitDotA}`} />
-                  <span className={`${styles.orbitDot} ${styles.orbitDotB}`} />
-                </div>
-                <div className={styles.orbitRingInner} aria-hidden="true">
-                  <span className={`${styles.orbitDot} ${styles.orbitDotC}`} />
-                  <span className={`${styles.orbitDot} ${styles.orbitDotD}`} />
+                <div
+                  ref={ringsLayerRef}
+                  className={styles.orbitRingsLayer}
+                  aria-hidden="true"
+                >
+                  <div className={styles.orbitRingOuter}>
+                    <span className={`${styles.orbitDot} ${styles.orbitDotA}`} />
+                    <span className={`${styles.orbitDot} ${styles.orbitDotB}`} />
+                  </div>
+                  <div className={styles.orbitRingInner}>
+                    <span className={`${styles.orbitDot} ${styles.orbitDotC}`} />
+                    <span className={`${styles.orbitDot} ${styles.orbitDotD}`} />
+                  </div>
                 </div>
 
-                <span className={`${styles.orbitNode} ${styles.nodeTopLeft}`}>
-                  <span className={styles.orbitNodeInner}>
-                    <Users size={18} />
+                <span
+                  ref={(el) => {
+                    nodeWrapRefs.current[0] = el;
+                  }}
+                  className={`${styles.orbitNodeSlot} ${styles.nodeTopLeft}`}
+                >
+                  <span className={styles.orbitNode}>
+                    <span className={styles.orbitNodeInner}>
+                      <Users size={18} />
+                    </span>
                   </span>
                 </span>
-                <span className={`${styles.orbitNode} ${styles.nodeTopRight}`}>
-                  <span className={styles.orbitNodeInner}>
-                    <Cpu size={18} />
+                <span
+                  ref={(el) => {
+                    nodeWrapRefs.current[1] = el;
+                  }}
+                  className={`${styles.orbitNodeSlot} ${styles.nodeTopRight}`}
+                >
+                  <span className={`${styles.orbitNode} ${styles.orbitNodeDelay1}`}>
+                    <span className={styles.orbitNodeInner}>
+                      <Cpu size={18} />
+                    </span>
                   </span>
                 </span>
-                <span className={`${styles.orbitNode} ${styles.nodeBotLeft}`}>
-                  <span className={styles.orbitNodeInner}>
-                    <Globe size={18} />
+                <span
+                  ref={(el) => {
+                    nodeWrapRefs.current[2] = el;
+                  }}
+                  className={`${styles.orbitNodeSlot} ${styles.nodeBotLeft}`}
+                >
+                  <span className={`${styles.orbitNode} ${styles.orbitNodeDelay2}`}>
+                    <span className={styles.orbitNodeInner}>
+                      <Globe size={18} />
+                    </span>
                   </span>
                 </span>
-                <span className={`${styles.orbitNode} ${styles.nodeBotRight}`}>
-                  <span className={styles.orbitNodeInner}>
-                    <Share2 size={18} />
+                <span
+                  ref={(el) => {
+                    nodeWrapRefs.current[3] = el;
+                  }}
+                  className={`${styles.orbitNodeSlot} ${styles.nodeBotRight}`}
+                >
+                  <span className={`${styles.orbitNode} ${styles.orbitNodeDelay3}`}>
+                    <span className={styles.orbitNodeInner}>
+                      <Share2 size={18} />
+                    </span>
                   </span>
                 </span>
 
-                <div className={styles.centerLogoHalo}>
-                  <div className={styles.centerLogoCircle}>
-                    <div className={styles.centerLogoSquare}>
-                      <img
-                        src="/media/about-hero-emblem.png"
-                        alt="Emergere"
-                        className={styles.centerLogoMark}
-                      />
+                <div ref={centerHaloRef} className={styles.centerHaloParallax}>
+                  <div className={styles.centerLogoHalo}>
+                    <div className={styles.centerLogoCircle}>
+                      <div className={styles.centerLogoSquare}>
+                        <img
+                          src="/media/about-hero-emblem.png"
+                          alt="Emergere"
+                          className={styles.centerLogoMark}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -186,7 +282,7 @@ export function AboutClient() {
           <div className={styles.containerWide}>
             <div
               className={`${styles.sectionHeader} ${
-                workVisible ? styles.revealVisible : styles.revealHidden
+                workVisible ? styles.revealDownVisible : styles.revealDownHidden
               }`}
             >
               <h2 className={styles.sectionHeading}>
@@ -203,7 +299,7 @@ export function AboutClient() {
             <div className={styles.workGrid}>
               <div
                 className={`${styles.workDiagramWrap} ${
-                  workVisible ? styles.revealVisible : styles.revealHidden
+                  workVisible ? styles.revealLeftVisible : styles.revealLeftHidden
                 }`}
               >
                 <img
@@ -215,7 +311,7 @@ export function AboutClient() {
 
               <div
                 className={`${styles.workCopyCol} ${
-                  workVisible ? styles.revealVisible : styles.revealHidden
+                  workVisible ? styles.revealRightVisible : styles.revealRightHidden
                 } ${styles.delay1}`}
               >
                 <p className={styles.workDesc}>{HOW_WE_WORK.description}</p>
@@ -230,7 +326,7 @@ export function AboutClient() {
             <div className={styles.founderGrid}>
               <div
                 className={`${styles.founderNoteCol} ${
-                  founderVisible ? styles.revealVisible : styles.revealHidden
+                  founderVisible ? styles.revealLeftVisible : styles.revealLeftHidden
                 }`}
               >
                 <h2 className={styles.sectionHeading}>
@@ -267,7 +363,7 @@ export function AboutClient() {
 
               <div
                 className={`${styles.founderPortraitCol} ${
-                  founderVisible ? styles.revealVisible : styles.revealHidden
+                  founderVisible ? styles.revealZoomVisible : styles.revealZoomHidden
                 } ${styles.delay1}`}
               >
                 <div className={styles.portraitStage}>
@@ -298,17 +394,23 @@ export function AboutClient() {
             <div className={styles.awardsGrid}>
               <article
                 className={`${styles.awardFeaturedCard} ${
-                  founderVisible ? styles.revealVisible : styles.revealHidden
+                  founderVisible ? styles.revealZoomVisible : styles.revealZoomHidden
                 } ${styles.delay1}`}
               >
-                <div className={styles.awardFeaturedVisual}>
-                  <img
-                    src={RECOGNITIONS.featured.image}
-                    alt={RECOGNITIONS.featured.title}
-                    className={styles.awardFeaturedImg}
-                  />
+                <div className={styles.awardFeaturedVisualWrap}>
+                  <div className={styles.awardFeaturedVisual}>
+                    <img
+                      src={RECOGNITIONS.featured.image}
+                      alt={RECOGNITIONS.featured.title}
+                      className={styles.awardFeaturedImg}
+                    />
+                  </div>
                   <span className={styles.ribbonBadge} aria-hidden="true">
-                    <Award size={18} />
+                    <img
+                      src="/media/about-award-badge.svg"
+                      alt=""
+                      className={styles.ribbonBadgeImg}
+                    />
                   </span>
                 </div>
 
@@ -335,18 +437,24 @@ export function AboutClient() {
                     key={item.title}
                     className={`${styles.awardSideCard} ${
                       founderVisible
-                        ? styles.revealVisible
-                        : styles.revealHidden
+                        ? styles.revealRightVisible
+                        : styles.revealRightHidden
                     } ${idx === 0 ? styles.delay1 : styles.delay2}`}
                   >
-                    <div className={styles.awardSideThumb}>
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className={styles.awardSideImg}
-                      />
+                    <div className={styles.awardSideThumbWrap}>
+                      <div className={styles.awardSideThumb}>
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className={styles.awardSideImg}
+                        />
+                      </div>
                       <span className={styles.ribbonBadgeSmall} aria-hidden="true">
-                        <Award size={15} />
+                        <img
+                          src="/media/about-award-badge.svg"
+                          alt=""
+                          className={styles.ribbonBadgeSmallImg}
+                        />
                       </span>
                     </div>
 
@@ -372,7 +480,7 @@ export function AboutClient() {
                 <div className={styles.wayContainer}>
                   <div
                     className={`${styles.wayHeader} ${
-                      wayVisible ? styles.revealVisible : styles.revealHidden
+                      wayVisible ? styles.revealDownVisible : styles.revealDownHidden
                     }`}
                   >
                     <h2 className={styles.sectionHeading}>
@@ -394,10 +502,14 @@ export function AboutClient() {
 
                   <div
                     className={`${styles.wayShowcase} ${
-                      wayVisible ? styles.revealVisible : styles.revealHidden
+                      wayVisible ? styles.revealZoomVisible : styles.revealZoomHidden
                     } ${styles.delay1}`}
                   >
-                    <div ref={sliderTrackRef} className={styles.waySliderTrack}>
+                    <div
+                      className={`${styles.waySliderTrack} ${
+                        SLIDE_POSITION_CLASSES[activeSlideIdx] ?? styles.slidePos0
+                      }`}
+                    >
                       {EMERGERE_WAY_SLIDES.map((slide) => (
                         <div key={slide.num} className={styles.waySlideItem}>
                           {slide.bannerImage ? (
