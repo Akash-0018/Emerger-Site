@@ -6,7 +6,9 @@ export const metadata: Metadata = {
   title: SITE_META.TITLE,
   description: SITE_META.DESCRIPTION,
   icons: {
-    icon: "/media/emergere-logo.png",
+    icon: "/media/about-hero-emblem.png",
+    shortcut: "/media/about-hero-emblem.png",
+    apple: "/media/about-hero-emblem.png",
   },
 };
 

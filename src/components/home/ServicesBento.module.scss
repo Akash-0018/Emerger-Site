@@ -11,16 +11,6 @@
   @include container(1160px);
 }
 
-.header {
-  @include reveal-base;
-  text-align: center;
-}
-
-.headerHidden {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
 .headerVisible {
   opacity: 1;
   transform: translateY(0);
@@ -103,43 +93,54 @@
     .topAccent {
       opacity: 1;
     }
+
     .iconBadge {
       transform: scale(1.05);
       background-color: $color-blue;
       color: #ffffff;
     }
+
     .iconImg {
       filter: brightness(0) invert(1);
     }
+
     .arrowBadge {
       transform: translate(2px, -2px);
       border-color: $color-blue;
       background-color: $color-blue;
       color: #ffffff;
     }
+
     .arrowSvg {
       transform: translate(2px, -2px);
     }
+
     .cardNum {
       color: $color-blue;
     }
+
     .chartRing {
       transform: scale(1.05);
     }
+
     .chartBar {
       transform: scaleY(1.1);
       background: linear-gradient(to top, #eef4ff, #9ec0ff);
     }
+
     .motifWrap {
       opacity: 0.95;
       transform: scale(1.06) translate(-2px, -2px);
     }
+
     .motifStroke {
       stroke: #9ec0ff;
     }
+
     .motifFill {
       fill: #c7dcff;
     }
+
     .avatar:not(:first-child) {
       margin-left: -0.25rem;
     }
@@ -167,12 +168,29 @@
   transform: translateX(0);
 }
 
-.d0 { transition-delay: 0ms; }
-.d1 { transition-delay: 75ms; }
-.d2 { transition-delay: 150ms; }
-.d3 { transition-delay: 225ms; }
-.d4 { transition-delay: 300ms; }
-.d5 { transition-delay: 375ms; }
+.d0 {
+  transition-delay: 0ms;
+}
+
+.d1 {
+  transition-delay: 75ms;
+}
+
+.d2 {
+  transition-delay: 150ms;
+}
+
+.d3 {
+  transition-delay: 225ms;
+}
+
+.d4 {
+  transition-delay: 300ms;
+}
+
+.d5 {
+  transition-delay: 375ms;
+}
 
 .topAccent {
   pointer-events: none;
@@ -274,11 +292,30 @@
   transition: transform 0.5s ease, background 0.5s ease;
 }
 
-.b0 { height: 58px; transition-delay: 0ms; }
-.b1 { height: 98px; transition-delay: 35ms; }
-.b2 { height: 76px; transition-delay: 70ms; }
-.b3 { height: 128px; transition-delay: 105ms; }
-.b4 { height: 102px; transition-delay: 140ms; }
+.b0 {
+  height: 58px;
+  transition-delay: 0ms;
+}
+
+.b1 {
+  height: 98px;
+  transition-delay: 35ms;
+}
+
+.b2 {
+  height: 76px;
+  transition-delay: 70ms;
+}
+
+.b3 {
+  height: 128px;
+  transition-delay: 105ms;
+}
+
+.b4 {
+  height: 102px;
+  transition-delay: 140ms;
+}
 
 .motifWrap {
   pointer-events: none;
@@ -316,9 +353,11 @@
   .motifStroke {
     stroke: #94baff;
   }
+
   .motifStrokeSoft {
     stroke: #bfd6ff;
   }
+
   .motifNode {
     fill: #94baff;
     stroke: #1451f5;

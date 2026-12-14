@@ -42,7 +42,7 @@ export function GptwArcGallery() {
     const layout = () => {
       W = arc.clientWidth;
       H = arc.clientHeight;
-      tw = Math.max(88, Math.min(148, W * 0.115));
+      tw = Math.max(82, Math.min(156, W * 0.13));
       th = tw * 0.7;
       Rx = Math.min(W * 0.43, 600);
       cx = W / 2;
