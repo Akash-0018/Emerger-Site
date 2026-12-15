@@ -65,7 +65,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
       <div className={styles.inner}>
         <div className={styles.topGrid}>
           <div>
-            <Link href="#top">
+            <Link href={ROUTES.HOME}>
               <img
                 src="/media/emergere-logo.png"
                 alt="Emergere Technologies — Technology Onwards and Upwards"
@@ -92,10 +92,11 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <h3 className={styles.colTitle}>Navigation</h3>
             <ul className={styles.colList}>
               {[
-                { label: "Home", href: "#top" },
+                { label: "Home", href: ROUTES.HOME },
                 { label: "About Us", href: ROUTES.COMPANY },
                 { label: "Insights", href: ROUTES.PARTNERS },
-                { label: "Careers", href: ROUTES.CULTURE },
+                { label: "Careers", href: ROUTES.CAREERS },
+                { label: "Contact Us", href: ROUTES.CONTACT },
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className={styles.colLink}>
@@ -104,12 +105,6 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href={ROUTES.CONTACT} className={styles.colLink}>
-                  <Play className={styles.colBullet} />
-                  Contact Us
-                </Link>
-              </li>
             </ul>
           </div>
 

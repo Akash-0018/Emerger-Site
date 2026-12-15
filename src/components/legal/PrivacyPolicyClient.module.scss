@@ -4,10 +4,10 @@
 @keyframes shield-float {
   0%,
   100% {
-    transform: translateY(0) scale(1.16);
+    transform: translateY(-7px) scale(1.1);
   }
   50% {
-    transform: translateY(-4px) scale(1.16);
+    transform: translateY(7px) scale(1.1);
   }
 }
 
@@ -31,6 +31,7 @@
 
 .pageRoot {
   min-height: 100vh;
+  overflow-x: clip;
   background-color: $color-bg;
   color: $color-ink;
 }
@@ -60,8 +61,8 @@
 
   @include respond-min($bp-md) {
     grid-template-columns: 1fr 1.15fr;
-    padding: 2.75rem 3.5rem;
-    min-height: 14.5rem;
+    padding: 2.5rem 3.5rem;
+    min-height: 17.5rem;
   }
 }
 
@@ -98,27 +99,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 13.5rem;
+  min-height: 15.5rem;
+  transform-style: preserve-3d;
+  will-change: transform;
   cursor: pointer;
 
   &:hover {
     .orbitRingOuter {
-      border-color: rgba(20, 81, 245, 0.38);
-      animation-duration: 12s;
+      border-color: rgba(20, 81, 245, 0.48);
+      animation-duration: 10s;
     }
 
     .orbitRingInner {
-      border-color: rgba(20, 81, 245, 0.45);
-      animation-duration: 8s;
+      border-color: rgba(20, 81, 245, 0.55);
+      animation-duration: 7s;
     }
 
     .orbitDot {
-      transform: scale(1.25);
-      box-shadow: 0 0 12px rgba(20, 81, 245, 0.75);
+      transform: scale(1.3);
+      box-shadow: 0 0 14px rgba(20, 81, 245, 0.85);
     }
 
     .heroGraphicImg {
-      transform: translateY(-2px) scale(1.2);
+      animation-duration: 2.4s;
     }
   }
 }
@@ -129,25 +132,26 @@
   @include flex-center;
   z-index: 2;
   pointer-events: none;
+  will-change: transform;
 }
 
 .orbitRingOuter {
   position: absolute;
-  width: 23rem;
-  height: 12.5rem;
+  width: min(14.75rem, 72vw);
+  height: min(8.5rem, 42vw);
   border-radius: 50%;
-  border: 1px dashed rgba(20, 81, 245, 0.2);
-  animation: privacy-orbit-cw 22s linear infinite;
+  border: 1px dashed rgba(20, 81, 245, 0.28);
+  animation: privacy-orbit-cw 18s linear infinite;
   transition: border-color 0.3s ease;
 }
 
 .orbitRingInner {
   position: absolute;
-  width: 16.5rem;
-  height: 9.25rem;
+  width: min(13.25rem, 66vw);
+  height: min(7.75rem, 38vw);
   border-radius: 50%;
-  border: 1px dashed rgba(20, 81, 245, 0.25);
-  animation: privacy-orbit-ccw 16s linear infinite;
+  border: 1px dashed rgba(20, 81, 245, 0.34);
+  animation: privacy-orbit-ccw 13s linear infinite;
   transition: border-color 0.3s ease;
 }
 
@@ -195,7 +199,7 @@
 
 .docSection {
   padding-top: 0.5rem;
-  padding-bottom: 4rem;
+  padding-bottom: 0.5rem;
 }
 
 .docContainer {
@@ -203,12 +207,17 @@
 }
 
 .docCard {
+  overflow: hidden;
   border-radius: $radius-2xl;
-  border: 1px solid $color-line;
+  border: 1px solid #c6c6c6;
   background-color: $color-bg;
-  padding: 2.5rem 1.5rem;
-  box-shadow: 0 22px 54px -28px rgba(20, 81, 245, 0.14);
+  padding: 1.75rem 1.15rem;
+  box-shadow: 0 18px 46px -28px rgba(10, 42, 158, 0.14);
   @include reveal-base;
+
+  @include respond-min($bp-sm) {
+    padding: 2.5rem 2rem;
+  }
 
   @include respond-min($bp-md) {
     padding: 3.5rem 4rem;
@@ -217,15 +226,23 @@
 
 .docHeader {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .docTitle {
   margin: 0;
-  font-size: 1.875rem;
+  display: inline-block;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: $color-ink;
+  background: linear-gradient(90deg, #0a2a9e 62.69%, #1a4dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  @include respond-min($bp-sm) {
+    font-size: 1.95rem;
+  }
 
   @include respond-min($bp-md) {
     font-size: 2.25rem;
@@ -248,38 +265,80 @@
 }
 
 .headingBlue {
-  color: $color-blue;
+  color: inherit;
 }
 
 .sectionList {
   display: flex;
   flex-direction: column;
-  gap: 1.85rem;
+  gap: 1.1rem;
 }
 
 .policyBlock {
-  padding-left: 0.85rem;
-  border-left: 2px solid transparent;
-  transition: border-color 0.25s ease;
+  padding: 0.9rem 1rem;
+  border-radius: $radius-lg;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  transition: opacity 0.65s $ease-executive,
+    transform 0.65s $ease-executive,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s $ease-executive;
+
+  &.blockFromLeft.revealHidden {
+    opacity: 0;
+    transform: translateX(-2rem);
+  }
+
+  &.blockFromRight.revealHidden {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: translateX(0);
+  }
 
   &:hover {
-    border-left-color: rgba(20, 81, 245, 0.35);
+    transform: translateY(-2px);
+    background-color: #f6f9ff;
+    border-color: rgba(20, 81, 245, 0.18);
+    border-left-color: $color-blue;
+    box-shadow: 0 12px 26px -18px rgba(10, 42, 158, 0.24);
+
+    .blockTitle {
+      color: #0a2a9e;
+    }
+  }
+
+  @include respond-min($bp-md) {
+    padding: 1rem 1.25rem;
   }
 }
 
 .blockTitle {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   line-height: 1.35;
   color: $color-ink;
+  transition: color 0.25s ease;
+
+  @include respond-min($bp-md) {
+    font-size: 1.125rem;
+  }
 }
 
 .blockText {
   margin: 0.55rem 0 0;
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   line-height: 1.68;
   color: $color-muted;
+
+  @include respond-min($bp-md) {
+    font-size: 0.9375rem;
+  }
 }
 
 .bulletList {
@@ -291,9 +350,19 @@
 }
 
 .bulletItem {
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   line-height: 1.65;
   color: $color-muted;
+  transition: transform 0.2s $ease-executive, color 0.2s ease;
+
+  &:hover {
+    transform: translateX(3px);
+    color: $color-ink;
+  }
+
+  @include respond-min($bp-md) {
+    font-size: 0.9375rem;
+  }
 }
 
 .bulletLabel {
@@ -320,4 +389,19 @@
 .revealHidden {
   opacity: 0;
   transform: translateY(1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBanner,
+  .heroGraphicImg,
+  .orbitRingOuter,
+  .orbitRingInner,
+  .orbitDot,
+  .docCard,
+  .policyBlock,
+  .blockTitle,
+  .bulletItem {
+    transition: none !important;
+    animation: none !important;
+  }
 }

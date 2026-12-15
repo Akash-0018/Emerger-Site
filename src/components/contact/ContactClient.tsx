@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -9,7 +9,6 @@ import {
   MapPin,
   MessageSquare,
   Phone,
-  Send,
   User,
 } from "lucide-react";
 import { AppLayout } from "@/app/AppLayout";
@@ -24,12 +23,18 @@ import {
   PRIMARY_OFFICES,
 } from "@/data/contactData";
 import { useReveal } from "@/hooks/useReveal";
-import { API_ROUTES } from "@/lib/routes";
-import { apiClient } from "@/services/apiClient";
+import { submitContactInquiry } from "@/services/contact.service";
+import { getErrorMessage } from "@/utils/errorUtils";
 import styles from "./ContactClient.module.scss";
+
+interface AckModalContent {
+  title: string;
+  description: string;
+}
 
 export function ContactClient() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [ackModal, setAckModal] = useState<AckModalContent | null>(null);
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -49,6 +54,90 @@ export function ContactClient() {
   const { ref: locRef, visible: locVisible } = useReveal<HTMLElement>(0.08);
   const { ref: newsletterRef, visible: newsletterVisible } =
     useReveal<HTMLDivElement>(0.1);
+  const heroCardRef = useRef<HTMLDivElement>(null);
+  const heroOrbitRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const card = heroCardRef.current;
+    const orbit = heroOrbitRef.current;
+    if (!card || !orbit) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let nx = 0;
+    let ny = 0;
+    let tx = 0;
+    let ty = 0;
+    let dragX = 0;
+    let dragY = 0;
+    let targetDragX = 0;
+    let targetDragY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let rafId = 0;
+
+    const onPointerDown = (e: PointerEvent) => {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = card.getBoundingClientRect();
+      nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+      ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+      if (isDragging) {
+        targetDragX = Math.max(-28, Math.min(28, (e.clientX - startX) * 0.35));
+        targetDragY = Math.max(-20, Math.min(20, (e.clientY - startY) * 0.35));
+      }
+    };
+
+    const onPointerUp = () => {
+      isDragging = false;
+      targetDragX = 0;
+      targetDragY = 0;
+    };
+
+    const onPointerLeave = () => {
+      isDragging = false;
+      nx = 0;
+      ny = 0;
+      targetDragX = 0;
+      targetDragY = 0;
+    };
+
+    orbit.addEventListener("pointerdown", onPointerDown);
+    card.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    card.addEventListener("pointerleave", onPointerLeave);
+
+    const runOrbitTilt = () => {
+      tx += (nx - tx) * 0.08;
+      ty += (ny - ty) * 0.08;
+      dragX += (targetDragX - dragX) * 0.12;
+      dragY += (targetDragY - dragY) * 0.12;
+      orbit.style.transform = `perspective(900px) rotateX(${(-ty * 7).toFixed(
+        2
+      )}deg) rotateY(${(tx * 9).toFixed(2)}deg) translate3d(${(
+        tx * 10 +
+        dragX
+      ).toFixed(1)}px, ${(ty * 8 + dragY).toFixed(1)}px, 0)`;
+      rafId = requestAnimationFrame(runOrbitTilt);
+    };
+
+    rafId = requestAnimationFrame(runOrbitTilt);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      orbit.removeEventListener("pointerdown", onPointerDown);
+      card.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      card.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, []);
 
   const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -61,7 +150,7 @@ export function ContactClient() {
     setSubmitting(true);
     setFormError("");
     try {
-      await apiClient.post(API_ROUTES.CONTACT, {
+      await submitContactInquiry({
         name: fullName.trim(),
         email: email.trim(),
         phone: phone.trim(),
@@ -72,11 +161,14 @@ export function ContactClient() {
       setEmail("");
       setPhone("");
       setMessage("");
+      setAckModal({
+        title: "Message Received",
+        description:
+          "Thank you for reaching out. Our team will connect with you shortly.",
+      });
     } catch (err) {
       setFormStatus("error");
-      setFormError(
-        err instanceof Error ? err.message : "Failed to send message."
-      );
+      setFormError(getErrorMessage(err));
     } finally {
       setSubmitting(false);
     }
@@ -87,7 +179,21 @@ export function ContactClient() {
     if (!newsletterEmail.trim()) return;
     setSubscribed(true);
     setNewsletterEmail("");
+    setAckModal({
+      title: "Subscribed Successfully",
+      description:
+        "Thank you for subscribing to Emergere for exclusive content and news.",
+    });
   };
+
+  useEffect(() => {
+    if (!ackModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAckModal(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [ackModal]);
 
   return (
     <AppLayout>
@@ -98,7 +204,7 @@ export function ContactClient() {
 
         {/* Hero Section */}
         <section ref={heroRef} className={styles.heroSection}>
-          <div className={styles.heroCard}>
+          <div ref={heroCardRef} className={styles.heroCard}>
             <div className={styles.heroGrid}>
               <div
                 className={`${styles.heroContent} ${
@@ -121,6 +227,7 @@ export function ContactClient() {
               </div>
 
               <div
+                ref={heroOrbitRef}
                 className={`${styles.heroOrbitWrap} ${
                   heroVisible ? styles.revealVisible : styles.revealHidden
                 } ${styles.delay1}`}
@@ -128,6 +235,8 @@ export function ContactClient() {
                 <div className={styles.orbitRingOuter} aria-hidden="true">
                   <span className={`${styles.orbitDot} ${styles.orbitDotA}`} />
                   <span className={`${styles.orbitDot} ${styles.orbitDotB}`} />
+                  <span className={`${styles.orbitDot} ${styles.orbitDotD}`} />
+                  <span className={`${styles.orbitDot} ${styles.orbitDotE}`} />
                 </div>
                 <div className={styles.orbitRingInner} aria-hidden="true">
                   <span className={`${styles.orbitDot} ${styles.orbitDotC}`} />
@@ -151,7 +260,11 @@ export function ContactClient() {
 
                 <div className={styles.centerHalo}>
                   <div className={styles.centerCircle}>
-                    <Phone size={22} />
+                    <img
+                      src="/media/cta-contact-icon.png"
+                      alt="Contact our team"
+                      className={styles.centerIconImg}
+                    />
                   </div>
                 </div>
               </div>
@@ -304,7 +417,11 @@ export function ContactClient() {
                       className={styles.directItem}
                     >
                       <span className={styles.directIcon}>
-                        <span className={styles.inGlyph}>in</span>
+                        <img
+                          src="/media/contact-linkedin-icon.svg"
+                          alt=""
+                          className={styles.directIconImg}
+                        />
                       </span>
                       <div>
                         <span className={styles.directLabel}>LinkedIn</span>
@@ -428,7 +545,11 @@ export function ContactClient() {
             >
               <div className={styles.newsletterLeft}>
                 <span className={styles.newsletterIconBox} aria-hidden="true">
-                  <Send size={18} />
+                  <img
+                    src="/media/contact-rocket-icon.svg"
+                    alt=""
+                    className={styles.newsletterIconImg}
+                  />
                 </span>
                 <div>
                   <h3 className={styles.newsletterTitle}>
@@ -463,6 +584,34 @@ export function ContactClient() {
 
         <Footer onOpenContact={() => setModalOpen(true)} />
         <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
+
+        {ackModal && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-ack-title"
+            onClick={() => setAckModal(null)}
+            className={styles.ackBackdrop}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={styles.ackDialog}
+            >
+              <CheckCircle2 className={styles.ackIcon} aria-hidden="true" />
+              <h3 id="contact-ack-title" className={styles.ackTitle}>
+                {ackModal.title}
+              </h3>
+              <p className={styles.ackText}>{ackModal.description}</p>
+              <button
+                type="button"
+                onClick={() => setAckModal(null)}
+                className={styles.ackDoneBtn}
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </AppLayout>
   );

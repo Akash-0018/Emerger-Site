@@ -4,7 +4,8 @@ import { API_ROUTES } from "@/lib/routes";
 export interface ContactPayload {
   name: string;
   email: string;
-  service: string;
+  service?: string;
+  phone?: string;
   message: string;
 }
 

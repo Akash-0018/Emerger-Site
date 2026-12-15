@@ -1,0 +1,236 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background-color: rgba(11, 15, 25, 0.72);
+  backdrop-filter: blur(4px);
+  @include flex-center;
+  padding: 0.85rem;
+  overflow-y: auto;
+  animation: modalFadeIn 0.2s ease-out;
+
+  @include respond-min($bp-sm) {
+    padding: 1.25rem;
+  }
+}
+
+.dialog {
+  position: relative;
+  width: 100%;
+  max-width: 31.5rem;
+  max-height: calc(100dvh - 1.7rem);
+  overflow-y: auto;
+  border-radius: $radius-2xl;
+  background-color: $color-bg;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 32px 64px -18px rgba(5, 12, 43, 0.5);
+  animation: modalPopIn 0.28s $ease-executive;
+
+  @include respond-min($bp-sm) {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 1.325rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $color-muted;
+
+  @include respond-min($bp-sm) {
+    font-size: 0.9375rem;
+  }
+}
+
+.form {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid $color-line;
+  background-color: #f6f8fc;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: $color-ink;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    border-color: $color-blue;
+    background-color: $color-bg;
+    box-shadow: 0 0 0 3px rgba(20, 81, 245, 0.12);
+  }
+}
+
+.textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.errorMsg {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.cancelBtn {
+  border-radius: 0.75rem;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.68rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: $color-line-hover;
+    background-color: #f8fbff;
+  }
+}
+
+.submitBtn {
+  border: 0;
+  border-radius: 0.75rem;
+  background-color: $color-blue;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(20, 81, 245, 0.55);
+  transition: background-color 0.2s ease, transform 0.2s $ease-executive,
+    opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-blue-deep;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.successWrap {
+  padding: 1.5rem 0 0.75rem;
+  text-align: center;
+}
+
+.successIcon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto;
+  color: $color-blue;
+}
+
+.successTitle {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $color-ink;
+}
+
+.successText {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: $color-muted;
+}
+
+.doneBtn {
+  margin-top: 1.5rem;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  padding: 0.65rem 1.65rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $color-blue-deep;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .dialog {
+    animation: none !important;
+  }
+}

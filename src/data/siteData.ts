@@ -311,7 +311,7 @@ export const FOOTER_OFFICES = [
   {
     flag: "AE",
     title: "Dubai",
-    address: "PO Box Number 32846, F009, Ras Al Khor Avenue, Dubai",
+    address: "PO Box Number 32846, F009,\nRas Al Khor Avenue, Dubai",
     query: "Ras Al Khor Avenue Dubai",
   },
   {
