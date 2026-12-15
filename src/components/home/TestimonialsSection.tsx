@@ -50,7 +50,7 @@ export function TestimonialsSection() {
     const arc = arcRef.current;
     if (!track || !stage || !arc) return;
 
-    const N = TESTIMONIALS.length * 2;
+    const N = TESTIMONIALS.length;
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clamp = (v: number, a: number, b: number) =>
       Math.max(a, Math.min(b, v));
@@ -219,7 +219,7 @@ export function TestimonialsSection() {
     };
   }, []);
 
-  const carouselItems = [...TESTIMONIALS, ...TESTIMONIALS];
+  const carouselItems = TESTIMONIALS;
 
   return (
     <div id="testimonials" ref={trackRef} className={styles.track}>
