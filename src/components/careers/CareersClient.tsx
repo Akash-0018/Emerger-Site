@@ -12,6 +12,7 @@ import { AppLayout } from "@/app/AppLayout";
 import { ContactModal } from "@/components/common/ContactModal";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ApplicationModal } from "./ApplicationModal";
 import {
   CAREERS_HERO,
   CULTURE_CARDS,
@@ -24,6 +25,7 @@ import styles from "./CareersClient.module.scss";
 
 export function CareersClient() {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
+  const [applicationRole, setApplicationRole] = useState<string | null>(null);
   const [selectedRole, setSelectedRole] = useState<JobOpening | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All roles");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -300,7 +302,7 @@ export function CareersClient() {
                       </button>
                       <button
                         type="button"
-                        onClick={openContact}
+                        onClick={() => setApplicationRole(job.title)}
                         className={styles.applyBtn}
                       >
                         Apply
@@ -340,7 +342,7 @@ export function CareersClient() {
 
               <button
                 type="button"
-                onClick={openContact}
+                onClick={() => setApplicationRole("General application")}
                 className={styles.sendProfileBtn}
               >
                 Send Profile
@@ -407,8 +409,9 @@ export function CareersClient() {
                 <button
                   type="button"
                   onClick={() => {
+                    const roleName = selectedRole.title;
                     setSelectedRole(null);
-                    openContact();
+                    setApplicationRole(roleName);
                   }}
                   className={styles.applyBtn}
                 >
@@ -420,6 +423,10 @@ export function CareersClient() {
         )}
 
         <Footer onOpenContact={openContact} />
+        <ApplicationModal
+          roleTitle={applicationRole}
+          onClose={() => setApplicationRole(null)}
+        />
         <ContactModal
           open={contactOpen}
           onClose={() => setContactOpen(false)}
