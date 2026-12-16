@@ -141,8 +141,8 @@ export function ContactClient() {
 
   const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim()) {
-      setFormError("Please enter your full name and email address.");
+    if (!fullName.trim() || !email.trim() || !message.trim()) {
+      setFormError("Please enter your full name, email address, and message.");
       setFormStatus("error");
       return;
     }
@@ -155,6 +155,7 @@ export function ContactClient() {
         email: email.trim(),
         phone: phone.trim(),
         message: message.trim(),
+        source: "contact-page",
       });
       setFormStatus("sent");
       setFullName("");

@@ -7,6 +7,7 @@ export interface ContactPayload {
   service?: string;
   phone?: string;
   message: string;
+  source?: "contact-page" | "contact-modal" | "careers";
 }
 
 export interface ContactResponse {
@@ -15,6 +16,7 @@ export interface ContactResponse {
     name: string;
     email: string;
     service: string;
+    phone: string;
   };
 }
 
