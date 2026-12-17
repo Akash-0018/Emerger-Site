@@ -11,7 +11,7 @@ import {
 import { useReveal } from "@/hooks/useReveal";
 import { SITE_META } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import styles from "./Footer.module.scss";
+import styles from "./footer.module.scss";
 
 interface FooterSubLink {
   label: string;
