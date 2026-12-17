@@ -35,7 +35,7 @@ import {
   SERVICES_MEGA_MENU,
 } from "@/data/siteData";
 import { ROUTES } from "@/lib/routes";
-import styles from "./Navbar.module.scss";
+import styles from "./navbar.module.scss";
 
 function isHrefActive(pathname: string, href?: string): boolean {
   if (!href || href.startsWith("http")) return false;
