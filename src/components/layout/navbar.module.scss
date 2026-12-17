@@ -3,7 +3,7 @@
 
 .header {
   position: relative;
-  z-index: $z-overlay;
+  z-index: 45;
   @include flex-between;
   gap: 0.5rem;
   min-width: 0;
@@ -53,6 +53,9 @@
   background-color: $color-bg;
   padding: 0.3rem;
   box-shadow: 0 10px 30px -12px rgba(20, 81, 245, 0.3);
+  transition: box-shadow 0.25s $ease-executive,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 
   @include respond-min($bp-lg) {
     display: flex;
@@ -61,6 +64,48 @@
   @include respond-min($bp-xl) {
     gap: 0.375rem;
     padding: 0.5rem;
+  }
+}
+
+.desktopNavHidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.desktopNavFloating {
+  @include respond-min($bp-lg) {
+    position: fixed;
+    top: 1rem;
+    right: max(1.25rem, calc((100vw - #{$container-max}) / 2 + 1.25rem));
+    z-index: 45;
+    border: 1px solid rgba(217, 228, 251, 0.92);
+    background-color: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 44px -12px rgba(20, 81, 245, 0.34);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.26s $ease-executive,
+      transform 0.26s $ease-executive,
+      visibility 0s linear 0.26s;
+  }
+
+  @include respond-min($bp-xl) {
+    top: 1.125rem;
+  }
+}
+
+.desktopNavFloatingVisible {
+  @include respond-min($bp-lg) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.26s $ease-executive,
+      transform 0.26s $ease-executive,
+      visibility 0s linear 0s;
   }
 }
 
@@ -163,47 +208,62 @@
 
 .megaPopover {
   position: absolute;
-  left: -13rem;
+  left: 0;
   top: 100%;
+  width: 100%;
   padding-top: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: top center;
+  transition: opacity 0.28s $ease-executive,
+    transform 0.28s $ease-executive,
+    visibility 0s linear 0.28s;
+}
 
-  @include respond-min($bp-xl) {
-    left: -6rem;
+.megaPopoverOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.26s $ease-executive,
+    transform 0.26s $ease-executive,
+    visibility 0s linear 0s;
+
+  .megaCard {
+    pointer-events: auto;
   }
 }
 
 .megaPopoverCompact {
   left: 0;
-
-  @include respond-min($bp-xl) {
-    left: 0;
-  }
+  width: 100%;
+  pointer-events: none;
 }
 
 .megaCard {
-  width: min(680px, calc(100vw - 3rem));
+  width: 100%;
+  max-width: 100%;
   border-radius: 24px;
   border: 1px solid $color-line;
-  background-color: rgba(255, 255, 255, 0.95);
-  padding: 1.5rem 1.75rem;
+  background-color: rgba(255, 255, 255, 0.96);
+  padding: 1.25rem 1.5rem;
   box-shadow: 0 28px 64px -16px rgba(20, 81, 245, 0.28);
   backdrop-filter: blur(20px);
-
-  @include respond-min($bp-xl) {
-    width: min(740px, calc(100vw - 3rem));
-  }
+  transition: max-width 0.26s $ease-executive;
 }
 
 .megaCardCompact {
-  width: min(340px, calc(100vw - 3rem));
+  max-width: 280px;
 
   @include respond-min($bp-xl) {
-    width: min(340px, calc(100vw - 3rem));
+    max-width: 305px;
   }
 }
 
 .megaEyebrow {
-  margin-bottom: 1rem;
+  margin-bottom: 0.875rem;
   font-family: $font-mono;
   font-size: 0.75rem;
   font-weight: 700;
@@ -213,12 +273,12 @@
 
 .megaGrid {
   display: grid;
-  grid-template-columns: 235px minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 1.125rem;
 
   @include respond-min($bp-xl) {
-    grid-template-columns: 255px minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 1.25rem;
   }
 }
 
@@ -229,7 +289,7 @@
 
 .megaRailWrap {
   border-right: 1px solid $color-line;
-  padding-right: 1.25rem;
+  padding-right: 1rem;
 }
 
 .megaRailWrapCompact {

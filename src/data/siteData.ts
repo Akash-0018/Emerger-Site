@@ -113,11 +113,11 @@ export const NAV_INDUSTRIES = [
 
 export const FOOTER_INDUSTRIES = [
   { label: "Supply Chain", href: "/industries/supply-chain" },
-  { label: "Healthcare", href: "/industries/healthcare" },
-  { label: "Financial Services", href: "/industries/banking-financial-services" },
-  { label: "Manufacturing", href: "/industries/manufacturing" },
   { label: "Retail", href: "/industries/retail" },
-  { label: "Technology", href: "/industries/telecom-media" },
+  { label: "Healthcare", href: "/industries/healthcare" },
+  { label: "Banking & Financial Services", href: "/industries/banking-financial-services" },
+  { label: "Telecom & Media", href: "/industries/telecom-media" },
+  { label: "Manufacturing", href: "/industries/manufacturing" },
 ];
 
 export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [

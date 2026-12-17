@@ -58,7 +58,7 @@ const FOOTER_NAVIGATION: FooterLinkEntry[] = [
 
 const FOOTER_SERVICES: FooterLinkEntry[] = [
   {
-    label: "Data Engineering",
+    label: "Data & Intelligence Engineering",
     href: "/services/data-foundations",
     subItems: getServiceSubItems("Data & Intelligence Engineering"),
   },
@@ -67,11 +67,6 @@ const FOOTER_SERVICES: FooterLinkEntry[] = [
     href: "/services/decision-intelligence",
     subItems: getServiceSubItems("Advanced Analytics"),
   },
-  {
-    label: "Application Engineering",
-    href: "/services/application-engineering",
-  },
-  { label: "ERP Services", href: "/services/erp-services" },
   {
     label: "Cloud & Managed Services",
     href: "/services/cloud-platform-services",
@@ -83,7 +78,18 @@ const FOOTER_SERVICES: FooterLinkEntry[] = [
     external: true,
     subItems: getServiceSubItems("AI Assurance", true),
   },
-  { label: "Talent Augmentation", href: "/services/technology-staffing" },
+  {
+    label: "Application Engineering",
+    href: "/services/application-engineering",
+  },
+  {
+    label: "Enterprise Resource Planning (ERP)",
+    href: "/services/erp-services",
+  },
+  {
+    label: "Technology Staffing",
+    href: "/services/technology-staffing",
+  },
 ];
 
 const DELAY_CLASSES = [styles.delay0, styles.delay1, styles.delay2];
