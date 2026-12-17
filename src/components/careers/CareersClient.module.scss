@@ -1,0 +1,1059 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.pageRoot {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: $color-bg;
+  color: $color-ink;
+}
+
+.navContainer {
+  @include container($container-wide);
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.containerWide {
+  @include container($container-wide);
+}
+
+/* Hero */
+.heroSection {
+  @include container($container-wide);
+  padding-top: 0.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.heroBannerWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  box-shadow: 0 22px 54px -26px rgba(20, 81, 245, 0.2);
+  transition: opacity 0.85s $ease-executive, transform 0.85s $ease-executive,
+    box-shadow 0.4s $ease-executive;
+
+  &.revealHidden {
+    opacity: 0;
+    transform: scale(0.97) translateY(1rem);
+    transition-delay: 0ms;
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition-delay: 0.15s;
+  }
+
+  &:hover {
+    transition-delay: 0ms;
+    box-shadow: 0 28px 62px -24px rgba(20, 81, 245, 0.28);
+
+    .heroImage {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.9s $ease-executive;
+}
+
+.heroFade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0.88) 85%,
+    #ffffff 100%
+  );
+  pointer-events: none;
+}
+
+.heroTextWrap {
+  position: relative;
+  z-index: $z-base;
+  margin: -1.5rem auto 0;
+  max-width: 54rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  @include reveal-base;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+  box-shadow: 0 8px 20px -10px rgba(20, 81, 245, 0.25);
+}
+
+.badgeBar {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.95rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heroHeading {
+  margin: 1.35rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    font-size: 2.375rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.heroDesc {
+  margin: 0.85rem auto 0;
+  max-width: 52rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  color: $color-muted;
+}
+
+.heroCtaBtn {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  padding: 0.72rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(20, 81, 245, 0.5);
+  transition: transform 0.28s $ease-executive,
+    background-color 0.25s ease,
+    box-shadow 0.28s $ease-executive;
+
+  svg {
+    transition: transform 0.28s $ease-executive;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    background-color: $color-blue-deep;
+    box-shadow: 0 16px 32px -10px rgba(20, 81, 245, 0.6);
+
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+/* Culture 2x2 */
+.cultureSection {
+  padding: 0.5rem 0 2.5rem;
+}
+
+.cultureGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid rgba(217, 228, 251, 0.85);
+  border-bottom: 1px solid rgba(217, 228, 251, 0.85);
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+    padding: 3rem 0;
+  }
+}
+
+.cultureCard {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  box-shadow: 0 16px 38px -22px rgba(20, 81, 245, 0.16);
+  transition: opacity 0.75s $ease-executive,
+    transform 0.75s $ease-executive,
+    box-shadow 0.38s $ease-executive,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $color-blue 0%, #6fb0ff 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s $ease-executive;
+  }
+
+  &.revealHidden:nth-child(odd) {
+    opacity: 0;
+    transform: translate(-1.5rem, 1rem) scale(0.98);
+    transition-delay: 0ms;
+  }
+
+  &.revealHidden:nth-child(even) {
+    opacity: 0;
+    transform: translate(1.5rem, 1rem) scale(0.98);
+    transition-delay: 0ms;
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    transition-duration: 0.8s;
+
+    &:nth-child(1) {
+      transition-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      transition-delay: 1s;
+    }
+
+    &:nth-child(3) {
+      transition-delay: 2s;
+    }
+
+    &:nth-child(4) {
+      transition-delay: 3s;
+    }
+  }
+
+  &:hover {
+    transition-delay: 0ms;
+    transform: translateY(-6px);
+    border-color: $color-line-hover;
+    background-color: #fafcff;
+    box-shadow:
+      0 24px 48px -14px rgba(20, 81, 245, 0.28),
+      0 10px 22px -8px rgba(111, 176, 255, 0.22);
+
+    &::after {
+      transform: scaleX(1);
+    }
+
+    .cultureImg {
+      transform: scale(1.045);
+    }
+
+    .cultureTitle {
+      color: $color-blue;
+    }
+  }
+}
+
+.cultureImgWrap {
+  overflow: hidden;
+  background-color: #f3f7ff;
+}
+
+.cultureImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.55s $ease-executive;
+}
+
+.cultureBody {
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.cultureTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $color-ink;
+  transition: color 0.3s ease;
+}
+
+.cultureDesc {
+  margin: 0.45rem 0 0;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: $color-muted;
+}
+
+/* Current Openings */
+.jobsSection {
+  padding: 1.5rem 0 0.25rem;
+}
+
+.jobsHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+  @include reveal-base;
+}
+
+.jobsHeading {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.25rem;
+  }
+}
+
+.headingWithBar {
+  position: relative;
+  display: inline-block;
+}
+
+.headingTopBar {
+  position: absolute;
+  top: -0.45rem;
+  left: 0;
+  width: 1.5rem;
+  height: 3px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  transform-origin: left;
+  transition: transform 0.65s $ease-executive 0.15s;
+}
+
+.jobsHeader.revealHidden .headingTopBar {
+  transform: scaleX(0);
+}
+
+.jobsHeader.revealVisible .headingTopBar {
+  transform: scaleX(1);
+}
+
+.jobsSub {
+  margin: 0.55rem 0 0;
+  font-size: 0.9375rem;
+  color: $color-muted;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  @include reveal-base;
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterPill {
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.48rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-ink;
+  cursor: pointer;
+  transition: background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s $ease-executive,
+    box-shadow 0.22s ease;
+
+  &:hover {
+    border-color: $color-blue;
+    color: $color-blue;
+    background-color: #f5f9ff;
+    transform: translateY(-1px);
+  }
+}
+
+.filterPillActive {
+  background-color: $color-blue;
+  border-color: $color-blue;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -8px rgba(20, 81, 245, 0.55);
+
+  &:hover {
+    background-color: $color-blue-deep;
+    border-color: $color-blue-deep;
+    color: #ffffff;
+  }
+}
+
+.filterControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+
+  @include respond-min($bp-md) {
+    width: auto;
+  }
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 12.5rem;
+
+  @include respond-min($bp-sm) {
+    flex: 0 0 auto;
+  }
+}
+
+.searchInput {
+  font-family: inherit;
+  width: 100%;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.48rem 2.1rem 0.48rem 1rem;
+  font-size: 0.8125rem;
+  color: $color-ink;
+  outline: none;
+  min-width: 12.5rem;
+
+  &:focus {
+    border-color: $color-blue;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  right: 0.85rem;
+  color: $color-ink;
+  pointer-events: none;
+}
+
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 auto;
+
+  @include respond-min($bp-sm) {
+    flex: 0 0 auto;
+  }
+}
+
+.filterSelect {
+  font-family: inherit;
+  width: 100%;
+  appearance: none;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.48rem 2.15rem 0.48rem 1rem;
+  font-size: 0.8125rem;
+  color: $color-ink;
+  cursor: pointer;
+  outline: none;
+
+  &:focus {
+    border-color: $color-blue;
+  }
+}
+
+.selectChevron {
+  position: absolute;
+  right: 0.85rem;
+  color: $color-ink;
+  pointer-events: none;
+}
+
+.jobsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.emptyState {
+  border-radius: $radius-xl;
+  border: 1px dashed $color-line;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: $color-muted;
+}
+
+.jobRow {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+  border-radius: $radius-xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1.15rem 1.35rem;
+  box-shadow: 0 10px 26px -18px rgba(20, 81, 245, 0.16);
+  transition: opacity 0.65s $ease-executive,
+    transform 0.65s $ease-executive,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.3s $ease-executive;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    bottom: 0.65rem;
+    width: 3px;
+    border-radius: 0 $radius-pill $radius-pill 0;
+    background-color: $color-blue;
+    transform: scaleY(0);
+    transition: transform 0.28s $ease-executive;
+  }
+
+  &.revealHidden:nth-child(odd) {
+    opacity: 0;
+    transform: translateX(-2.25rem);
+    transition-delay: 0ms;
+  }
+
+  &.revealHidden:nth-child(even) {
+    opacity: 0;
+    transform: translateX(2.25rem);
+    transition-delay: 0ms;
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  &:hover {
+    transition-delay: 0ms;
+    transform: translateY(-3px);
+    border-color: $color-line-hover;
+    background-color: #fafcff;
+    box-shadow: 0 18px 36px -16px rgba(20, 81, 245, 0.26);
+
+    &::before {
+      transform: scaleY(1);
+    }
+
+    .jobIconBox {
+      background-color: #dbeafe;
+      transform: scale(1.06);
+    }
+
+    .jobTitle {
+      color: $color-blue;
+    }
+
+    .jobCatPill {
+      background-color: #dbeafe;
+    }
+  }
+
+  @include respond-min($bp-md) {
+    grid-template-columns: minmax(0, 1.25fr) auto auto auto;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+  }
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.25fr auto 0.85fr auto;
+    gap: 1.5rem;
+    padding: 1.15rem 1.35rem;
+  }
+}
+
+.jobMain {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.jobIconBox {
+  @include flex-center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  background-color: #eef4ff;
+  padding: 0.72rem;
+  transition: background-color 0.25s ease, transform 0.28s $ease-executive;
+}
+
+.jobIconImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.jobTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $color-ink;
+  transition: color 0.25s ease;
+}
+
+.jobMeta {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: $color-muted;
+}
+
+.jobPosted {
+  font-size: 0.78rem;
+  color: $color-muted;
+  white-space: nowrap;
+
+  @include respond-min($bp-md) {
+    justify-self: center;
+  }
+}
+
+.jobPostedDate {
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.jobCatPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  border-radius: $radius-pill;
+  background-color: $color-chip;
+  padding: 0.38rem 0.95rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $color-blue;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+
+  @include respond-min($bp-md) {
+    padding: 0.35rem 0.75rem;
+    justify-self: center;
+  }
+
+  @include respond-min($bp-lg) {
+    min-width: 9rem;
+    padding: 0.38rem 0.95rem;
+  }
+}
+
+.jobActions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.detailsBtn {
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-ink;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: $color-blue;
+    color: $color-blue;
+  }
+
+  @include respond-min($bp-lg) {
+    padding: 0.52rem 1.35rem;
+  }
+}
+
+.applyBtn {
+  border: 0;
+  border-radius: $radius-sm;
+  background-color: $color-blue;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: $color-blue-deep;
+    transform: translateY(-1px);
+  }
+
+  @include respond-min($bp-lg) {
+    padding: 0.55rem 1.5rem;
+  }
+}
+
+/* Bottom Banner */
+.bottomBanner {
+  position: relative;
+  overflow: hidden;
+  margin: 2.5rem auto 0;
+  width: 100%;
+  border-radius: $radius-lg;
+  background: linear-gradient(135deg, #030a26 0%, #071e66 58%, #0d36a3 100%);
+  padding: 2.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-shadow: 0 24px 52px -20px rgba(5, 12, 43, 0.48);
+  transition: opacity 0.8s $ease-executive,
+    transform 0.8s $ease-executive,
+    box-shadow 0.35s $ease-executive;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.08) 48%,
+      transparent 75%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.85s $ease-executive;
+    pointer-events: none;
+  }
+
+  &.revealHidden {
+    opacity: 0;
+    transform: scale(0.96) translateY(1.5rem);
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -18px rgba(13, 54, 163, 0.52);
+
+    &::before {
+      transform: translateX(100%);
+    }
+
+    .bannerIconBox {
+      transform: scale(1.08) rotate(-3deg);
+    }
+  }
+
+  @include respond-min($bp-md) {
+    flex-direction: row;
+    align-items: center;
+    padding: 4.25rem 4rem;
+  }
+}
+
+.bannerLeft {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.bannerIconBox {
+  @include flex-center;
+  width: 3.6rem;
+  height: 3.6rem;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, #2575fc 0%, #0b52f5 100%);
+  padding: 0.8rem;
+  color: #ffffff;
+  transition: transform 0.35s $ease-executive;
+}
+
+.bannerIconImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bannerHeading {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+
+  @include respond-min($bp-md) {
+    font-size: 1.85rem;
+  }
+}
+
+.bannerHighlight {
+  color: #93b4ff;
+}
+
+.bannerSub {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sendProfileBtn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: #ffffff;
+  padding: 0.65rem 0.65rem 0.65rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-blue;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgba(3, 10, 38, 0.45);
+  transition: transform 0.28s $ease-executive, box-shadow 0.28s $ease-executive;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -8px rgba(3, 10, 38, 0.55);
+
+    .sendProfileIcon {
+      transform: scale(1.06);
+
+      svg {
+        transform: translate(1.5px, -1.5px);
+      }
+    }
+  }
+}
+
+.sendProfileIcon {
+  @include flex-center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  color: #ffffff;
+  transition: transform 0.28s $ease-executive;
+
+  svg {
+    transition: transform 0.28s $ease-executive;
+  }
+}
+
+/* Role Details Modal */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background-color: rgba(5, 12, 43, 0.55);
+  backdrop-filter: blur(4px);
+  @include flex-center;
+  padding: 1.25rem;
+  animation: modalFadeIn 0.22s ease-out;
+}
+
+.modalCard {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 2rem;
+  box-shadow: 0 30px 64px -18px rgba(5, 12, 43, 0.45);
+  animation: modalPopIn 0.3s $ease-executive;
+}
+
+.modalClose {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  @include flex-center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  color: $color-muted;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-ink;
+    border-color: $color-ink;
+  }
+}
+
+.modalTitle {
+  margin: 0.85rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: $color-ink;
+}
+
+.modalSummary {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $color-muted;
+}
+
+.modalSubheading {
+  margin: 1.25rem 0 0.65rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.modalList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.modalListItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: $color-muted;
+}
+
+.modalCheck {
+  color: $color-blue;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.modalSkills {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skillChip {
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background-color: #f8fbff;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $color-ink;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: $color-blue;
+    background-color: #eef4ff;
+    color: $color-blue;
+  }
+}
+
+.modalFooter {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.revealHidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+.delay0 { transition-delay: 0ms; }
+.delay1 { transition-delay: 90ms; }
+.delay2 { transition-delay: 180ms; }
+.delay3 { transition-delay: 270ms; }
+.delay4 { transition-delay: 360ms; }
+.delay5 { transition-delay: 450ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBannerWrap,
+  .heroImage,
+  .heroTextWrap,
+  .heroCtaBtn,
+  .cultureCard,
+  .cultureImg,
+  .jobsHeader,
+  .headingTopBar,
+  .filterBar,
+  .filterPill,
+  .jobRow,
+  .jobIconBox,
+  .bottomBanner,
+  .bannerIconBox,
+  .sendProfileBtn,
+  .sendProfileIcon,
+  .modalBackdrop,
+  .modalCard {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,6 +1,39 @@
 @use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
 
 .homeRoot {
   min-height: 100vh;
   background-color: $color-bg;
+}
+
+.stickyHeroStack {
+  position: sticky;
+  top: var(--hero-sticky-top, 0px);
+  z-index: $z-base;
+  background-color: $color-bg;
+}
+
+.stickySpacer {
+  height: 8vh;
+  pointer-events: none;
+
+  @include respond-min($bp-md) {
+    height: 12vh;
+  }
+}
+
+.scrollingSheet {
+  position: relative;
+  z-index: 2;
+  background-color: $color-bg;
+  border-top: 1px solid rgba(20, 81, 245, 0.14);
+  border-top-left-radius: 1.75rem;
+  border-top-right-radius: 1.75rem;
+  box-shadow: 0 -24px 60px -12px rgba(11, 27, 63, 0.18);
+  overflow-x: clip;
+
+  @include respond-min($bp-md) {
+    border-top-left-radius: 2.5rem;
+    border-top-right-radius: 2.5rem;
+  }
 }

@@ -4,7 +4,13 @@
 .footer {
   margin-top: 4rem;
   border-top: 1px solid $color-line;
-  background: linear-gradient(to bottom, #ffffff, #f5f9ff, #e9f1ff);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5f9ff 38%,
+    #dceaff 78%,
+    #cfe2ff 100%
+  );
   padding-top: 4rem;
 }
 
@@ -46,11 +52,19 @@
   font-weight: 700;
   color: $color-blue;
   box-shadow: 0 2px 6px rgba(20, 81, 245, 0.08);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s $ease-executive,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     transform: translateY(-2px);
+    background-color: $color-blue;
     border-color: $color-blue;
+    color: #ffffff;
+    box-shadow: 0 10px 22px -8px rgba(20, 81, 245, 0.45);
   }
 }
 
@@ -72,11 +86,11 @@
 
 .colList {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 1.125rem;
   font-size: 0.875rem;
   color: $color-ink;
 }
@@ -103,6 +117,63 @@
   height: 8px;
   fill: $color-sky;
   color: $color-sky;
+}
+
+.hasSubMenu {
+  position: relative;
+
+  &:hover .subMenuPopup,
+  &:focus-within .subMenuPopup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+.subMenuPopup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: $z-overlay;
+  min-width: 11.25rem;
+  margin-top: 0.25rem;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(217, 228, 251, 0.95);
+  background-color: #ffffff;
+  padding: 0.4rem 0.35rem;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s $ease-executive,
+    visibility 0.2s ease;
+
+  @include respond-min($bp-md) {
+    top: -0.35rem;
+    left: 42%;
+    margin-top: 0;
+  }
+}
+
+.subMenuLink {
+  display: block;
+  border-radius: $radius-sm;
+  padding: 0.34rem 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: $color-ink;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover {
+    background-color: #eef4ff;
+    color: $color-blue;
+  }
 }
 
 .officeGrid {
@@ -204,7 +275,7 @@
 .bottomBar {
   margin-top: 2.5rem;
   border-top: 1px solid $color-line;
-  background-color: rgba(228, 239, 255, 0.7);
+  background-color: rgba(210, 229, 255, 0.78);
   padding: 1.25rem 0;
 }
 
@@ -257,14 +328,18 @@
 
 .scrollTopBtn {
   @include flex-center;
-  height: 2.25rem;
-  width: 2.25rem;
+  position: fixed;
+  right: 1.5rem;
+  bottom: 4.5rem;
+  z-index: $z-overlay;
+  height: 2.75rem;
+  width: 2.75rem;
   cursor: pointer;
   border: 0;
   border-radius: $radius-pill;
   background-color: $color-blue;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(20, 81, 245, 0.35);
+  box-shadow: 0 8px 20px rgba(20, 81, 245, 0.38);
   transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {

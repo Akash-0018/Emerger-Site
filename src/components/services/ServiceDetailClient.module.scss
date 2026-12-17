@@ -1,0 +1,799 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.pageRoot {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: $color-bg;
+  color: $color-ink;
+}
+
+.navContainer {
+  @include container($container-wide);
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
+
+  @include respond-min($bp-sm) {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+  }
+}
+
+.heroSection {
+  @include container($container-wide);
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+
+  @include respond-min($bp-md) {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  @include respond-min($bp-lg) {
+    padding-top: 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+.heroCard {
+  @include hero-card-surface;
+  padding: 1.5rem 1.25rem 2.75rem;
+
+  @include respond-min($bp-sm) {
+    border-radius: $radius-2xl;
+    padding: 2rem 2rem 3.5rem;
+  }
+
+  @include respond-min($bp-md) {
+    padding: 2.5rem 2.75rem 4.25rem;
+  }
+
+  @include respond-min($bp-lg) {
+    padding: 3rem 3rem 5rem;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 2.5rem;
+  }
+
+  @include respond-min($bp-xl) {
+    gap: 3rem;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  @include reveal-base;
+
+  &.revealHidden {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(217, 228, 251, 0.9);
+  background-color: transparent;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+@keyframes hero-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes badge-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(20, 81, 245, 0.35);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 10px 2px rgba(20, 81, 245, 0.45);
+  }
+}
+
+.badgeBar {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.95rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  animation: badge-glow 2.6s ease-in-out infinite;
+}
+
+.heroHeading {
+  margin-top: 0.875rem;
+  margin-bottom: 0;
+  font-size: 1.6875rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  white-space: pre-line;
+  color: $color-ink;
+
+  @include respond-min($bp-sm) {
+    margin-top: 1rem;
+    font-size: 2.15rem;
+  }
+
+  @include respond-min($bp-md) {
+    font-size: 2.35rem;
+  }
+
+  @include respond-min($bp-lg) {
+    font-size: 2.35rem;
+    letter-spacing: -0.03em;
+  }
+
+  @include respond-min($bp-xl) {
+    font-size: 2.5rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.heroDesc {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: $color-muted;
+
+  @include respond-min($bp-md) {
+    font-size: 1rem;
+  }
+}
+
+.heroVisualWrap {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: $radius-3xl;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  aspect-ratio: 16 / 10;
+  @include reveal-base;
+  transition: opacity 0.7s $ease-executive,
+    transform 0.45s $ease-executive,
+    box-shadow 0.45s $ease-executive;
+
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(111, 176, 255, 0.22) 50%,
+      transparent 75%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.8s $ease-executive;
+  }
+
+  &.revealHidden {
+    opacity: 0;
+    transform: translateX(24px) scale(0.97);
+  }
+
+  &.revealVisible {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    animation: hero-float 5.5s ease-in-out infinite;
+  }
+
+  &:hover {
+    animation-play-state: paused;
+    transform: translateY(-6px);
+    box-shadow: 0 32px 60px -16px rgba(20, 81, 245, 0.4);
+
+    &::after {
+      transform: translateX(110%);
+    }
+
+    .heroImage,
+    .heroVideo {
+      transform: scale(1.045);
+    }
+  }
+}
+
+.heroVisualVideo {
+  aspect-ratio: 16 / 10;
+
+  .heroImageInner {
+    height: 100%;
+    background-color: transparent;
+  }
+}
+
+.heroImageInner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: $radius-3xl;
+  background-color: $color-navy;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s $ease-executive;
+}
+
+.heroVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transition: transform 0.6s $ease-executive;
+}
+
+.valueSection {
+  padding-top: 1.5rem;
+  padding-bottom: 0.75rem;
+
+  @include respond-min($bp-md) {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+  }
+}
+
+.valueSectionCarousel {
+  padding-top: 1rem;
+  padding-bottom: 0;
+
+  @include respond-min($bp-md) {
+    padding-top: 1.25rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+.valueInner {
+  @include container(1080px);
+}
+
+.valueHeader {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  @include reveal-base;
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.revealHidden {
+  opacity: 0;
+  transform: translateY(1.75rem) scale(0.96);
+}
+
+.valueHeading {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.375rem;
+  }
+}
+
+.headingBlueWithBar {
+  position: relative;
+  display: inline-block;
+  color: $color-blue;
+}
+
+.headingTopBar {
+  position: absolute;
+  top: -0.45rem;
+  left: 0;
+  width: 1.65rem;
+  height: 3px;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s $ease-executive 0.15s;
+}
+
+.revealVisible .headingTopBar {
+  transform: scaleX(1);
+}
+
+.valueGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 1.125rem;
+
+  &.valueGridExpandable {
+    align-items: start;
+  }
+
+  @include respond-min($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+  }
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.stickyTrack {
+  position: relative;
+  height: 130vh;
+
+  @include respond-min($bp-md) {
+    height: 140vh;
+  }
+}
+
+.stickyStage {
+  position: sticky;
+  top: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding-top: 1.75rem;
+  padding-bottom: 0.5rem;
+
+  @include respond-min($bp-md) {
+    padding-top: 2.5rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+.carouselViewport {
+  width: auto;
+  overflow: hidden;
+  padding: 1.75rem 1.25rem 2.5rem;
+  margin: -1.75rem -1.25rem -2.5rem;
+}
+
+.valueCarouselRail {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+
+  &.valueCarouselRailExpandable {
+    align-items: flex-start;
+  }
+
+  @include respond-min($bp-md) {
+    gap: 1.5rem;
+  }
+}
+
+.isDragging {
+  cursor: grabbing;
+}
+
+.valueCardSlide {
+  flex: 0 0 100%;
+
+  @include respond-min($bp-sm) {
+    flex: 0 0 calc((100% - 1.25rem) / 2);
+  }
+
+  @include respond-min($bp-lg) {
+    flex: 0 0 calc((100% - 3rem) / 3);
+  }
+}
+
+.erpPlatformsSection {
+  margin-top: 2rem;
+  @include reveal-base;
+
+  @include respond-min($bp-md) {
+    margin-top: 2.5rem;
+  }
+}
+
+.erpIntro {
+  max-width: 28rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: $color-muted;
+
+  @include respond-min($bp-md) {
+    font-size: 1.1875rem;
+  }
+}
+
+.erpIntroBlueWrap {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: $color-blue;
+}
+
+.erpIntroBold {
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.erpLogoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.erpLogoCard {
+  position: relative;
+  overflow: hidden;
+  @include flex-center;
+  min-height: 4.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: $radius-xl;
+  border: 1px solid rgba(217, 228, 251, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  box-shadow: 0 12px 30px -18px rgba(20, 81, 245, 0.2);
+  cursor: pointer;
+  transition: opacity 0.65s $ease-executive,
+    transform 0.38s $ease-executive,
+    box-shadow 0.38s $ease-executive,
+    border-color 0.3s ease;
+
+  @include respond-min($bp-sm) {
+    min-height: 6.25rem;
+    padding: 1rem 1.25rem;
+  }
+
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(20, 81, 245, 0.08) 48%,
+      transparent 76%
+    );
+    transform: translateX(-115%);
+    transition: transform 0.65s $ease-executive;
+  }
+
+  &.revealVisible {
+    animation: erp-logo-float 4.2s ease-in-out infinite;
+
+    &.delay0 { animation-delay: 0s; }
+    &.delay1 { animation-delay: 0.55s; }
+    &.delay2 { animation-delay: 1.1s; }
+    &.delay3 { animation-delay: 1.65s; }
+  }
+
+  &:hover,
+  &:active,
+  &:focus-within {
+    animation-play-state: paused;
+    transition-delay: 0ms;
+    transform: translateY(-8px);
+    border-color: $color-line-hover;
+    box-shadow:
+      0 24px 48px -12px rgba(20, 81, 245, 0.3),
+      0 12px 24px -8px rgba(111, 176, 255, 0.24);
+
+    &::after {
+      transform: translateX(115%);
+    }
+
+    .cardTopAccent {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .erpLogoImg {
+      transform: scale(1.06);
+    }
+  }
+}
+
+.erpLogoImg {
+  position: relative;
+  z-index: $z-base;
+  display: block;
+  max-height: 2.75rem;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.38s $ease-executive;
+
+  @include respond-min($bp-sm) {
+    max-height: 3.5rem;
+  }
+}
+
+.valueCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  border: 1px solid rgba(217, 228, 251, 0.45);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 36%, #dceaff 100%);
+  padding: 1.75rem 1.25rem 1.125rem;
+  min-height: 13.5rem;
+  cursor: pointer;
+  @include reveal-base;
+  @include card-float-glow;
+  transition: opacity 0.7s $ease-executive,
+    transform 0.38s $ease-executive,
+    min-height 0.45s $ease-executive,
+    box-shadow 0.38s $ease-executive,
+    border-color 0.3s ease;
+
+  @include respond-min($bp-sm) {
+    padding: 2rem 1.5rem 1.25rem;
+    min-height: 14.5rem;
+  }
+
+  @include respond-min($bp-lg) {
+    padding: 2rem 1.75rem 1.25rem;
+    min-height: 15.5rem;
+  }
+
+  &.valueCardExpanded {
+    min-height: 28rem;
+
+    @include respond-min($bp-sm) {
+      min-height: 33rem;
+    }
+
+    @include respond-min($bp-lg) {
+      min-height: 34.5rem;
+    }
+
+    @include respond-min($bp-xl) {
+      min-height: 32.75rem;
+    }
+  }
+
+  &:hover,
+  &:active,
+  &.valueCardActive {
+    transition-delay: 0ms;
+    transform: translateY(-8px);
+    border-color: $color-line-hover;
+    box-shadow:
+      0 24px 48px -12px rgba(20, 81, 245, 0.32),
+      0 12px 24px -8px rgba(111, 176, 255, 0.28);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .cardTopAccent {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .pillarNum {
+      color: rgba(20, 81, 245, 0.16);
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .pillarTitle {
+      color: $color-blue-deep;
+    }
+
+    .pillarBtn {
+      transform: translateY(-2px) scale(1.08);
+      background-color: $color-blue;
+      border-color: $color-blue;
+      color: $color-bg;
+      box-shadow: 0 0 0 6px rgba(20, 81, 245, 0.16);
+
+      &:not(.pillarBtnExpanded) svg {
+        transform: translate(1.5px, -1.5px);
+      }
+
+      &.pillarBtnExpanded svg {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at 85% 90%,
+      rgba(20, 81, 245, 0.08),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+}
+
+.cardTopAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, $color-blue 0%, $color-sky 100%);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.3s ease, transform 0.42s $ease-executive;
+}
+
+.revealVisible {
+  &.delay0 { transition-delay: 0ms; }
+  &.delay1 { transition-delay: 140ms; }
+  &.delay2 { transition-delay: 280ms; }
+  &.delay3 { transition-delay: 420ms; }
+  &.delay4 { transition-delay: 560ms; }
+}
+
+.revealHidden {
+  &.delay0,
+  &.delay1,
+  &.delay2,
+  &.delay3,
+  &.delay4 {
+    transition-delay: 0ms;
+  }
+}
+
+.pillarNum {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.5rem;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(20, 81, 245, 0.038);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.3s ease, transform 0.35s $ease-executive;
+}
+
+.pillarBody {
+  position: relative;
+  z-index: $z-base;
+  margin-top: 2.35rem;
+}
+
+.pillarTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  min-height: 2.6em;
+  white-space: pre-line;
+  color: $color-ink;
+  transition: color 0.25s ease;
+}
+
+.pillarDesc {
+  margin-top: 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: $color-muted;
+}
+
+.pillarDescClamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pillarFooter {
+  position: relative;
+  z-index: $z-base;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.pillarBtn {
+  @include flex-center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: $radius-pill;
+  border: 1px solid rgba(217, 228, 251, 0.9);
+  background-color: $color-bg;
+  color: $color-blue;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -8px rgba(20, 81, 245, 0.28);
+  transition: transform 0.25s $ease-executive,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  svg {
+    transition: transform 0.25s $ease-executive;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: $color-blue;
+    color: $color-bg;
+  }
+}
+
+.pillarBtnExpanded {
+  svg {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes erp-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 12px 30px -18px rgba(20, 81, 245, 0.2);
+  }
+  50% {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 36px -14px rgba(20, 81, 245, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeBar,
+  .heroVisualWrap.revealVisible,
+  .erpLogoCard.revealVisible {
+    animation: none;
+  }
+}

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useReveal<T extends HTMLElement = HTMLElement>(
-  threshold = 0.16
+  threshold = 0.12,
+  once = false
 ) {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
@@ -19,17 +20,21 @@ export function useReveal<T extends HTMLElement = HTMLElement>(
 
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
           setVisible(true);
-          io.disconnect();
+          if (once) io.disconnect();
+        } else if (!once) {
+          setVisible(false);
         }
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "0px 0px -32px 0px" }
     );
 
     io.observe(el);
     return () => io.disconnect();
-  }, [threshold]);
+  }, [threshold, once]);
 
   return { ref, visible };
 }

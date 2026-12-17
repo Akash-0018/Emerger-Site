@@ -39,57 +39,67 @@ export const NAV_SERVICES = [
 
 export interface MegaMenuCategory {
   title: string;
-  items: { title: string }[];
+  href?: string;
+  items: { title: string; href?: string }[];
 }
 
 export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Data & Intelligence Engineering",
     items: [
-      { title: "Data Platform Modernization" },
-      { title: "Data Pipelines & ETL/ELT" },
-      { title: "Data Governance & Quality" },
+      { title: "Data Strategy", href: "/services/data-strategy" },
+      { title: "Data Foundations", href: "/services/data-foundations" },
+      { title: "Data Modernization", href: "/services/data-modernization" },
+      { title: "Data Operations", href: "/services/data-operations" },
     ],
   },
   {
     title: "Advanced Analytics",
     items: [
-      { title: "Decision Intelligence" },
-      { title: "Data Science" },
-      { title: "Generative AI (Gen AI)" },
+      { title: "Decision Intelligence", href: "/services/decision-intelligence" },
+      { title: "Data Science", href: "/services/data-science" },
+      { title: "Generative AI (Gen AI)", href: "/services/gen-ai" },
     ],
   },
   {
     title: "Cloud & Managed Services",
     items: [
-      { title: "Cloud Migration & Architecture" },
-      { title: "DevOps & Automation" },
-      { title: "24/7 Managed Operations" },
+      { title: "Cloud Platform Services", href: "/services/cloud-platform-services" },
+      { title: "Cloud Security & Governance", href: "/services/cloud-security-governance" },
+      { title: "Infrastructure Services", href: "/services/infrastructure-services" },
+    ],
+  },
+  {
+    title: "AI Assurance",
+    items: [
+      {
+        title: "AI Testing & Evaluation",
+        href: "https://www.fusefy.ai/ai-services/testing-eval/",
+      },
+      {
+        title: "AI Governance & Compliance",
+        href: "https://www.fusefy.ai/ai-services/governance-compliance/",
+      },
+      {
+        title: "AI Risk Management",
+        href: "https://www.fusefy.ai/ai-services/risk-management/",
+      },
     ],
   },
   {
     title: "Application Engineering",
-    items: [
-      { title: "Custom Web & Mobile Apps" },
-      { title: "API & Microservices" },
-      { title: "Legacy Modernization" },
-    ],
+    href: "/services/application-engineering",
+    items: [],
   },
   {
-    title: "Enterprise Resource Planning",
-    items: [
-      { title: "SAP & Oracle Solutions" },
-      { title: "ERP Integration & Rollout" },
-      { title: "Process Optimization" },
-    ],
+    title: "Enterprise Resource Planning (ERP)",
+    href: "/services/erp-services",
+    items: [],
   },
   {
     title: "Technology Staffing",
-    items: [
-      { title: "Dedicated Engineering Teams" },
-      { title: "Specialized AI & Data Talent" },
-      { title: "Staff Augmentation" },
-    ],
+    href: "/services/technology-staffing",
+    items: [],
   },
 ];
 
@@ -101,46 +111,68 @@ export const NAV_INDUSTRIES = [
   "Technology",
 ];
 
+export const FOOTER_INDUSTRIES = [
+  { label: "Supply Chain", href: "/industries/supply-chain" },
+  { label: "Healthcare", href: "/industries/healthcare" },
+  { label: "Financial Services", href: "/industries/banking-financial-services" },
+  { label: "Manufacturing", href: "/industries/manufacturing" },
+  { label: "Retail", href: "/industries/retail" },
+  { label: "Technology", href: "/industries/telecom-media" },
+];
+
 export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
   {
-    title: "Healthcare",
-    items: [
-      { title: "Clinical Data Analytics" },
-      { title: "Interoperability & FHIR" },
-      { title: "Patient Experience AI" },
-    ],
-  },
-  {
-    title: "Financial Services",
-    items: [
-      { title: "Risk & Fraud Intelligence" },
-      { title: "Regulatory Reporting" },
-      { title: "Core Banking Modernization" },
-    ],
-  },
-  {
-    title: "Manufacturing",
-    items: [
-      { title: "Supply Chain Visibility" },
-      { title: "Predictive Maintenance" },
-      { title: "Smart Factory ERP" },
-    ],
+    title: "Supply Chain",
+    href: "/industries/supply-chain",
+    items: [],
   },
   {
     title: "Retail",
-    items: [
-      { title: "Demand Forecasting" },
-      { title: "Omnichannel Personalization" },
-      { title: "Inventory Intelligence" },
-    ],
+    href: "/industries/retail",
+    items: [],
   },
   {
-    title: "Technology",
-    items: [
-      { title: "SaaS Data Platforms" },
-      { title: "GenAI Product Engineering" },
-      { title: "Cloud Scale & FinOps" },
-    ],
+    title: "Healthcare",
+    href: "/industries/healthcare",
+    items: [],
+  },
+  {
+    title: "Banking & Financial Services",
+    href: "/industries/banking-financial-services",
+    items: [],
+  },
+  {
+    title: "Telecom & Media",
+    href: "/industries/telecom-media",
+    items: [],
+  },
+  {
+    title: "Manufacturing",
+    href: "/industries/manufacturing",
+    items: [],
+  },
+];
+
+export const INSIGHTS_MEGA_MENU: MegaMenuCategory[] = [
+  {
+    title: "Case Study",
+    href: "/insights/case-study",
+    items: [],
+  },
+  {
+    title: "Blogs",
+    href: "/insights/blogs",
+    items: [],
+  },
+  {
+    title: "White Paper",
+    href: "/insights/white-paper",
+    items: [],
+  },
+  {
+    title: "News Letter",
+    href: "/insights/newsletter",
+    items: [],
   },
 ];
 
@@ -150,38 +182,38 @@ export const SERVICES: ServiceItem[] = [
     title: "Data & Intelligence Engineering",
     icon: "database",
     wide: true,
-    href: "#contact",
+    href: "/services/data-strategy",
   },
   {
     num: "02",
     title: "Advanced Analytics",
     icon: "analytics",
-    href: "#contact",
+    href: "/services/decision-intelligence",
   },
   {
     num: "03",
     title: "Cloud & Managed Services",
     icon: "cloud",
-    href: "#contact",
+    href: "/services/cloud-platform-services",
   },
   {
     num: "04",
     title: "Application Engineering",
     icon: "code",
-    href: "#contact",
+    href: "/services/application-engineering",
   },
   {
     num: "05",
     title: "Enterprise Resource Planning (ERP)",
     icon: "erp",
-    href: "#contact",
+    href: "/services/erp-services",
   },
   {
     num: "06",
     title: "Technology Staffing",
     icon: "staffing",
     wide: true,
-    href: "#contact",
+    href: "/services/technology-staffing",
   },
 ];
 
@@ -219,7 +251,7 @@ export const PRESENCE_LOCATIONS: OfficeLocation[] = [
     x: 37,
     y: 22,
     tz: "America/Toronto",
-    addr: "Address coming soon",
+    addr: "",
     q: "",
   },
   {
@@ -243,12 +275,16 @@ export const GPTW_BADGES = [
 ];
 
 export const GPTW_GALLERY_PHOTOS = [
-  { src: "/media/gptw-team-01.svg", alt: "Emergere Team Hike" },
-  { src: "/media/gptw-team-02.svg", alt: "Emergere Office Life" },
-  { src: "/media/gptw-team-03.svg", alt: "Emergere Leadership Retreat" },
-  { src: "/media/gptw-team-04.svg", alt: "Emergere Cricket League" },
-  { src: "/media/gptw-team-05.svg", alt: "Emergere Festive Celebration" },
-  { src: "/media/gptw-team-06.svg", alt: "Emergere Engineering Summit" },
+  { src: "/media/gptw-diwali-celebration.png", alt: "Emergere Diwali Celebration" },
+  { src: "/media/gptw-womens-day.png", alt: "Emergere Women's Day Celebration" },
+  { src: "/media/gptw-cricket-league.png", alt: "Emergere Cricket League" },
+  { src: "/media/gptw-team-hike.png", alt: "Emergere Team Hike" },
+  { src: "/media/gptw-team-games.png", alt: "Emergere Team Games & Recreation" },
+  { src: "/media/gptw-team-discussion.png", alt: "Emergere Team Collaboration" },
+  { src: "/media/gptw-badminton-match.png", alt: "Emergere Badminton Tournament" },
+  { src: "/media/gptw-tech-conference.png", alt: "Emergere Tech Conference" },
+  { src: "/media/gptw-carrom-break.png", alt: "Emergere Carrom & Break Time" },
+  { src: "/media/gptw-fun-friday.png", alt: "Emergere Fun Friday Games" },
 ];
 
 export const PARTNERS = [
@@ -261,8 +297,8 @@ export const PARTNERS = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     quote:
-      "Emergere built a seamless ingestion pipeline that cut our data availability time from days to hours and it's been a game-changer for decision-making.",
-    role: "Senior Director-",
+      "Emergere built a seamless ingestion pipeline that cut our data availability time from days to hours and it’s been a game-changer for decision-making.",
+    role: "Senior Director",
     department: "Enterprise Data & Analytics",
     company: "US based Supply Chain industry",
     icon: "supply",
@@ -270,8 +306,8 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     quote:
-      "Their proof-of-concept models not only validated our ideas quickly but also uncovered opportunities we hadn't even considered.",
-    role: "Senior Vice President-",
+      "Their proof-of-concept models not only validated our ideas quickly but also uncovered opportunities we hadn’t even considered.",
+    role: "SVP",
     department: "Data Science & Engineering",
     company: "A Fortune 500 company",
     icon: "enterprise",
@@ -279,11 +315,38 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     quote:
-      "With Emergere's data quality framework, our analytics went from 'good enough' to consistently reliable which turned out be a huge win for the business.",
-    role: "Chief Technology Officer",
+      "With Emergere’s data quality framework, our analytics went from ‘good enough’ to consistently reliable which turned out be a huge win for the business.",
+    role: "CTO",
     department: "",
     company: "US Healthcare Company",
     icon: "healthcare",
+    tilt: "right",
+  },
+  {
+    quote:
+      "From development to ongoing support, Emergere delivered a rock-solid application that runs flawlessly and scales with our needs.",
+    role: "Software engineering leader",
+    department: "",
+    company: "US Retail Enterprise",
+    icon: "enterprise",
+    tilt: "left",
+  },
+  {
+    quote:
+      "Our data insights being instant and actionable now, Emergere's solution has transformed how we monitor and optimize our logistics operations for our entire supply chain.",
+    role: "CIO",
+    department: "",
+    company: "US Logistics Industry",
+    icon: "supply",
+    tilt: "center",
+  },
+  {
+    quote:
+      "Every specialist you placed was a true force-multiplier, lifting our capabilities from day one and helping us achieve milestones ahead of schedule",
+    role: "People Strategist",
+    department: "",
+    company: "US based Fintech",
+    icon: "enterprise",
     tilt: "right",
   },
 ];
@@ -298,7 +361,7 @@ export const FOOTER_OFFICES = [
   {
     flag: "AE",
     title: "Dubai",
-    address: "PO Box Number 32846, F009, Ras Al Khor Avenue, Dubai",
+    address: "PO Box Number 32846, F009,\nRas Al Khor Avenue, Dubai",
     query: "Ras Al Khor Avenue Dubai",
   },
   {

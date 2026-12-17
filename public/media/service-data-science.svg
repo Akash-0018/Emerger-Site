@@ -1,0 +1,73 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#1E66FF" stop-opacity="0.55" />
+      <stop offset="45%" stop-color="#0A2875" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#030A22" />
+    </radialGradient>
+    <linearGradient id="cylBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B2E8A" />
+      <stop offset="50%" stop-color="#2A7BFF" />
+      <stop offset="100%" stop-color="#081E5E" />
+    </linearGradient>
+    <linearGradient id="cylTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7FD3FF" />
+      <stop offset="100%" stop-color="#1451F5" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#76D5FF" />
+      <stop offset="100%" stop-color="#1451F5" stop-opacity="0.35" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgGlow)" />
+
+  <!-- Perspective base platform -->
+  <ellipse cx="400" cy="390" rx="260" ry="62" fill="#0B246B" fill-opacity="0.65" stroke="#3E8BFF" stroke-opacity="0.55" stroke-width="2" />
+  <ellipse cx="400" cy="382" rx="195" ry="44" fill="#123A9C" fill-opacity="0.45" stroke="#6AC6FF" stroke-opacity="0.5" stroke-width="1.5" />
+
+  <!-- Glowing background bars -->
+  <g opacity="0.7" filter="url(#glow)">
+    <rect x="180" y="210" width="24" height="140" rx="6" fill="url(#barGrad)" />
+    <rect x="218" y="165" width="24" height="185" rx="6" fill="url(#barGrad)" />
+    <rect x="256" y="245" width="24" height="105" rx="6" fill="url(#barGrad)" />
+    <rect x="520" y="190" width="24" height="160" rx="6" fill="url(#barGrad)" />
+    <rect x="558" y="140" width="24" height="210" rx="6" fill="url(#barGrad)" />
+    <rect x="596" y="230" width="24" height="120" rx="6" fill="url(#barGrad)" />
+  </g>
+
+  <!-- Central 3D Data Cylinder Stack -->
+  <g filter="url(#glow)">
+    <path d="M315 295 V345 C315 364 353 380 400 380 C447 380 485 364 485 345 V295 Z" fill="url(#cylBody)" stroke="#5EC2FF" stroke-opacity="0.7" stroke-width="1.5" />
+    <ellipse cx="400" cy="295" rx="85" ry="26" fill="url(#cylTop)" />
+
+    <path d="M315 235 V280 C315 299 353 315 400 315 C447 315 485 299 485 280 V235 Z" fill="url(#cylBody)" stroke="#6BD0FF" stroke-opacity="0.8" stroke-width="1.5" />
+    <ellipse cx="400" cy="235" rx="85" ry="26" fill="url(#cylTop)" />
+
+    <path d="M315 175 V220 C315 239 353 255 400 255 C447 255 485 239 485 220 V175 Z" fill="url(#cylBody)" stroke="#8AE0FF" stroke-opacity="0.9" stroke-width="1.5" />
+    <ellipse cx="400" cy="175" rx="85" ry="26" fill="#8AE0FF" fill-opacity="0.85" stroke="#D2F3FF" stroke-width="1.5" />
+  </g>
+
+  <!-- Predictive Trend Curve -->
+  <path d="M135 285 C205 245, 255 265, 315 190 C365 130, 445 160, 510 120 C565 88, 620 115, 675 75" stroke="#7AE2FF" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)" />
+  <circle cx="315" cy="190" r="6" fill="#FFFFFF" filter="url(#glow)" />
+  <circle cx="510" cy="120" r="6" fill="#FFFFFF" filter="url(#glow)" />
+  <circle cx="675" cy="75" r="7" fill="#9EEBFF" filter="url(#glow)" />
+
+  <!-- Floating formula / analytics cards -->
+  <rect x="130" y="95" width="120" height="66" rx="12" fill="#0B2366" fill-opacity="0.72" stroke="#53A8FF" stroke-opacity="0.65" />
+  <line x1="150" y1="120" x2="225" y2="120" stroke="#79D4FF" stroke-width="3" stroke-linecap="round" />
+  <line x1="150" y1="138" x2="200" y2="138" stroke="#3E8BFF" stroke-width="3" stroke-linecap="round" />
+
+  <rect x="545" y="290" width="130" height="70" rx="12" fill="#0B2366" fill-opacity="0.72" stroke="#53A8FF" stroke-opacity="0.65" />
+  <circle cx="578" cy="325" r="14" stroke="#79D4FF" stroke-width="3" fill="none" />
+  <line x1="605" y1="318" x2="655" y2="318" stroke="#79D4FF" stroke-width="3" stroke-linecap="round" />
+  <line x1="605" y1="334" x2="642" y2="334" stroke="#3E8BFF" stroke-width="3" stroke-linecap="round" />
+</svg>
