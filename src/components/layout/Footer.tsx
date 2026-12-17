@@ -5,6 +5,7 @@ import { ArrowUp, ArrowUpRight, Play } from "lucide-react";
 import {
   FOOTER_INDUSTRIES,
   FOOTER_OFFICES,
+  INSIGHTS_MEGA_MENU,
   SERVICES_MEGA_MENU,
 } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
@@ -45,12 +46,11 @@ const FOOTER_NAVIGATION: FooterLinkEntry[] = [
   { label: "About Us", href: ROUTES.COMPANY },
   {
     label: "Insights",
-    href: ROUTES.PARTNERS,
-    subItems: [
-      { label: "Partner Ecosystem", href: ROUTES.PARTNERS },
-      { label: "Testimonials", href: ROUTES.TESTIMONIALS },
-      { label: "Global Presence", href: ROUTES.PRESENCE },
-    ],
+    href: "/insights/case-study",
+    subItems: INSIGHTS_MEGA_MENU.map((item) => ({
+      label: item.title,
+      href: item.href ?? "/insights/case-study",
+    })),
   },
   { label: "Careers", href: ROUTES.CAREERS },
   { label: "Contact Us", href: ROUTES.CONTACT },

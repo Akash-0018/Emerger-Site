@@ -10,6 +10,7 @@ export const ROUTES = {
   TESTIMONIALS: "/#testimonials",
   SERVICE_DETAIL: (slug: string) => `/services/${slug}`,
   INDUSTRY_DETAIL: (slug: string) => `/industries/${slug}`,
+  INSIGHTS_DETAIL: (slug: string) => `/insights/${slug}`,
   PRIVACY_POLICY: "/privacy-policy",
 } as const;
 

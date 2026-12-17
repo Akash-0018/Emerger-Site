@@ -28,9 +28,31 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { INDUSTRIES_MEGA_MENU, SERVICES_MEGA_MENU } from "@/data/siteData";
+import {
+  INDUSTRIES_MEGA_MENU,
+  INSIGHTS_MEGA_MENU,
+  type MegaMenuCategory,
+  SERVICES_MEGA_MENU,
+} from "@/data/siteData";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Navbar.module.scss";
+
+function isHrefActive(pathname: string, href?: string): boolean {
+  if (!href || href.startsWith("http")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function findActiveCategoryIdx(
+  categories: readonly MegaMenuCategory[],
+  pathname: string
+): number {
+  const idx = categories.findIndex(
+    (cat) =>
+      isHrefActive(pathname, cat.href) ||
+      cat.items.some((item) => isHrefActive(pathname, item.href))
+  );
+  return idx >= 0 ? idx : 0;
+}
 
 function renderServiceIcon(href?: string) {
   switch (href) {
@@ -81,24 +103,37 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   const isCareersRoute = pathname === "/careers";
   const isServicesRoute = pathname.startsWith("/services");
   const isIndustriesRoute = pathname.startsWith("/industries");
+  const isInsightsRoute = pathname.startsWith("/insights");
   const [activeHash, setActiveHash] = useState<string>("");
   const isHomeRoute = pathname === ROUTES.HOME;
   const isAboutActive = isAboutRoute || (isHomeRoute && activeHash === "#stats");
-  const isInsightsActive = isHomeRoute && activeHash === "#partners";
+  const isInsightsActive =
+    isInsightsRoute || (isHomeRoute && activeHash === "#partners");
   const isCareersActive = isCareersRoute || (isHomeRoute && activeHash === "#culture");
   const isHomeActive =
     isHomeRoute && !isAboutActive && !isInsightsActive && !isCareersActive;
-  const [openMenu, setOpenMenu] = useState<"services" | "industries" | null>(
-    null
-  );
-  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
-  const [activeIndustryIdx, setActiveIndustryIdx] = useState(0);
+  const routeServiceIdx = findActiveCategoryIdx(SERVICES_MEGA_MENU, pathname);
+  const routeIndustryIdx = findActiveCategoryIdx(INDUSTRIES_MEGA_MENU, pathname);
+  const routeInsightIdx = findActiveCategoryIdx(INSIGHTS_MEGA_MENU, pathname);
+
+  const [openMenu, setOpenMenu] = useState<
+    "services" | "industries" | "insights" | null
+  >(null);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(routeServiceIdx);
+  const [activeIndustryIdx, setActiveIndustryIdx] = useState(routeIndustryIdx);
+  const [activeInsightIdx, setActiveInsightIdx] = useState(routeInsightIdx);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<
-    "services" | "industries" | null
+    "services" | "industries" | "insights" | null
   >(null);
   const navRef = useRef<HTMLElement>(null);
   const hoverOpenedRef = useRef(false);
+
+  useEffect(() => {
+    setActiveServiceIdx(routeServiceIdx);
+    setActiveIndustryIdx(routeIndustryIdx);
+    setActiveInsightIdx(routeInsightIdx);
+  }, [routeServiceIdx, routeIndustryIdx, routeInsightIdx]);
 
   useEffect(() => {
     const syncHash = () => setActiveHash(window.location.hash);
@@ -130,25 +165,43 @@ export function Navbar({ onOpenContact }: NavbarProps) {
     };
   }, []);
 
-  const handleMenuMouseEnter = (menu: "services" | "industries") => {
+  const syncMenuIndicesToRoute = () => {
+    setActiveServiceIdx(routeServiceIdx);
+    setActiveIndustryIdx(routeIndustryIdx);
+    setActiveInsightIdx(routeInsightIdx);
+  };
+
+  const handleMenuMouseEnter = (
+    menu: "services" | "industries" | "insights"
+  ) => {
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      if (openMenu !== menu) {
+        syncMenuIndicesToRoute();
+      }
       hoverOpenedRef.current = true;
       setOpenMenu(menu);
     }
   };
 
-  const handleMenuClick = (menu: "services" | "industries") => {
+  const handleMenuClick = (menu: "services" | "industries" | "insights") => {
     if (openMenu === menu && hoverOpenedRef.current) {
       hoverOpenedRef.current = false;
       return;
     }
     hoverOpenedRef.current = false;
-    setOpenMenu(openMenu === menu ? null : menu);
+    if (openMenu !== menu) {
+      syncMenuIndicesToRoute();
+      setOpenMenu(menu);
+    } else {
+      setOpenMenu(null);
+      syncMenuIndicesToRoute();
+    }
   };
 
   const closeMenus = () => {
     hoverOpenedRef.current = false;
     setOpenMenu(null);
+    syncMenuIndicesToRoute();
   };
 
   const closeMobile = () => {
@@ -173,10 +226,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         ref={navRef}
         aria-label="Primary Navigation"
         className={styles.desktopNav}
-        onMouseLeave={() => {
-          hoverOpenedRef.current = false;
-          setOpenMenu(null);
-        }}
+        onMouseLeave={closeMenus}
       >
         <Link
           href={ROUTES.HOME}
@@ -282,6 +332,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                     <div className={styles.subGrid}>
                       {activeCategory.items.map((sub) => {
                         const isExternal = Boolean(sub.href?.startsWith("http"));
+                        const isSubActive = isHrefActive(pathname, sub.href);
                         return (
                           <Link
                             key={sub.title}
@@ -289,7 +340,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                             target={isExternal ? "_blank" : undefined}
                             rel={isExternal ? "noopener noreferrer" : undefined}
                             onClick={() => setOpenMenu(null)}
-                            className={styles.subLink}
+                            className={`${styles.subLink} ${
+                              isSubActive ? styles.subLinkActive : ""
+                            }`}
                           >
                             <div className={styles.subIcon}>
                               {renderServiceIcon(sub.href)}
@@ -359,16 +412,61 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           )}
         </div>
 
-        <Link
-          href={ROUTES.PARTNERS}
-          onMouseEnter={closeMenus}
-          onClick={() => setActiveHash("#partners")}
-          className={`${styles.navLink} ${
-            isInsightsActive ? styles.navLinkActive : ""
-          }`}
+        <div
+          className={styles.industriesWrap}
+          onMouseEnter={() => handleMenuMouseEnter("insights")}
         >
-          Insights
-        </Link>
+          <button
+            type="button"
+            onClick={() => handleMenuClick("insights")}
+            aria-expanded={openMenu === "insights"}
+            className={`${styles.dropdownBtn} ${
+              openMenu === "insights" || isInsightsActive
+                ? styles.dropdownBtnActive
+                : ""
+            }`}
+          >
+            Insights <ChevronDown className={styles.chevron} />
+          </button>
+
+          {openMenu === "insights" && (
+            <div className={`${styles.megaPopover} ${styles.industriesPopover}`}>
+              <div className={`${styles.megaCard} ${styles.megaCardCompact}`}>
+                <div className={styles.megaEyebrow}>INSIGHTS</div>
+                <div className={`${styles.megaGrid} ${styles.megaGridCompact}`}>
+                  <div
+                    className={`${styles.megaRailWrap} ${styles.megaRailWrapCompact}`}
+                  >
+                    <div className={styles.megaRail}>
+                      {INSIGHTS_MEGA_MENU.map((insight, idx) => {
+                        const isActive = idx === activeInsightIdx;
+                        const railClass = `${styles.railBtn} ${
+                          isActive ? styles.railBtnActive : ""
+                        }`;
+
+                        return (
+                          <Link
+                            key={insight.title}
+                            href={
+                              insight.href ??
+                              ROUTES.INSIGHTS_DETAIL("case-study")
+                            }
+                            onMouseEnter={() => setActiveInsightIdx(idx)}
+                            onClick={() => setOpenMenu(null)}
+                            className={railClass}
+                          >
+                            {isActive && <Play className={styles.railArrow} />}
+                            <span>{insight.title}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
 
         <Link
           href={ROUTES.CULTURE}
@@ -460,7 +558,11 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                                 target={isExternal ? "_blank" : undefined}
                                 rel={isExternal ? "noopener noreferrer" : undefined}
                                 onClick={closeMobile}
-                                className={styles.mobileSubLink}
+                                className={`${styles.mobileSubLink} ${
+                                  isHrefActive(pathname, sub.href)
+                                    ? styles.mobileSubLinkActive
+                                    : ""
+                                }`}
                               >
                                 <span className={styles.mobileSubIcon}>
                                   {renderServiceIcon(sub.href)}
@@ -475,7 +577,11 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                       <Link
                         href={cat.href ?? ROUTES.SERVICES}
                         onClick={closeMobile}
-                        className={styles.mobileSubLink}
+                        className={`${styles.mobileSubLink} ${
+                          isHrefActive(pathname, cat.href)
+                            ? styles.mobileSubLinkActive
+                            : ""
+                        }`}
                       >
                         <span className={styles.mobileSubIcon}>
                           {renderServiceIcon(cat.href)}
@@ -497,7 +603,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               }
               aria-expanded={mobileSection === "industries"}
               className={`${styles.mobileAccordionBtn} ${
-                mobileSection === "industries"
+                mobileSection === "industries" || isIndustriesRoute
                   ? styles.mobileAccordionBtnActive
                   : ""
               }`}
@@ -512,26 +618,27 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
             {mobileSection === "industries" && (
               <div className={styles.mobileSubmenu}>
-                {INDUSTRIES_MEGA_MENU.map((ind) => (
-                  <div key={ind.title} className={styles.mobileGroup}>
-                    <div className={styles.mobileGroupTitle}>{ind.title}</div>
-                    <div className={styles.mobileGroupLinks}>
-                      {ind.items.map((sub) => (
-                        <Link
-                          key={sub.title}
-                          href={ROUTES.TESTIMONIALS}
-                          onClick={closeMobile}
-                          className={styles.mobileSubLink}
-                        >
-                          <span className={styles.mobileSubIcon}>
-                            <Building2 size={16} />
-                          </span>
-                          <span>{sub.title}</span>
-                        </Link>
-                      ))}
-                    </div>
+                <div className={styles.mobileGroup}>
+                  <div className={styles.mobileGroupLinks}>
+                    {INDUSTRIES_MEGA_MENU.map((ind) => (
+                      <Link
+                        key={ind.title}
+                        href={ind.href ?? ROUTES.TESTIMONIALS}
+                        onClick={closeMobile}
+                        className={`${styles.mobileSubLink} ${
+                          isHrefActive(pathname, ind.href)
+                            ? styles.mobileSubLinkActive
+                            : ""
+                        }`}
+                      >
+                        <span className={styles.mobileSubIcon}>
+                          <Building2 size={16} />
+                        </span>
+                        <span>{ind.title}</span>
+                      </Link>
+                    ))}
                   </div>
-                ))}
+                </div>
               </div>
             )}
 
@@ -542,13 +649,54 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             >
               Presence
             </Link>
-            <Link
-              href={ROUTES.PARTNERS}
-              onClick={closeMobile}
-              className={styles.mobileLink}
+            <button
+              type="button"
+              onClick={() =>
+                setMobileSection(
+                  mobileSection === "insights" ? null : "insights"
+                )
+              }
+              className={`${styles.mobileAccordionBtn} ${
+                mobileSection === "insights" || isInsightsActive
+                  ? styles.mobileAccordionBtnActive
+                  : ""
+              }`}
             >
-              Insights
-            </Link>
+              <span>Insights</span>
+              <ChevronDown
+                className={`${styles.mobileChevron} ${
+                  mobileSection === "insights" ? styles.mobileChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            {mobileSection === "insights" && (
+              <div className={styles.mobileSubmenu}>
+                <div className={styles.mobileGroup}>
+                  <div className={styles.mobileGroupLinks}>
+                    {INSIGHTS_MEGA_MENU.map((insight) => (
+                      <Link
+                        key={insight.title}
+                        href={
+                          insight.href ?? ROUTES.INSIGHTS_DETAIL("case-study")
+                        }
+                        onClick={closeMobile}
+                        className={`${styles.mobileSubLink} ${
+                          isHrefActive(pathname, insight.href)
+                            ? styles.mobileSubLinkActive
+                            : ""
+                        }`}
+                      >
+                        <span className={styles.mobileSubIcon}>
+                          <Building2 size={16} />
+                        </span>
+                        <span>{insight.title}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
             <Link
               href={ROUTES.CULTURE}
               onClick={closeMobile}

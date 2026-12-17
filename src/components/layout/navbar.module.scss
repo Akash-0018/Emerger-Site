@@ -318,6 +318,20 @@
   }
 }
 
+.subLinkActive {
+  background-color: $color-card;
+
+  .subIcon {
+    background-color: $color-blue;
+    color: #ffffff;
+  }
+
+  .subTitle {
+    color: $color-blue;
+    font-weight: 600;
+  }
+}
+
 .subIcon {
   @include flex-center;
   height: 2.5rem;
@@ -542,6 +556,16 @@
   &:hover {
     background-color: $color-card;
     color: $color-blue;
+  }
+}
+
+.mobileSubLinkActive {
+  background-color: $color-card;
+  color: $color-blue;
+
+  .mobileSubIcon {
+    background-color: $color-blue;
+    color: #ffffff;
   }
 }
 

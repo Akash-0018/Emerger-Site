@@ -153,6 +153,29 @@ export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
   },
 ];
 
+export const INSIGHTS_MEGA_MENU: MegaMenuCategory[] = [
+  {
+    title: "Case Study",
+    href: "/insights/case-study",
+    items: [],
+  },
+  {
+    title: "Blogs",
+    href: "/insights/blogs",
+    items: [],
+  },
+  {
+    title: "White Paper",
+    href: "/insights/white-paper",
+    items: [],
+  },
+  {
+    title: "News Letter",
+    href: "/insights/newsletter",
+    items: [],
+  },
+];
+
 export const SERVICES: ServiceItem[] = [
   {
     num: "01",
