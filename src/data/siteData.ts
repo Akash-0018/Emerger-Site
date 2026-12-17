@@ -274,8 +274,8 @@ export const PARTNERS = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     quote:
-      "Emergere built a seamless ingestion pipeline that cut our data availability time from days to hours and it's been a game-changer for decision-making.",
-    role: "Senior Director-",
+      "Emergere built a seamless ingestion pipeline that cut our data availability time from days to hours and it’s been a game-changer for decision-making.",
+    role: "Senior Director",
     department: "Enterprise Data & Analytics",
     company: "US based Supply Chain industry",
     icon: "supply",
@@ -283,8 +283,8 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     quote:
-      "Their proof-of-concept models not only validated our ideas quickly but also uncovered opportunities we hadn't even considered.",
-    role: "Senior Vice President-",
+      "Their proof-of-concept models not only validated our ideas quickly but also uncovered opportunities we hadn’t even considered.",
+    role: "SVP",
     department: "Data Science & Engineering",
     company: "A Fortune 500 company",
     icon: "enterprise",
@@ -292,11 +292,38 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     quote:
-      "With Emergere's data quality framework, our analytics went from 'good enough' to consistently reliable which turned out be a huge win for the business.",
-    role: "Chief Technology Officer",
+      "With Emergere’s data quality framework, our analytics went from ‘good enough’ to consistently reliable which turned out be a huge win for the business.",
+    role: "CTO",
     department: "",
     company: "US Healthcare Company",
     icon: "healthcare",
+    tilt: "right",
+  },
+  {
+    quote:
+      "From development to ongoing support, Emergere delivered a rock-solid application that runs flawlessly and scales with our needs.",
+    role: "Software engineering leader",
+    department: "",
+    company: "US Retail Enterprise",
+    icon: "enterprise",
+    tilt: "left",
+  },
+  {
+    quote:
+      "Our data insights being instant and actionable now, Emergere's solution has transformed how we monitor and optimize our logistics operations for our entire supply chain.",
+    role: "CIO",
+    department: "",
+    company: "US Logistics Industry",
+    icon: "supply",
+    tilt: "center",
+  },
+  {
+    quote:
+      "Every specialist you placed was a true force-multiplier, lifting our capabilities from day one and helping us achieve milestones ahead of schedule",
+    role: "People Strategist",
+    department: "",
+    company: "US based Fintech",
+    icon: "enterprise",
     tilt: "right",
   },
 ];

@@ -119,6 +119,63 @@
   color: $color-sky;
 }
 
+.hasSubMenu {
+  position: relative;
+
+  &:hover .subMenuPopup,
+  &:focus-within .subMenuPopup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+.subMenuPopup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: $z-overlay;
+  min-width: 13.5rem;
+  margin-top: 0.35rem;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(217, 228, 251, 0.95);
+  background-color: #ffffff;
+  padding: 0.65rem 0.45rem;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s $ease-executive,
+    visibility 0.2s ease;
+
+  @include respond-min($bp-md) {
+    top: -0.5rem;
+    left: 78%;
+    margin-top: 0;
+  }
+}
+
+.subMenuLink {
+  display: block;
+  border-radius: $radius-sm;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: $color-ink;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover {
+    background-color: #eef4ff;
+    color: $color-blue;
+  }
+}
+
 .officeGrid {
   margin-top: 3rem;
   display: grid;

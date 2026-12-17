@@ -2,19 +2,87 @@
 
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Play } from "lucide-react";
-import { FOOTER_INDUSTRIES, FOOTER_OFFICES } from "@/data/siteData";
+import {
+  FOOTER_INDUSTRIES,
+  FOOTER_OFFICES,
+  SERVICES_MEGA_MENU,
+} from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 import { SITE_META } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Footer.module.scss";
 
-const FOOTER_SERVICES = [
-  { label: "Data Engineering", href: "/services/data-foundations" },
-  { label: "Advanced Analytics", href: "/services/decision-intelligence" },
-  { label: "Application Engineering", href: "/services/application-engineering" },
+interface FooterSubLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface FooterLinkEntry {
+  label: string;
+  href: string;
+  external?: boolean;
+  subItems?: FooterSubLink[];
+}
+
+function getServiceSubItems(
+  categoryTitle: string,
+  external = false
+): FooterSubLink[] {
+  const cat = SERVICES_MEGA_MENU.find((c) => c.title === categoryTitle);
+  if (!cat) return [];
+  return cat.items
+    .filter((item): item is { title: string; href: string } => Boolean(item.href))
+    .map((item) => ({
+      label: item.title,
+      href: item.href,
+      external,
+    }));
+}
+
+const FOOTER_NAVIGATION: FooterLinkEntry[] = [
+  { label: "Home", href: ROUTES.HOME },
+  { label: "About Us", href: ROUTES.COMPANY },
+  {
+    label: "Insights",
+    href: ROUTES.PARTNERS,
+    subItems: [
+      { label: "Partner Ecosystem", href: ROUTES.PARTNERS },
+      { label: "Testimonials", href: ROUTES.TESTIMONIALS },
+      { label: "Global Presence", href: ROUTES.PRESENCE },
+    ],
+  },
+  { label: "Careers", href: ROUTES.CAREERS },
+  { label: "Contact Us", href: ROUTES.CONTACT },
+];
+
+const FOOTER_SERVICES: FooterLinkEntry[] = [
+  {
+    label: "Data Engineering",
+    href: "/services/data-foundations",
+    subItems: getServiceSubItems("Data & Intelligence Engineering"),
+  },
+  {
+    label: "Advanced Analytics",
+    href: "/services/decision-intelligence",
+    subItems: getServiceSubItems("Advanced Analytics"),
+  },
+  {
+    label: "Application Engineering",
+    href: "/services/application-engineering",
+  },
   { label: "ERP Services", href: "/services/erp-services" },
-  { label: "Cloud & Managed Services", href: "/services/cloud-platform-services" },
-  { label: "AI Assurance", href: "https://www.fusefy.ai/", external: true },
+  {
+    label: "Cloud & Managed Services",
+    href: "/services/cloud-platform-services",
+    subItems: getServiceSubItems("Cloud & Managed Services"),
+  },
+  {
+    label: "AI Assurance",
+    href: "https://www.fusefy.ai/",
+    external: true,
+    subItems: getServiceSubItems("AI Assurance", true),
+  },
   { label: "Talent Augmentation", href: "/services/technology-staffing" },
 ];
 
@@ -49,6 +117,53 @@ function FlagBadge({ code }: { code: string }) {
       <rect y="16" width="36" height="8" fill="#138808" />
       <circle cx="18" cy="12" r="2.8" stroke="#000080" strokeWidth="1" fill="none" />
     </svg>
+  );
+}
+
+interface FooterLinkColumnProps {
+  title: string;
+  items: FooterLinkEntry[];
+}
+
+function FooterLinkColumn({ title, items }: FooterLinkColumnProps) {
+  return (
+    <div>
+      <div className={styles.colBar} />
+      <h3 className={styles.colTitle}>{title}</h3>
+      <ul className={styles.colList}>
+        {items.map((item) => (
+          <li
+            key={item.label}
+            className={item.subItems ? styles.hasSubMenu : undefined}
+          >
+            <Link
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              className={styles.colLink}
+            >
+              <Play className={styles.colBullet} />
+              {item.label}
+            </Link>
+            {item.subItems && item.subItems.length > 0 && (
+              <div className={styles.subMenuPopup}>
+                {item.subItems.map((sub) => (
+                  <Link
+                    key={sub.label}
+                    href={sub.href}
+                    target={sub.external ? "_blank" : undefined}
+                    rel={sub.external ? "noopener noreferrer" : undefined}
+                    className={styles.subMenuLink}
+                  >
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -87,61 +202,9 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             </Link>
           </div>
 
-          <div>
-            <div className={styles.colBar} />
-            <h3 className={styles.colTitle}>Navigation</h3>
-            <ul className={styles.colList}>
-              {[
-                { label: "Home", href: ROUTES.HOME },
-                { label: "About Us", href: ROUTES.COMPANY },
-                { label: "Insights", href: ROUTES.PARTNERS },
-                { label: "Careers", href: ROUTES.CAREERS },
-                { label: "Contact Us", href: ROUTES.CONTACT },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className={styles.colLink}>
-                    <Play className={styles.colBullet} />
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <div className={styles.colBar} />
-            <h3 className={styles.colTitle}>Services</h3>
-            <ul className={styles.colList}>
-              {FOOTER_SERVICES.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    className={styles.colLink}
-                  >
-                    <Play className={styles.colBullet} />
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <div className={styles.colBar} />
-            <h3 className={styles.colTitle}>Industries</h3>
-            <ul className={styles.colList}>
-              {FOOTER_INDUSTRIES.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={styles.colLink}>
-                    <Play className={styles.colBullet} />
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <FooterLinkColumn title="Navigation" items={FOOTER_NAVIGATION} />
+          <FooterLinkColumn title="Services" items={FOOTER_SERVICES} />
+          <FooterLinkColumn title="Industries" items={FOOTER_INDUSTRIES} />
         </div>
 
         <div ref={officeRef} className={styles.officeGrid}>
