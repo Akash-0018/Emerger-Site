@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { AppLayout } from "@/app/AppLayout";
 import { HeroSection } from "@/components/home/HeroSection";
+import { ClientLogosStrip } from "@/components/home/ClientLogosStrip";
 import { StatsBento } from "@/components/home/StatsBento";
 import { ServicesBento } from "@/components/home/ServicesBento";
-import { PresenceMap } from "@/components/home/PresenceMap";
-import { GptwArcGallery } from "@/components/home/GptwArcGallery";
+import { ClientImpactSection } from "@/components/home/ClientImpactSection";
 import { PartnerEcosystem } from "@/components/home/PartnerEcosystem";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { GptwArcGallery } from "@/components/home/GptwArcGallery";
+import { PresenceMap } from "@/components/home/PresenceMap";
 import { BottomCtaBanner } from "@/components/common/BottomCtaBanner";
 import { Footer } from "@/components/layout/Footer";
 import { ContactModal } from "@/components/common/ContactModal";
@@ -43,15 +44,16 @@ export function HomeClient() {
       <div className={styles.homeRoot}>
         <div ref={stickyStackRef} className={styles.stickyHeroStack}>
           <HeroSection onOpenContact={() => setContactOpen(true)} />
+          <ClientLogosStrip />
           <StatsBento />
         </div>
         <div className={styles.stickySpacer} aria-hidden="true" />
         <div className={styles.scrollingSheet}>
           <ServicesBento onOpenContact={() => setContactOpen(true)} />
-          <PresenceMap onOpenContact={() => setContactOpen(true)} />
-          <GptwArcGallery />
+          <ClientImpactSection />
           <PartnerEcosystem />
-          <TestimonialsSection />
+          <GptwArcGallery />
+          <PresenceMap onOpenContact={() => setContactOpen(true)} />
           <BottomCtaBanner onOpenContact={() => setContactOpen(true)} />
           <Footer onOpenContact={() => setContactOpen(true)} />
         </div>
