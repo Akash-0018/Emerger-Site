@@ -1,25 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  X,
-} from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AppLayout } from "@/app/AppLayout";
 import { ContactModal } from "@/components/common/ContactModal";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import {
-  type InsightCategoryData,
-  type InsightEntry,
-} from "@/data/insightsData";
 import { useReveal } from "@/hooks/useReveal";
+import { ROUTES } from "@/lib/routes";
+import type { InsightCategoryData, InsightSummary } from "@/types/insight";
+import {
+  formatInsightDate,
+  formatReadTime,
+} from "@/utils/insightUtils";
 import styles from "./InsightDetailClient.module.scss";
 
 interface InsightDetailClientProps {
   insight: InsightCategoryData;
+  entries: InsightSummary[];
 }
 
 interface HeroOrbitIconItem {
@@ -119,12 +118,14 @@ function getPaginationItems(
 }
 
 interface InsightArticleRowProps {
-  entry: InsightEntry;
-  onReadMore: (entry: InsightEntry) => void;
+  entry: InsightSummary;
 }
 
-function InsightArticleRow({ entry, onReadMore }: InsightArticleRowProps) {
+function InsightArticleRow({ entry }: InsightArticleRowProps) {
   const { ref, visible } = useReveal<HTMLElement>(0.1);
+  const href = ROUTES.INSIGHT_ARTICLE(entry.categorySlug, entry.slug);
+  const date = formatInsightDate(entry.publishedAt);
+  const readTime = formatReadTime(entry.readTimeMinutes);
 
   return (
     <article
@@ -134,48 +135,57 @@ function InsightArticleRow({ entry, onReadMore }: InsightArticleRowProps) {
       }`}
     >
       <div className={styles.articleThumbWrap}>
-        <img
-          src={entry.image}
-          alt={entry.title}
-          className={styles.articleThumbImg}
-        />
+        {entry.image && (
+          <img
+            src={`${entry.image.url}?w=720&auto=format`}
+            alt={entry.image.alt}
+            loading="lazy"
+            className={styles.articleThumbImg}
+          />
+        )}
       </div>
 
       <div className={styles.articleBody}>
-        <h2 className={styles.articleTitle}>{entry.title}</h2>
-        {(entry.date || entry.readTime) && (
-          <div className={styles.articleMetaRow}>
-            {entry.authorAvatar && (
-              <img
-                src={entry.authorAvatar}
-                alt=""
-                aria-hidden="true"
-                className={styles.articleAuthorAvatar}
-              />
-            )}
-            <p className={styles.articleMeta}>
-              {entry.date}
-              {entry.date && entry.readTime ? "\u00A0\u00A0|\u00A0\u00A0" : ""}
-              {entry.readTime}
-            </p>
-          </div>
+        <h2 className={styles.articleTitle}>
+          <Link href={href} className={styles.articleTitleLink}>
+            {entry.title}
+          </Link>
+        </h2>
+        <div className={styles.articleMetaRow}>
+          {entry.author?.imageUrl && (
+            <img
+              src={`${entry.author.imageUrl}?w=64&h=64&fit=crop&auto=format`}
+              alt=""
+              aria-hidden="true"
+              className={styles.articleAuthorAvatar}
+            />
+          )}
+          <p className={styles.articleMeta}>
+            {date}
+            {date ? "\u00A0\u00A0|\u00A0\u00A0" : ""}
+            {readTime}
+          </p>
+        </div>
+        {entry.summary && (
+          <p className={styles.articleSummary}>{entry.summary}</p>
         )}
-        <p className={styles.articleSummary}>{entry.summary}</p>
-        <button
-          type="button"
-          onClick={() => onReadMore(entry)}
+        <Link
+          href={href}
           className={styles.readMoreBtn}
+          aria-label={`Read more: ${entry.title}`}
         >
           Read More
-        </button>
+        </Link>
       </div>
     </article>
   );
 }
 
-export function InsightDetailClient({ insight }: InsightDetailClientProps) {
+export function InsightDetailClient({
+  insight,
+  entries,
+}: InsightDetailClientProps) {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
-  const [selectedEntry, setSelectedEntry] = useState<InsightEntry | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05);
   const heroBannerRef = useRef<HTMLDivElement>(null);
@@ -186,9 +196,9 @@ export function InsightDetailClient({ insight }: InsightDetailClientProps) {
 
   const totalPages = Math.max(
     1,
-    Math.ceil(insight.entries.length / ITEMS_PER_PAGE)
+    Math.ceil(entries.length / ITEMS_PER_PAGE)
   );
-  const visibleEntries = insight.entries.slice(
+  const visibleEntries = entries.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
@@ -206,15 +216,6 @@ export function InsightDetailClient({ insight }: InsightDetailClientProps) {
   useEffect(() => {
     setCurrentPage(1);
   }, [insight.slug]);
-
-  useEffect(() => {
-    if (!selectedEntry) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedEntry(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedEntry]);
 
   useEffect(() => {
     const card = heroBannerRef.current;
@@ -719,12 +720,14 @@ export function InsightDetailClient({ insight }: InsightDetailClientProps) {
           <div className={styles.articlesContainer}>
             <div className={styles.articlesList}>
               {visibleEntries.map((entry) => (
-                <InsightArticleRow
-                  key={entry.id}
-                  entry={entry}
-                  onReadMore={setSelectedEntry}
-                />
+                <InsightArticleRow key={entry.id} entry={entry} />
               ))}
+              {entries.length === 0 && (
+                <p className={styles.emptyState}>
+                  New {insight.badge.toLowerCase()} content is on its way.
+                  Please check back soon.
+                </p>
+              )}
             </div>
 
             <nav
@@ -776,66 +779,6 @@ export function InsightDetailClient({ insight }: InsightDetailClientProps) {
             </nav>
           </div>
         </section>
-
-        {selectedEntry && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="insight-modal-title"
-            onClick={() => setSelectedEntry(null)}
-            className={styles.modalBackdrop}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className={styles.modalCard}
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedEntry(null)}
-                aria-label="Close modal"
-                className={styles.modalClose}
-              >
-                <X size={16} />
-              </button>
-
-              <span className={styles.modalTag}>{selectedEntry.tag}</span>
-              <h3 id="insight-modal-title" className={styles.modalTitle}>
-                {selectedEntry.title}
-              </h3>
-              <p className={styles.modalMeta}>
-                {selectedEntry.date} · {selectedEntry.readTime}
-              </p>
-              <p className={styles.modalSummary}>{selectedEntry.summary}</p>
-
-              <h4 className={styles.modalSubheading}>Key Highlights</h4>
-              <ul className={styles.modalList}>
-                {selectedEntry.highlights.map((item) => (
-                  <li key={item} className={styles.modalListItem}>
-                    <CheckCircle2
-                      size={15}
-                      className={styles.modalCheck}
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className={styles.modalFooter}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedEntry(null);
-                    openContact();
-                  }}
-                  className={styles.readMoreBtn}
-                >
-                  Talk to our team
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
 
         <Footer onOpenContact={openContact} />
         <ContactModal
