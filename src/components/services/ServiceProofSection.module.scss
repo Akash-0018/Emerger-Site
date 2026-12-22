@@ -1,0 +1,353 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  @include container($container-wide);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.surface {
+  border-radius: $radius-2xl;
+  background: linear-gradient(
+    180deg,
+    #f6faff 0%,
+    #eaf3ff 55%,
+    #f8fbff 100%
+  );
+  padding: 2rem 1.5rem 2.75rem;
+
+  @include respond-min($bp-md) {
+    padding: 2.5rem 2.75rem 3.5rem;
+  }
+
+  @include respond-min($bp-lg) {
+    padding: 2.75rem 3.5rem 3.75rem;
+  }
+}
+
+.inner {
+  width: 100%;
+}
+
+.controlsRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.navBtn {
+  @include flex-center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: $radius-pill;
+  border: 1px solid rgba(20, 81, 245, 0.2);
+  background-color: #ffffff;
+  color: $color-blue;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-blue;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 0.72fr 1.88fr;
+    gap: 2.5rem;
+  }
+}
+
+.headingCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  @include reveal-base;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.eyebrowBar {
+  display: inline-block;
+  width: 3px;
+  height: 1rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heading {
+  margin: 0.9rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.15rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+.cardsGridSingle {
+  display: flex;
+  justify-content: center;
+
+  .card {
+    width: 100%;
+    max-width: 28rem;
+  }
+}
+
+.carouselViewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.5rem 0 1.25rem;
+  margin: -0.5rem 0 -1.25rem;
+  @include reveal-base;
+}
+
+.carouselRail {
+  --proof-index: 0;
+  --proof-gap: 1.5rem;
+  display: flex;
+  gap: var(--proof-gap);
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--proof-index) * -1 * (50% + var(--proof-gap) / 2)),
+    0,
+    0
+  );
+  transition: transform 0.6s $ease-executive;
+
+  @include respond-max($bp-md) {
+    --proof-gap: 1rem;
+    transform: translate3d(
+      calc(var(--proof-index) * -1 * (100% + var(--proof-gap))),
+      0,
+      0
+    );
+  }
+}
+
+.cardSlide {
+  flex: 0 0 100%;
+
+  @include respond-min($bp-md) {
+    flex: 0 0 calc((100% - var(--proof-gap)) / 2);
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  box-shadow: 0 16px 38px -22px rgba(5, 12, 43, 0.28);
+  transition: transform 0.5s $ease-executive,
+    opacity 0.5s $ease-executive,
+    box-shadow 0.35s $ease-executive,
+    background-color 0.45s ease,
+    color 0.35s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 48px -20px rgba(20, 81, 245, 0.32);
+
+    .ctaArrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.cardInView {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cardOutOfView {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: #ffffff;
+  padding: 1.15rem 1.35rem;
+  min-height: 3.75rem;
+  border-bottom: 1px solid rgba(217, 228, 251, 0.75);
+}
+
+.partnerLogo {
+  height: 1.35rem;
+  width: auto;
+  max-width: 7.5rem;
+  object-fit: contain;
+}
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: $radius-pill;
+  background-color: #eef4ff;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: $color-blue;
+}
+
+.headerLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: $color-ink;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cardBody {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 1.75rem;
+  min-height: 13.5rem;
+  background-color: #ffffff;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, #062580 0%, #041552 60%, #020b30 100%);
+    opacity: 0;
+    transition: opacity 0.65s $ease-executive;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.typeLabel {
+  position: relative;
+  z-index: 1;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.6s $ease-executive;
+}
+
+.cardTitle {
+  position: relative;
+  z-index: 1;
+  margin: 0.75rem 0 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.42;
+  transition: color 0.6s $ease-executive;
+}
+
+.ctaRow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: color 0.6s $ease-executive;
+}
+
+.ctaArrow {
+  transition: transform 0.25s $ease-executive;
+}
+
+/* Featured dark-blue card */
+.cardFeatured {
+  color: #ffffff;
+
+  .cardBody::before {
+    opacity: 1;
+  }
+
+  .typeLabel {
+    color: #60a5fa;
+  }
+
+  .cardTitle {
+    color: #ffffff;
+  }
+
+  .ctaRow {
+    color: #60a5fa;
+  }
+}
+
+/* Secondary light white card */
+.cardLight {
+  color: $color-ink;
+
+  .cardBody::before {
+    opacity: 0;
+  }
+
+  .typeLabel {
+    color: $color-blue;
+  }
+
+  .cardTitle {
+    color: $color-ink;
+  }
+
+  .ctaRow {
+    color: $color-blue;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carouselRail {
+    transition: none;
+  }
+}
