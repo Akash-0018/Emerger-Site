@@ -19,28 +19,36 @@
 }
 
 .viewport {
+  position: relative;
   margin: 0 auto;
   max-width: $container-max;
   overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
+  padding: 0.75rem 0;
   @include reveal-base;
 
   &:hover .track {
     animation-play-state: paused;
   }
+}
+
+.edgeFade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 100%;
+  width: clamp(4.5rem, 16vw, 15rem);
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.edgeFadeLeft {
+  left: 0;
+}
+
+.edgeFadeRight {
+  right: 0;
+  transform: scaleX(-1);
 }
 
 .hidden {
@@ -55,6 +63,7 @@
 
 .track {
   display: flex;
+  align-items: center;
   width: max-content;
   will-change: transform;
   animation: client-logos-marquee 26s linear infinite;
@@ -75,9 +84,9 @@
 .logoItem {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: center;
   flex-shrink: 0;
-  opacity: 0.86;
+  opacity: 0.9;
   transition: opacity 0.25s ease, transform 0.25s ease;
 
   &:hover {
@@ -86,78 +95,17 @@
   }
 }
 
-.textWrap {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
+.logoImg {
+  display: block;
+  height: 2.35rem;
+  width: auto;
+  max-width: 10.5rem;
+  object-fit: contain;
 
-.logoText {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: $color-ink;
-}
-
-.logoTagline {
-  margin-top: 0.2rem;
-  font-size: 0.56rem;
-  font-weight: 600;
-  color: $color-muted;
-  letter-spacing: 0.01em;
-}
-
-.spinsci .logoText {
-  font-weight: 700;
-  color: #475569;
-  letter-spacing: -0.01em;
-}
-
-.harrington .logoText {
-  font-size: 1rem;
-  letter-spacing: 0.06em;
-  color: #1e3a8a;
-  border-bottom: 2px solid #2563eb;
-  padding-bottom: 0.15rem;
-}
-
-.kiddeMark {
-  @include flex-center;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 3px;
-  background-color: #dc2626;
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 900;
-}
-
-.kidde .logoText {
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  color: #1f2937;
-}
-
-.crestMark {
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: $radius-pill;
-  border: 3.5px solid #1e3a8a;
-  border-right-color: transparent;
-  transform: rotate(-35deg);
-}
-
-.bluecrest .logoText {
-  font-size: 0.98rem;
-  letter-spacing: 0.08em;
-  color: #0f2b5b;
-}
-
-.servicelogic .logoText {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #475569;
-  letter-spacing: -0.01em;
+  @include respond-min($bp-md) {
+    height: 2.75rem;
+    max-width: 11.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

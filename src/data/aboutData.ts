@@ -95,12 +95,12 @@ export const RECOGNITIONS: RecognitionsContent = {
   },
   secondary: [
     {
-      pill: "Entrepreneur",
+      pill: "Entrepreneur • 2023",
       title: "Emerging Entrepreneur\nof the Year – American Tech Entrepreneur Association",
       image: "/media/about-award-atea.png",
     },
     {
-      pill: "Alumni",
+      pill: "Alumni • 2026",
       title: "Outstanding Alumni\nof Park College of Engineering & Technology",
       image: "/media/about-award-pcet.png",
     },

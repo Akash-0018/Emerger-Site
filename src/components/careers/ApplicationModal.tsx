@@ -1,23 +1,33 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { submitContactInquiry } from "@/services/contact.service";
+import { CheckCircle2, FileText, Trash2, UploadCloud } from "lucide-react";
+import { API_ROUTES } from "@/lib/routes";
 import { getErrorMessage } from "@/utils/errorUtils";
 import styles from "./ApplicationModal.module.scss";
 
+const MAX_RESUME_BYTES = 10 * 1024 * 1024; // 10 MB
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]);
+const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
+
 interface ApplicationModalProps {
   roleTitle: string | null;
+  jobId?: number | string;
   onClose: () => void;
 }
 
 export function ApplicationModal({
   roleTitle,
+  jobId = "940",
   onClose,
 }: ApplicationModalProps) {
   const [fullName, setFullName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
-  const [resumeLink, setResumeLink] = useState<string>("");
+  const [resume, setResume] = useState<File | null>(null);
   const [message, setMessage] = useState<string>("");
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [done, setDone] = useState<boolean>(false);
@@ -28,7 +38,7 @@ export function ApplicationModal({
     setError("");
     setFullName("");
     setEmail("");
-    setResumeLink("");
+    setResume(null);
     setMessage("");
     onClose();
   };
@@ -37,30 +47,73 @@ export function ApplicationModal({
     if (!roleTitle) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        resetAndClose();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [roleTitle, onClose]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roleTitle]);
 
   if (!roleTitle) return null;
 
+  const handleFileChange = (file: File | null) => {
+    setError("");
+    if (!file) {
+      setResume(null);
+      return;
+    }
+    const validType =
+      ALLOWED_MIME_TYPES.has(file.type) || ALLOWED_EXTENSIONS.test(file.name);
+    if (!validType) {
+      setError("Only PDF, DOC, or DOCX files are allowed.");
+      return;
+    }
+    if (file.size > MAX_RESUME_BYTES) {
+      setError("Resume file must be 10 MB or smaller.");
+      return;
+    }
+    setResume(file);
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitting(true);
     setError("");
-    try {
-      const details = message.trim()
-        ? `Resume / LinkedIn: ${resumeLink.trim()}\n\n${message.trim()}`
-        : `Resume / LinkedIn: ${resumeLink.trim()}`;
 
-      await submitContactInquiry({
-        name: fullName.trim(),
-        email: email.trim(),
-        service: `Careers - ${roleTitle}`,
-        message: details,
+    if (!fullName.trim() || !email.trim()) {
+      setError("Please enter your full name and email address.");
+      return;
+    }
+
+    if (!resume) {
+      setError("Please upload your resume (PDF, DOC, or DOCX).");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const formData = new FormData();
+      formData.append("candidateName", fullName.trim());
+      formData.append("candidateEmail", email.trim());
+      formData.append("jobTitle", roleTitle);
+      formData.append("jobId", String(jobId));
+      formData.append("aboutCandidate", message.trim());
+      formData.append("resume", resume, resume.name);
+
+      const res = await fetch(API_ROUTES.CAREERS_APPLY, {
+        method: "POST",
+        body: formData,
       });
+
+      const data = (await res.json().catch(() => null)) as {
+        error?: string;
+        message?: string;
+      } | null;
+
+      if (!res.ok) {
+        throw new Error(data?.error || "Upload failed. Please try again.");
+      }
+
       setDone(true);
     } catch (err) {
       setError(getErrorMessage(err));
@@ -85,7 +138,7 @@ export function ApplicationModal({
               Application Submitted
             </h3>
             <p className={styles.successText}>
-              Thank you for applying. Our talent team will review your profile
+              Thank you for applying. Our talent team will review your resume
               and get back to you shortly.
             </p>
             <button
@@ -102,7 +155,7 @@ export function ApplicationModal({
               Apply for {roleTitle}
             </h3>
             <p className={styles.subtitle}>
-              Share your details and our talent team will get back to you.
+              Upload your resume and our talent team will get back to you.
             </p>
 
             <form onSubmit={handleSubmit} className={styles.form}>
@@ -116,6 +169,7 @@ export function ApplicationModal({
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Your full name"
                   className={styles.input}
                 />
               </div>
@@ -130,39 +184,66 @@ export function ApplicationModal({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
                   className={styles.input}
                 />
               </div>
 
               <div className={styles.field}>
-                <label htmlFor="app-resume-link" className={styles.label}>
-                  Resume / LinkedIn link
+                <label htmlFor="app-resume" className={styles.label}>
+                  Upload Resume (PDF, DOC, DOCX · max 10 MB)
                 </label>
-                <input
-                  id="app-resume-link"
-                  required
-                  type="url"
-                  value={resumeLink}
-                  onChange={(e) => setResumeLink(e.target.value)}
-                  placeholder="https://"
-                  className={styles.input}
-                />
+                <div className={styles.dropzone}>
+                  {!resume ? (
+                    <>
+                      <input
+                        id="app-resume"
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        onChange={(e) =>
+                          handleFileChange(e.target.files?.[0] ?? null)
+                        }
+                        className={styles.fileInput}
+                        aria-label="Upload your resume"
+                      />
+                      <UploadCloud size={22} className={styles.uploadIcon} />
+                      <span className={styles.uploadText}>
+                        Choose file or{" "}
+                        <strong>drag &amp; drop it here</strong>
+                      </span>
+                    </>
+                  ) : (
+                    <div className={styles.fileSelected}>
+                      <FileText size={18} className={styles.fileIcon} />
+                      <span className={styles.fileName}>{resume.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => setResume(null)}
+                        aria-label="Remove resume"
+                        className={styles.removeFileBtn}
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className={styles.field}>
                 <label htmlFor="app-message" className={styles.label}>
-                  Message (optional)
+                  Short note (optional)
                 </label>
                 <textarea
                   id="app-message"
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Anything else you’d like us to know..."
                   className={styles.textarea}
                 />
               </div>
 
-              {error && <p className={styles.errorMsg}>{error}</p>}
+              {error && <p className={styles.errorText}>{error}</p>}
 
               <div className={styles.actions}>
                 <button
@@ -177,7 +258,7 @@ export function ApplicationModal({
                   disabled={submitting}
                   className={styles.submitBtn}
                 >
-                  {submitting ? "Submitting..." : "Submit application"}
+                  {submitting ? "Uploading..." : "Submit Application"}
                 </button>
               </div>
             </form>

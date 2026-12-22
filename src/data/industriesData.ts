@@ -1,72 +1,71 @@
 import type { IndustryDetailData } from "@/types/industry";
 
 export const INDUSTRY_DETAILS: Record<string, IndustryDetailData> = {
-  "supply-chain": {
-    slug: "supply-chain",
-    badge: "Supply Chain",
-    titlePrefix: "Intelligence across every link of the",
-    titleHighlight: "supply chain.",
+  manufacturing: {
+    slug: "manufacturing",
+    badge: "Manufacturing",
+    titlePrefix: "Intelligence from supplier to",
+    titleHighlight: "shop floor.",
     description:
-      "Supply chain leaders face increasing pressure from geopolitical volatility, shifting trade policies and operational uncertainty, with persistent gaps in disruption readiness and end-to-end supplier visibility. Fragmented ERP systems, inconsistent product master data, disconnected supplier records and delayed demand signals continue to undermine data integrity and decision-making. Deploying AI without addressing these foundational gaps limits its potential and business value.",
-    heroImage: "/media/industry-supply-chain.png",
-    heroImageAlt: "Connected global supply chain logistics and analytics",
+      "Manufacturers face supply volatility, shifting trade policies and hidden production losses, made worse by fragmented ERP, plant and supplier data. Without a trusted data foundation, AI delivers limited value.",
+    heroImage: "/media/industry-manufacturing.png",
+    heroImageAlt: "Smart manufacturing robotics and quality analytics",
     capabilitiesEyebrow: "Our Capabilities",
     capabilitiesTitlePrefix: "How We Help",
-    capabilitiesTitleHighlight: "Supply Chain Organizations",
+    capabilitiesTitleHighlight: "Manufacturing Organizations",
     capabilities: [
       {
         num: "01",
-        title: "Unified Supply Chain Data & Modernization",
+        title: "Unified Data & Modernization",
         description:
-          "We unify ERP, procurement, warehouse, inventory and logistics data through modern cloud and lakehouse platforms, delivering trusted KPIs, end-to-end visibility, consistent reporting and AI-ready data.",
+          "We connect ERP, MES, SCADA, warehouse and logistics data with legacy systems on modern, governed platforms for end-to-end visibility and AI-ready reporting.",
       },
       {
         num: "02",
-        title: "Product, Demand & Logistics Intelligence",
+        title: "Product, Demand & Procurement Intelligence",
         description:
-          "We leverage AI and predictive analytics to standardize product data, forecast demand, optimize inventory, improve transportation planning and route efficiency, and reduce fulfillment delays.",
+          "We standardize product and material records, forecast demand, optimize inventory and routes, and analyze spend, suppliers and contracts to protect margins.",
       },
       {
         num: "03",
-        title: "Procurement, Vendor & Cost Intelligence",
+        title: "Smart Factory Operations & Quality",
         description:
-          "We enable spend analytics, supplier insights, freight cost analysis and automated contract validation to improve procurement decisions, optimize logistics costs, strengthen vendor governance and protect margins.",
+          "We use predictive maintenance and computer vision to reduce downtime, defects and scrap, with batch traceability for faster root-cause analysis and recalls.",
       },
       {
         num: "04",
-        title: "AI-Powered Decision Support & Transformation",
+        title: "Responsible AI & Decision Support",
         description:
-          "We combine generative AI, advanced analytics and intelligent automation to anticipate supply chain disruptions, optimize warehouse and logistics operations, accelerate ERP transitions and enable faster, data-driven decisions.",
+          "We apply AI and automation to anticipate disruptions and speed decisions, with human review, decision logging and ongoing platform support.",
       },
     ],
     diagram: {
       cardImages: {
-        top: "/media/supply-chain-operations.svg",
-        middle: "/media/supply-chain-integrations.svg",
-        bottom: "/media/supply-chain-insights.svg",
+        top: "/media/manufacturing-production.svg",
+        middle: "/media/manufacturing-systems.svg",
+        bottom: "/media/manufacturing-quality.svg",
       },
       topCard: {
-        title: "Operations",
-        items: ["Inventory Visibility", "Logistics Tracking", "Warehouse Efficiency"],
+        title: "Production",
+        items: ["Throughput Tracking", "Yield Monitoring", "Downtime Alerts"],
       },
       middleCard: {
-        title: "Integrations",
+        title: "Systems",
         moreLabel: "+ more",
       },
       bottomCard: {
-        title: "Insights",
+        title: "Quality",
         checks: [
-          "Demand Forecast",
-          "Cost Optimization",
-          "Service Level Improvement",
+          "Defect Detection",
+          "Predictive Maintenance",
+          "Scrap Reduction",
         ],
       },
     },
     ctaEyebrow: "Empowering Every Industry",
-    ctaTitlePrefix: "Ready to make your supply\nchain smarter &",
-    ctaTitleHighlight: "more",
-    ctaTitleSuffix: "visible?",
-    ctaButtonLabel: "Talk to our supply chain analytics team",
+    ctaTitlePrefix: "Unlock smarter, more visible\n",
+    ctaTitleHighlight: "manufacturing operations.",
+    ctaButtonLabel: "Talk to our manufacturing analytics team",
   },
   retail: {
     slug: "retail",
@@ -369,90 +368,6 @@ export const INDUSTRY_DETAILS: Record<string, IndustryDetailData> = {
     ctaTitlePrefix: "Ready to connect intelligence \nwith",
     ctaTitleHighlight: "customer",
     ctaTitleSuffix: "value?",
-    ctaButtonLabel: "Request a data diagnostic",
-  },
-  manufacturing: {
-    slug: "manufacturing",
-    badge: "Manufacturing",
-    titlePrefix: "Build Smarter.",
-    titleHighlight: "Manufacture Better.",
-    description:
-      "Disconnected plant, equipment and production data often conceal costly inefficiencies, downtime and quality issues. By connecting ERP, MES and sensor data, manufacturers gain clearer operational visibility, protect margins and build the trusted data foundation needed to power smarter, more efficient, AI-ready factories.",
-    heroImage: "/media/industry-manufacturing.png",
-    heroImageAlt: "Smart manufacturing robotics and quality analytics",
-    capabilitiesEyebrow: "Our Capabilities",
-    capabilitiesTitlePrefix: "How We Enable",
-    capabilitiesTitleHighlight: "Smarter Manufacturing",
-    capabilities: [
-      {
-        num: "01",
-        title: "Connected, Governed Plant Data",
-        description:
-          "We unify data from ERP, MES, SCADA, and historian systems into one governed foundation, with access controls and audit logging. Analytics scale across plants, lines, and business units from a single source of truth.",
-      },
-      {
-        num: "02",
-        title: "Trusted Product and Material Records",
-        description:
-          "We clean and standardise item, material, and bill-of-materials records across plants, removing duplicates and publishing one trusted record with full lineage. The result is reliable costing, engineering change control, and compliance.",
-      },
-      {
-        num: "03",
-        title: "Predictive Maintenance and Operations Insight",
-        description:
-          "We integrate sensor, equipment, and production data to flag failures before they happen and track throughput, yield, and downtime. Rolling out to another plant is a repeatable deployment, not a new build.",
-      },
-      {
-        num: "04",
-        title: "Quality Assurance with Computer Vision",
-        description:
-          "Automated defect detection and quality analytics catch issues earlier on the line, cut scrap and rework, and keep compliance evidence audit-ready.",
-      },
-      {
-        num: "05",
-        title: "Batch Traceability and Recall Readiness",
-        description:
-          "We link raw material lots, process parameters, and finished goods into one traceable genealogy, so root-cause analysis and recall scoping take hours instead of weeks.",
-      },
-      {
-        num: "06",
-        title: "AI You Can Defend on the Factory Floor",
-        description:
-          "AI applied only where it can be justified, with confidence scoring, human review of borderline cases, and full decision logging. Processing stays inside your own environment.",
-      },
-      {
-        num: "07",
-        title: "Legacy-to-Modern Platform Delivery",
-        description:
-          "We connect modern data platforms to the legacy ERPs and shop-floor systems you run and keep them dependable after launch, with phased delivery, quality controls, and ongoing stewardship.",
-      },
-    ],
-    diagram: {
-      cardImages: {
-        top: "/media/manufacturing-production.svg",
-        middle: "/media/manufacturing-systems.svg",
-        bottom: "/media/manufacturing-quality.svg",
-      },
-      topCard: {
-        title: "Production",
-        items: ["Throughput Tracking", "Yield Monitoring", "Downtime Alerts"],
-      },
-      middleCard: {
-        title: "Systems",
-        moreLabel: "+ more",
-      },
-      bottomCard: {
-        title: "Quality",
-        checks: [
-          "Defect Detection",
-          "Predictive Maintenance",
-          "Scrap Reduction",
-        ],
-      },
-    },
-    ctaEyebrow: "Empowering Every Industry",
-    ctaTitlePrefix: "Ready to uncover hidden \ncosts and",
-    ctaTitleHighlight: "downtime?",
     ctaButtonLabel: "Request a data diagnostic",
   },
 };

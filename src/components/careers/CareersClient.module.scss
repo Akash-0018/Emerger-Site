@@ -1057,3 +1057,217 @@
     animation: none !important;
   }
 }
+
+/* Inline Internship Application Card */
+.internshipCard {
+  border-radius: $radius-2xl;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 18px 42px -24px rgba(20, 81, 245, 0.16);
+
+  @include respond-min($bp-md) {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+.internHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  @include respond-min($bp-sm) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.internTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $color-ink;
+}
+
+.internSub {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: $color-muted;
+}
+
+.backToJobsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid $color-line;
+  border-radius: $radius-pill;
+  background-color: #f8fbff;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-ink;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: $color-blue;
+    color: $color-blue;
+  }
+}
+
+.internForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.internRowTwo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @include respond-min($bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.internField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.internLabel {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.internInput,
+.internTextarea {
+  width: 100%;
+  font-family: inherit;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: #f8fbff;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.875rem;
+  color: $color-ink;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:focus {
+    border-color: $color-blue;
+    background-color: #ffffff;
+  }
+}
+
+.internTextarea {
+  resize: vertical;
+}
+
+.internDropzone {
+  position: relative;
+  border: 1.5px dashed rgba(20, 81, 245, 0.42);
+  border-radius: 0.85rem;
+  background-color: #f6f9ff;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: $color-blue;
+    background-color: #eef4ff;
+  }
+}
+
+.internFileInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.internUploadIcon {
+  color: $color-blue;
+  flex-shrink: 0;
+}
+
+.internUploadText {
+  font-size: 0.8125rem;
+  color: $color-muted;
+
+  strong {
+    color: $color-blue;
+    font-weight: 700;
+  }
+}
+
+.internFileSelected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.internFileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-ink;
+  text-align: left;
+}
+
+.internRemoveBtn {
+  @include flex-center;
+  border: 0;
+  background: transparent;
+  color: #dc2626;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: $radius-sm;
+
+  &:hover {
+    background-color: rgba(220, 38, 38, 0.1);
+  }
+}
+
+.internError {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.internActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+.internSuccess {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 1.5rem 1rem;
+}
+
+.internSuccessIcon {
+  color: $color-green;
+}

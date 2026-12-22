@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Layers, Star, Users } from "lucide-react";
 import styles from "./StatsBento.module.scss";
 
-const AVATARS = [
-  { label: "A", cls: styles.av0 },
-  { label: "B", cls: styles.av1 },
-  { label: "C", cls: styles.av2 },
-  { label: "D", cls: styles.av3 },
-  { label: "+", cls: styles.av4 },
+const FLAG_AVATARS = [
+  { src: "/media/stat-flag-us.svg", alt: "United States" },
+  { src: "/media/stat-flag-in.svg", alt: "India" },
+  { src: "/media/stat-flag-ae.svg", alt: "United Arab Emirates" },
+  { src: "/media/stat-flag-ca.svg", alt: "Canada" },
 ];
 
 export function StatsBento() {
@@ -124,9 +123,13 @@ export function StatsBento() {
             </div>
             <div className={styles.lightLabel}>Clients worldwide</div>
             <div className={styles.avatars}>
-              {AVATARS.map((av) => (
-                <span key={av.label} className={`${styles.avatar} ${av.cls}`}>
-                  {av.label}
+              {FLAG_AVATARS.map((flag) => (
+                <span key={flag.alt} className={styles.avatar}>
+                  <img
+                    src={flag.src}
+                    alt={flag.alt}
+                    className={styles.avatarImg}
+                  />
                 </span>
               ))}
             </div>

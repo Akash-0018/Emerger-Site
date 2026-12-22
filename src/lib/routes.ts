@@ -17,4 +17,6 @@ export const ROUTES = {
 export const API_ROUTES = {
   HEALTH: "/api/health",
   CONTACT: "/api/contact",
+  JOBS: "/api/jobs",
+  CAREERS_APPLY: "/api/careers/apply",
 } as const;
