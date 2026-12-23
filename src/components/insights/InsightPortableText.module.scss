@@ -159,6 +159,10 @@
   }
 }
 
+.columnsTop {
+  align-items: start;
+}
+
 .column {
   min-width: 0;
   text-align: left; // don't inherit a centered parent column

@@ -123,8 +123,11 @@ function BodyColumns({ value }: PortableTextTypeComponentProps<InsightBodyColumn
     );
   }
   const countClass = COLUMN_COUNT_CLASS[Math.min(columns.length, 4)];
+  // A row of photos (e.g. new hires with name + role captions) lines up at the top, so the photos
+  // stay level even when one caption wraps to more lines.
+  const imagesOnly = columns.every((col) => col.content.every((b) => b._type === "image"));
   return (
-    <div className={`${styles.columns} ${countClass}`}>
+    <div className={`${styles.columns} ${countClass} ${imagesOnly ? styles.columnsTop : ""}`}>
       {columns.map((col) => {
         const classes = [
           styles.column,
