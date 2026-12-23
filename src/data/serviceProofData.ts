@@ -1,4 +1,76 @@
-import { INSIGHTS_DATA, type InsightSlug } from "@/data/insightsData";
+import { ROUTES } from "@/lib/routes";
+import type { InsightSlug } from "@/types/insight";
+
+/**
+ * Articles that service pages can cite as proof. Slugs match the posts in Sanity
+ * (migrated from WordPress), so each card links straight to the full article.
+ */
+interface ProofInsight {
+  slug: string;
+  title: string;
+  tag: string;
+}
+
+const PROOF_INSIGHTS: Record<string, ProofInsight> = {
+  "cs-healthcare-patient-assist": {
+    slug: "how-a-healthcare-technology-leader-built-patient-assist-analytics-across-45-isolated-hipaa-compliant-environments",
+    title:
+      "How a Healthcare Technology Leader Built Patient Assist Analytics Across 45 Isolated, HIPAA-Compliant Environments",
+    tag: "Healthcare",
+  },
+  "cs-databricks-multi-erp": {
+    slug: "unifying-a-federated-multi-erp-estate-with-a-databricks-native-lakehouse",
+    title:
+      "Unifying a Federated, Multi-ERP Estate with a Databricks-Native Lakehouse",
+    tag: "Data Engineering",
+  },
+  "cs-snowflake-procurement": {
+    slug: "how-a-global-enterprise-unified-procurement-intelligence-with-a-snowflake-native-analytics-platform",
+    title:
+      "How a Global Enterprise Unified Procurement Intelligence with a Snowflake-Native Analytics Platform",
+    tag: "Analytics",
+  },
+  "cs-retail-data-architecture": {
+    slug: "modernizing-retail-data-architecture-for-scalable-sla-driven-reporting",
+    title:
+      "Modernizing Retail Data Architecture for Scalable, SLA-Driven Reporting",
+    tag: "Retail",
+  },
+  "cs-vendor-discount-agentic": {
+    slug: "modernizing-vendor-discount-governance-with-agentic-automation",
+    title: "Modernizing Vendor Discount Governance with Agentic Automation",
+    tag: "Gen AI",
+  },
+  "blog-cloud-ai-workflows": {
+    slug: "5-pillars-of-cloud-for-scalable-ai-workflows",
+    title: "5 Pillars of Cloud for Scalable AI Workflows",
+    tag: "Cloud & AI",
+  },
+  "blog-construction-supply-chain": {
+    slug: "how-emergere-technologies-is-reshaping-construction-supply-chain-management",
+    title:
+      "How Emergere Technologies is Reshaping Construction Supply Chain Management",
+    tag: "Supply Chain",
+  },
+  "wp-healthcare-product-master": {
+    slug: "white-paper-product-master-data-the-untapped-margin-opportunity-in-us-healthcare-supply-chains",
+    title:
+      "Product Master Data & The Untapped Margin Opportunity in US Healthcare Supply Chains",
+    tag: "Healthcare",
+  },
+  "wp-metl-dpc-azure": {
+    slug: "white-paper-metl-migration-to-data-productivity-cloud-dpc-a-hybrid-azure-strategy-for-retail-customer",
+    title:
+      "METL Migration To Data Productivity Cloud (DPC): A Hybrid Azure Strategy For Retail Customer",
+    tag: "Cloud & Data",
+  },
+  "wp-legacy-to-predictive": {
+    slug: "whitepaper-the-journey-from-legacy-data-models-to-modern-proactive-and-predictive-data-models",
+    title:
+      "The Journey from Legacy Data Models to Modern Proactive and Predictive Data Models",
+    tag: "Data Modernization",
+  },
+};
 
 export interface ProofCardItem {
   id: string;
@@ -277,12 +349,11 @@ export function getProofItemsForService(serviceSlug: string): ProofCardItem[] {
   const items: ProofCardItem[] = [];
 
   for (const ref of refs) {
-    const category = INSIGHTS_DATA[ref.category];
-    const entry = category?.entries.find((e) => e.id === ref.id);
+    const entry = PROOF_INSIGHTS[ref.id];
     if (!entry) continue;
     const labels = TYPE_LABELS[ref.category];
     items.push({
-      id: entry.id,
+      id: ref.id,
       categorySlug: ref.category,
       typeLabel: labels.type,
       headerLabel: ref.headerLabel,
@@ -291,7 +362,7 @@ export function getProofItemsForService(serviceSlug: string): ProofCardItem[] {
       partnerLogo: ref.partnerLogo,
       partnerName: ref.partnerName,
       ctaLabel: labels.cta,
-      href: `/insights/${ref.category}`,
+      href: ROUTES.INSIGHT_ARTICLE(ref.category, entry.slug),
     });
   }
 

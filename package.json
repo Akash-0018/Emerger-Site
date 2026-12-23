@@ -11,6 +11,8 @@
     "check:errors": "tsc --noEmit && next lint"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@sanity/client": "^8.18.0",
     "axios": "^1.22.0",
     "lucide-react": "^0.468.0",
     "next": "^15.1.0",
