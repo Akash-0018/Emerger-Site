@@ -59,14 +59,14 @@ function bodyProjection(depth: number): string {
     depth > 0
       ? `,
     _type == "columns" => {
-      _type, _key,
+      _type, _key, layout,
       columns[]{ _type, _key, align, variant, "content": content[]${bodyProjection(depth - 1)} }
     }`
       : "";
   return `{
     ...,
     _type == "image" => {
-      _type, _key, alt, caption, displayWidth,
+      _type, _key, alt, captionTitle, caption, displayWidth,
       "url": asset->url,
       "width": asset->metadata.dimensions.width,
       "height": asset->metadata.dimensions.height
@@ -160,7 +160,13 @@ function toAuthor(raw: RawAuthor | null | undefined): InsightAuthor | null {
   };
 }
 
-function toSummary(raw: RawSummary): InsightSummary {
+/**
+ * Sections published without a byline (marketing review, 23 Dec 2026: "Remove author's name in
+ * case studies"). The author stays in Sanity; it is just not shown, nor sent to OG / JSON-LD.
+ */
+const SECTIONS_WITHOUT_BYLINE: ReadonlySet<InsightContentType> = new Set(["caseStudy"]);
+
+function toSummary(raw: RawSummary, contentType: InsightContentType): InsightSummary {
   const title = raw.title ?? "Untitled";
   return {
     id: raw.id,
@@ -172,7 +178,7 @@ function toSummary(raw: RawSummary): InsightSummary {
     tag: raw.tag ?? null,
     summary: raw.excerpt ?? raw.seoDescription ?? "",
     image: toImage(raw.image, title),
-    author: toAuthor(raw.author),
+    author: SECTIONS_WITHOUT_BYLINE.has(contentType) ? null : toAuthor(raw.author),
   };
 }
 
@@ -188,7 +194,7 @@ export async function getInsightsByContentType(
     return [];
   }
   const rows = await client.fetch<RawSummary[]>(LIST_QUERY, { contentType });
-  return Array.isArray(rows) ? rows.map(toSummary) : [];
+  return Array.isArray(rows) ? rows.map((row) => toSummary(row, contentType)) : [];
 }
 
 /** One full article, or null if it does not exist in that section. */
@@ -200,7 +206,7 @@ export async function getInsightArticle(
   if (!client) return null;
   const raw = await client.fetch<RawArticle | null>(ARTICLE_QUERY, { contentType, slug });
   if (!raw) return null;
-  const summary = toSummary(raw);
+  const summary = toSummary(raw, contentType);
   return {
     ...summary,
     heroImage: toImage(raw.heroImage, summary.title),
@@ -227,7 +233,7 @@ export async function getRelatedInsights(
     slug: excludeSlug,
     limit,
   });
-  return Array.isArray(rows) ? rows.map(toSummary) : [];
+  return Array.isArray(rows) ? rows.map((row) => toSummary(row, contentType)) : [];
 }
 
 /** Every [section, article] pair, for static generation. */
