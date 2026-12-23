@@ -225,6 +225,16 @@
   border: 0;
   background-color: transparent;
   box-shadow: none;
+  transition: transform 0.55s $ease-executive;
+
+  &:hover {
+    transform: translateY(-6px);
+
+    .mainImage {
+      transform: scale(1.03);
+      filter: brightness(1.04) drop-shadow(0 24px 44px rgba(20, 81, 245, 0.28));
+    }
+  }
 }
 
 .mainImage {
@@ -233,6 +243,7 @@
   height: auto;
   border-radius: 1.75rem;
   object-fit: cover;
+  transition: transform 0.6s $ease-executive, filter 0.45s ease;
 }
 
 .badgesImg {

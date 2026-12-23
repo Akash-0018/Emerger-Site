@@ -112,18 +112,17 @@ export const NAV_INDUSTRIES = [
 ];
 
 export const FOOTER_INDUSTRIES = [
-  { label: "Supply Chain", href: "/industries/supply-chain" },
+  { label: "Manufacturing", href: "/industries/manufacturing" },
   { label: "Retail", href: "/industries/retail" },
   { label: "Healthcare", href: "/industries/healthcare" },
   { label: "Banking & Financial Services", href: "/industries/banking-financial-services" },
   { label: "Telecom & Media", href: "/industries/telecom-media" },
-  { label: "Manufacturing", href: "/industries/manufacturing" },
 ];
 
 export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
   {
-    title: "Supply Chain",
-    href: "/industries/supply-chain",
+    title: "Manufacturing",
+    href: "/industries/manufacturing",
     items: [],
   },
   {
@@ -144,11 +143,6 @@ export const INDUSTRIES_MEGA_MENU: MegaMenuCategory[] = [
   {
     title: "Telecom & Media",
     href: "/industries/telecom-media",
-    items: [],
-  },
-  {
-    title: "Manufacturing",
-    href: "/industries/manufacturing",
     items: [],
   },
 ];

@@ -3,46 +3,29 @@
 import { useReveal } from "@/hooks/useReveal";
 import styles from "./ClientLogosStrip.module.scss";
 
-interface ClientLogoPlaceholder {
+interface ClientLogo {
   name: string;
-  tagline?: string;
-  variant: "spinsci" | "harrington" | "kidde" | "bluecrest" | "servicelogic";
+  src: string;
 }
 
-const CLIENT_LOGOS: ClientLogoPlaceholder[] = [
-  { name: "SpinSci", variant: "spinsci" },
-  {
-    name: "HARRINGTON",
-    tagline: "Process Solutions since 1959",
-    variant: "harrington",
-  },
-  { name: "KIDDE", variant: "kidde" },
-  { name: "BLUECREST", variant: "bluecrest" },
-  { name: "ServiceLogic", variant: "servicelogic" },
+const CLIENT_LOGOS: ClientLogo[] = [
+  { name: "USLBM", src: "/media/client-uslbm.svg" },
+  { name: "Platinum Equity", src: "/media/client-platinum-equity.svg" },
+  { name: "Kidde", src: "/media/client-kidde.svg" },
+  { name: "CRC", src: "/media/client-crc.svg" },
+  { name: "Slumberland Furniture", src: "/media/client-slumberland.svg" },
 ];
 
 function LogoGroup({ ariaHidden }: { ariaHidden?: boolean }) {
   return (
     <div className={styles.group} aria-hidden={ariaHidden}>
       {CLIENT_LOGOS.map((client) => (
-        <div
-          key={client.name}
-          className={`${styles.logoItem} ${styles[client.variant]}`}
-        >
-          {client.variant === "kidde" && (
-            <span className={styles.kiddeMark} aria-hidden="true">
-              K
-            </span>
-          )}
-          {client.variant === "bluecrest" && (
-            <span className={styles.crestMark} aria-hidden="true" />
-          )}
-          <div className={styles.textWrap}>
-            <span className={styles.logoText}>{client.name}</span>
-            {client.tagline && (
-              <span className={styles.logoTagline}>{client.tagline}</span>
-            )}
-          </div>
+        <div key={client.name} className={styles.logoItem}>
+          <img
+            src={client.src}
+            alt={ariaHidden ? "" : client.name}
+            className={styles.logoImg}
+          />
         </div>
       ))}
     </div>
@@ -63,6 +46,18 @@ export function ClientLogosStrip() {
           visible ? styles.visible : styles.hidden
         }`}
       >
+        <img
+          src="/media/client-strip-fade.svg"
+          alt=""
+          aria-hidden="true"
+          className={`${styles.edgeFade} ${styles.edgeFadeLeft}`}
+        />
+        <img
+          src="/media/client-strip-fade.svg"
+          alt=""
+          aria-hidden="true"
+          className={`${styles.edgeFade} ${styles.edgeFadeRight}`}
+        />
         <div className={styles.track}>
           <LogoGroup />
           <LogoGroup ariaHidden />

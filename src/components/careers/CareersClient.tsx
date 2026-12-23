@@ -1,11 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
+  ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
   ChevronDown,
+  FileText,
   Search,
+  Trash2,
+  UploadCloud,
   X,
 } from "lucide-react";
 import { AppLayout } from "@/app/AppLayout";
@@ -16,21 +20,142 @@ import { ApplicationModal } from "./ApplicationModal";
 import {
   CAREERS_HERO,
   CULTURE_CARDS,
-  JOB_OPENINGS,
   ROLE_CATEGORIES,
   type JobOpening,
 } from "@/data/careersData";
 import { useReveal } from "@/hooks/useReveal";
+import { API_ROUTES } from "@/lib/routes";
+import { getErrorMessage } from "@/utils/errorUtils";
 import styles from "./CareersClient.module.scss";
+
+const FILTER_PILLS = [...ROLE_CATEGORIES, "Internship"] as const;
+const MAX_RESUME_BYTES = 10 * 1024 * 1024;
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]);
+const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
+
+type CareerJobItem = Omit<JobOpening, "id" | "type"> & {
+  id: string | number;
+  type: "Full-time" | "Contract" | "Contract-to-hire" | "Internship";
+};
 
 export function CareersClient() {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [applicationRole, setApplicationRole] = useState<string | null>(null);
-  const [selectedRole, setSelectedRole] = useState<JobOpening | null>(null);
+  const [applicationJobId, setApplicationJobId] = useState<string | number>("940");
+  const [selectedRole, setSelectedRole] = useState<CareerJobItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All roles");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [locationFilter, setLocationFilter] = useState<string>("All Location");
   const [typeFilter, setTypeFilter] = useState<string>("All Type");
+
+  const [jobs, setJobs] = useState<CareerJobItem[]>([]);
+  const [jobsLoading, setJobsLoading] = useState<boolean>(true);
+  const [jobsError, setJobsError] = useState<string>("");
+
+  const [internName, setInternName] = useState("");
+  const [internEmail, setInternEmail] = useState("");
+  const [internNote, setInternNote] = useState("");
+  const [internResume, setInternResume] = useState<File | null>(null);
+  const [internSubmitting, setInternSubmitting] = useState(false);
+  const [internDone, setInternDone] = useState(false);
+  const [internError, setInternError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    setJobsError("");
+    fetch(API_ROUTES.JOBS)
+      .then((res) => res.json())
+      .then((data: { ok?: boolean; jobs?: CareerJobItem[]; error?: string }) => {
+        if (!active) return;
+        if (data?.ok && Array.isArray(data.jobs)) {
+          setJobs(data.jobs);
+        } else {
+          setJobsError(data?.error || "Unable to load open roles right now.");
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setJobsError("Unable to load open roles right now. Please try again later.");
+        }
+      })
+      .finally(() => {
+        if (active) setJobsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const openApplication = (roleTitle: string, id: string | number = "940") => {
+    setApplicationRole(roleTitle);
+    setApplicationJobId(id);
+  };
+
+  const handleInternFile = (file: File | null) => {
+    setInternError("");
+    if (!file) {
+      setInternResume(null);
+      return;
+    }
+    const validType =
+      ALLOWED_MIME_TYPES.has(file.type) || ALLOWED_EXTENSIONS.test(file.name);
+    if (!validType) {
+      setInternError("Only PDF, DOC, or DOCX files are allowed.");
+      return;
+    }
+    if (file.size > MAX_RESUME_BYTES) {
+      setInternError("Resume file must be 10 MB or smaller.");
+      return;
+    }
+    setInternResume(file);
+  };
+
+  const handleInternSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setInternError("");
+    if (!internName.trim() || !internEmail.trim()) {
+      setInternError("Please enter your full name and email address.");
+      return;
+    }
+    if (!internResume) {
+      setInternError("Please upload your resume (PDF, DOC, or DOCX).");
+      return;
+    }
+    setInternSubmitting(true);
+    try {
+      const fd = new FormData();
+      fd.append("candidateName", internName.trim());
+      fd.append("candidateEmail", internEmail.trim());
+      fd.append("jobTitle", "Internship");
+      fd.append("jobId", "940");
+      fd.append("aboutCandidate", internNote.trim());
+      fd.append("resume", internResume, internResume.name);
+
+      const res = await fetch(API_ROUTES.CAREERS_APPLY, {
+        method: "POST",
+        body: fd,
+      });
+      const data = (await res.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+      if (!res.ok) {
+        throw new Error(data?.error || "Upload failed. Please try again.");
+      }
+      setInternDone(true);
+      setInternName("");
+      setInternEmail("");
+      setInternNote("");
+      setInternResume(null);
+    } catch (err) {
+      setInternError(getErrorMessage(err));
+    } finally {
+      setInternSubmitting(false);
+    }
+  };
 
   const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05);
   const { ref: cultureRef, visible: cultureVisible } =
@@ -42,18 +167,22 @@ export function CareersClient() {
   const openContact = () => setContactOpen(true);
 
   const locations = useMemo(
-    () => ["All Location", ...Array.from(new Set(JOB_OPENINGS.map((j) => j.location)))],
-    []
+    () => ["All Location", ...Array.from(new Set(jobs.map((j) => j.location)))],
+    [jobs]
   );
   const types = useMemo(
-    () => ["All Type", ...Array.from(new Set(JOB_OPENINGS.map((j) => j.type)))],
-    []
+    () => ["All Type", ...Array.from(new Set(jobs.map((j) => j.type)))],
+    [jobs]
   );
 
   const filteredJobs = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return JOB_OPENINGS.filter((job) => {
-      if (activeCategory !== "All roles" && job.category !== activeCategory) {
+    return jobs.filter((job) => {
+      if (
+        activeCategory !== "All roles" &&
+        activeCategory !== "Internship" &&
+        job.category !== activeCategory
+      ) {
         return false;
       }
       if (locationFilter !== "All Location" && job.location !== locationFilter) {
@@ -66,10 +195,11 @@ export function CareersClient() {
       return (
         job.title.toLowerCase().includes(q) ||
         job.category.toLowerCase().includes(q) ||
+        job.location.toLowerCase().includes(q) ||
         job.skills.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [activeCategory, searchQuery, locationFilter, typeFilter]);
+  }, [jobs, activeCategory, searchQuery, locationFilter, typeFilter]);
 
   const scrollToOpenings = () => {
     const el = document.getElementById("openings");
@@ -184,11 +314,15 @@ export function CareersClient() {
               } ${styles.delay1}`}
             >
               <div className={styles.filterPills}>
-                {ROLE_CATEGORIES.map((cat) => (
+                {FILTER_PILLS.map((cat) => (
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setActiveCategory(cat)}
+                    onClick={() => {
+                      setActiveCategory(cat);
+                      setInternDone(false);
+                      setInternError("");
+                    }}
                     className={`${styles.filterPill} ${
                       activeCategory === cat ? styles.filterPillActive : ""
                     }`}
@@ -254,7 +388,165 @@ export function CareersClient() {
             </div>
 
             <div className={styles.jobsList}>
-              {filteredJobs.length === 0 ? (
+              {activeCategory === "Internship" ? (
+                <div className={styles.internshipCard}>
+                  {internDone ? (
+                    <div className={styles.internSuccess}>
+                      <CheckCircle2 size={36} className={styles.internSuccessIcon} />
+                      <h3 className={styles.internTitle}>
+                        Application Submitted
+                      </h3>
+                      <p className={styles.internSub}>
+                        Thank you for applying for an internship at Emergere.
+                        Our talent team will review your resume and reach out
+                        soon.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setInternDone(false);
+                          setActiveCategory("All roles");
+                        }}
+                        className={styles.applyBtn}
+                      >
+                        Back to Open Roles
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className={styles.internHeader}>
+                        <div>
+                          <h3 className={styles.internTitle}>
+                            Internship Application
+                          </h3>
+                          <p className={styles.internSub}>
+                            Share your details and upload your resume (PDF, DOC,
+                            or DOCX · max 10 MB).
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setActiveCategory("All roles")}
+                          className={styles.backToJobsBtn}
+                        >
+                          <ArrowLeft size={15} />
+                          Back to Job List
+                        </button>
+                      </div>
+
+                      <form
+                        onSubmit={handleInternSubmit}
+                        className={styles.internForm}
+                      >
+                        <div className={styles.internRowTwo}>
+                          <label className={styles.internField}>
+                            <span className={styles.internLabel}>Full name</span>
+                            <input
+                              required
+                              type="text"
+                              value={internName}
+                              onChange={(e) => setInternName(e.target.value)}
+                              placeholder="Your full name"
+                              className={styles.internInput}
+                            />
+                          </label>
+                          <label className={styles.internField}>
+                            <span className={styles.internLabel}>Email</span>
+                            <input
+                              required
+                              type="email"
+                              value={internEmail}
+                              onChange={(e) => setInternEmail(e.target.value)}
+                              placeholder="you@example.com"
+                              className={styles.internInput}
+                            />
+                          </label>
+                        </div>
+
+                        <div className={styles.internField}>
+                          <span className={styles.internLabel}>
+                            Upload Resume (PDF, DOC, DOCX · max 10 MB)
+                          </span>
+                          <div className={styles.internDropzone}>
+                            {!internResume ? (
+                              <>
+                                <input
+                                  type="file"
+                                  accept=".pdf,.doc,.docx"
+                                  onChange={(e) =>
+                                    handleInternFile(e.target.files?.[0] ?? null)
+                                  }
+                                  className={styles.internFileInput}
+                                  aria-label="Upload internship resume"
+                                />
+                                <UploadCloud
+                                  size={22}
+                                  className={styles.internUploadIcon}
+                                />
+                                <span className={styles.internUploadText}>
+                                  Choose file or{" "}
+                                  <strong>drag &amp; drop it here</strong>
+                                </span>
+                              </>
+                            ) : (
+                              <div className={styles.internFileSelected}>
+                                <FileText
+                                  size={18}
+                                  className={styles.internUploadIcon}
+                                />
+                                <span className={styles.internFileName}>
+                                  {internResume.name}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => setInternResume(null)}
+                                  aria-label="Remove resume"
+                                  className={styles.internRemoveBtn}
+                                >
+                                  <Trash2 size={15} />
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <label className={styles.internField}>
+                          <span className={styles.internLabel}>
+                            Short note (optional)
+                          </span>
+                          <textarea
+                            rows={3}
+                            value={internNote}
+                            onChange={(e) => setInternNote(e.target.value)}
+                            placeholder="Tell us about your interests or skills..."
+                            className={styles.internTextarea}
+                          />
+                        </label>
+
+                        {internError && (
+                          <p className={styles.internError}>{internError}</p>
+                        )}
+
+                        <div className={styles.internActions}>
+                          <button
+                            type="submit"
+                            disabled={internSubmitting}
+                            className={styles.applyBtn}
+                          >
+                            {internSubmitting
+                              ? "Uploading..."
+                              : "Submit Internship Application"}
+                          </button>
+                        </div>
+                      </form>
+                    </>
+                  )}
+                </div>
+              ) : jobsLoading ? (
+                <div className={styles.emptyState}>Loading open roles...</div>
+              ) : jobsError ? (
+                <div className={styles.emptyState}>{jobsError}</div>
+              ) : filteredJobs.length === 0 ? (
                 <div className={styles.emptyState}>
                   No matching roles found. Try clearing your filters or send us
                   your profile below.
@@ -302,7 +594,7 @@ export function CareersClient() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setApplicationRole(job.title)}
+                        onClick={() => openApplication(job.title, job.id)}
                         className={styles.applyBtn}
                       >
                         Apply
@@ -342,7 +634,7 @@ export function CareersClient() {
 
               <button
                 type="button"
-                onClick={() => setApplicationRole("General application")}
+                onClick={() => openApplication("General application", "940")}
                 className={styles.sendProfileBtn}
               >
                 Send Profile
@@ -410,8 +702,9 @@ export function CareersClient() {
                   type="button"
                   onClick={() => {
                     const roleName = selectedRole.title;
+                    const roleId = selectedRole.id;
                     setSelectedRole(null);
-                    setApplicationRole(roleName);
+                    openApplication(roleName, roleId);
                   }}
                   className={styles.applyBtn}
                 >
@@ -425,6 +718,7 @@ export function CareersClient() {
         <Footer onOpenContact={openContact} />
         <ApplicationModal
           roleTitle={applicationRole}
+          jobId={applicationJobId}
           onClose={() => setApplicationRole(null)}
         />
         <ContactModal
