@@ -8,19 +8,27 @@ import { ContactModal } from "@/components/common/ContactModal";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ROUTES } from "@/lib/routes";
-import type { InsightArticle, InsightCategoryData } from "@/types/insight";
+import type {
+  InsightArticle,
+  InsightCategoryData,
+  InsightSummary,
+} from "@/types/insight";
 import { formatInsightDate, formatReadTime } from "@/utils/insightUtils";
+import { InsightExploreMore } from "./InsightExploreMore";
 import { InsightPortableText } from "./InsightPortableText";
 import styles from "./InsightArticleClient.module.scss";
 
 interface InsightArticleClientProps {
   category: InsightCategoryData;
   article: InsightArticle;
+  /** Other articles from the same section ("Explore more") */
+  related: InsightSummary[];
 }
 
 export function InsightArticleClient({
   category,
   article,
+  related,
 }: InsightArticleClientProps) {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const openContact = () => setContactOpen(true);
@@ -28,6 +36,7 @@ export function InsightArticleClient({
   const listingHref = ROUTES.INSIGHTS_DETAIL(category.slug);
   const date = formatInsightDate(article.publishedAt);
   const hasBody = article.body.length > 0;
+  const hero = article.heroImage ?? article.image;
 
   return (
     <AppLayout>
@@ -49,53 +58,54 @@ export function InsightArticleClient({
 
             <h1 className={styles.title}>{article.title}</h1>
 
-            <div className={styles.metaRow}>
-              {article.author && (
-                <div className={styles.author}>
-                  {article.author.imageUrl && (
-                    <img
-                      src={`${article.author.imageUrl}?w=96&h=96&fit=crop&auto=format`}
-                      alt=""
-                      aria-hidden="true"
-                      className={styles.authorAvatar}
-                    />
-                  )}
-                  <div>
-                    <p className={styles.authorName}>
-                      {article.author.name}
-                      {article.author.linkedin && (
-                        <Link
-                          href={article.author.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${article.author.name} on LinkedIn`}
-                          className={styles.authorLinkedin}
-                        >
-                          <Linkedin size={14} aria-hidden="true" />
-                        </Link>
-                      )}
-                    </p>
-                    {article.author.role && (
-                      <p className={styles.authorRole}>{article.author.role}</p>
+            {article.author && (
+              <div className={styles.authorCard}>
+                {article.author.imageUrl && (
+                  <img
+                    src={`${article.author.imageUrl}?w=112&h=112&fit=crop&auto=format`}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.authorAvatar}
+                  />
+                )}
+                <div className={styles.authorInfo}>
+                  <p className={styles.authorName}>
+                    {article.author.name}
+                    {article.author.linkedin && (
+                      <Link
+                        href={article.author.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${article.author.name} on LinkedIn`}
+                        className={styles.authorLinkedin}
+                      >
+                        <Linkedin size={13} aria-hidden="true" />
+                      </Link>
                     )}
-                  </div>
+                  </p>
+                  {article.author.role && (
+                    <p className={styles.authorRole}>{article.author.role}</p>
+                  )}
                 </div>
-              )}
-              <p className={styles.meta}>
-                {date && <time dateTime={article.publishedAt}>{date}</time>}
-                {date && hasBody ? "\u00A0\u00A0|\u00A0\u00A0" : ""}
-                {hasBody && formatReadTime(article.readTimeMinutes)}
-              </p>
-            </div>
+              </div>
+            )}
+
+            {/* The only date + read-time line on the page (below the author) */}
+            <p className={styles.meta}>
+              {date && <time dateTime={article.publishedAt}>{date}</time>}
+              {date && hasBody ? "\u00A0\u00A0|\u00A0\u00A0" : ""}
+              {hasBody && formatReadTime(article.readTimeMinutes)}
+            </p>
           </header>
 
-          {article.image && (
+          {/* Article page shows the banner with text on it; listings use the clean featured image */}
+          {hero && (
             <div className={styles.heroImageWrap}>
               <img
-                src={`${article.image.url}?w=1600&auto=format`}
-                alt={article.image.alt}
-                width={article.image.width ?? undefined}
-                height={article.image.height ?? undefined}
+                src={`${hero.url}?w=1600&auto=format`}
+                alt={hero.alt}
+                width={hero.width ?? undefined}
+                height={hero.height ?? undefined}
                 className={styles.heroImage}
               />
             </div>
@@ -149,18 +159,7 @@ export function InsightArticleClient({
               </div>
             )}
 
-            <div className={styles.ctaCard}>
-              <h2 className={styles.ctaTitle}>
-                Want results like these for your business?
-              </h2>
-              <button
-                type="button"
-                onClick={openContact}
-                className={styles.primaryBtn}
-              >
-                Talk to our team
-              </button>
-            </div>
+            <InsightExploreMore entries={related} />
 
             <Link href={listingHref} className={styles.backLink}>
               <ArrowLeft size={14} aria-hidden="true" />

@@ -30,7 +30,9 @@ const SUMMARY_PROJECTION = `
   tag,
   excerpt,
   "seoDescription": seo.metaDescription,
-  "wordCount": length(string::split(pt::text(body), " ")),
+  "wordCount": coalesce(length(string::split(pt::text(body), " ")), 0)
+    + coalesce(length(string::split(pt::text(body[_type == "columns"].columns[].content[]), " ")), 0)
+    + coalesce(length(string::split(pt::text(body[_type == "columns"].columns[].content[_type == "columns"].columns[].content[]), " ")), 0),
   "image": mainImage{
     alt,
     "url": asset->url,
@@ -48,23 +50,48 @@ const SUMMARY_PROJECTION = `
 const LIST_QUERY = `*[_type == "post" && contentType == $contentType && defined(slug.current)]
   | order(publishedAt desc) { ${SUMMARY_PROJECTION} }`;
 
+/** Max nesting of "columns" rows inside columns that the article query resolves. */
+const MAX_COLUMN_DEPTH = 3;
+
+/** Body projection: resolves image assets, also inside (nested) "columns" rows. */
+function bodyProjection(depth: number): string {
+  const columns =
+    depth > 0
+      ? `,
+    _type == "columns" => {
+      _type, _key,
+      columns[]{ _type, _key, align, variant, "content": content[]${bodyProjection(depth - 1)} }
+    }`
+      : "";
+  return `{
+    ...,
+    _type == "image" => {
+      _type, _key, alt, caption, displayWidth,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    }${columns}
+  }`;
+}
+
 const ARTICLE_QUERY = `*[_type == "post" && contentType == $contentType && slug.current == $slug][0]{
   ${SUMMARY_PROJECTION},
+  "heroImage": heroImage{
+    alt,
+    "url": asset->url,
+    "width": asset->metadata.dimensions.width,
+    "height": asset->metadata.dimensions.height
+  },
   updatedAt,
   highlights,
   "pdfUrl": pdfFile.asset->url,
   flipbookUrl,
   "seoTitle": seo.metaTitle,
-  body[]{
-    ...,
-    _type == "image" => {
-      _type, _key, alt, caption,
-      "url": asset->url,
-      "width": asset->metadata.dimensions.width,
-      "height": asset->metadata.dimensions.height
-    }
-  }
+  "body": body[]${bodyProjection(MAX_COLUMN_DEPTH)}
 }`;
+
+const RELATED_QUERY = `*[_type == "post" && contentType == $contentType && defined(slug.current) && slug.current != $slug]
+  | order(publishedAt desc)[0...$limit] { ${SUMMARY_PROJECTION} }`;
 
 const PARAMS_QUERY = `*[_type == "post" && defined(slug.current) && defined(contentType)]{
   "slug": ${CATEGORY_SLUG},
@@ -102,6 +129,7 @@ interface RawSummary {
 }
 
 interface RawArticle extends RawSummary {
+  heroImage?: RawImage | null;
   updatedAt?: string | null;
   highlights?: string[] | null;
   pdfUrl?: string | null;
@@ -172,8 +200,10 @@ export async function getInsightArticle(
   if (!client) return null;
   const raw = await client.fetch<RawArticle | null>(ARTICLE_QUERY, { contentType, slug });
   if (!raw) return null;
+  const summary = toSummary(raw);
   return {
-    ...toSummary(raw),
+    ...summary,
+    heroImage: toImage(raw.heroImage, summary.title),
     updatedAt: raw.updatedAt ?? null,
     highlights: Array.isArray(raw.highlights) ? raw.highlights.filter(Boolean) : [],
     body: Array.isArray(raw.body) ? raw.body : [],
@@ -182,6 +212,22 @@ export async function getInsightArticle(
     seoTitle: raw.seoTitle ?? null,
     seoDescription: raw.seoDescription ?? null,
   };
+}
+
+/** Newest other articles in the same section, for the "Explore more" block. */
+export async function getRelatedInsights(
+  contentType: InsightContentType,
+  excludeSlug: string,
+  limit = 3
+): Promise<InsightSummary[]> {
+  const client = getSanityClient();
+  if (!client) return [];
+  const rows = await client.fetch<RawSummary[]>(RELATED_QUERY, {
+    contentType,
+    slug: excludeSlug,
+    limit,
+  });
+  return Array.isArray(rows) ? rows.map(toSummary) : [];
 }
 
 /** Every [section, article] pair, for static generation. */

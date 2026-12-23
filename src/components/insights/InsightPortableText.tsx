@@ -7,6 +7,7 @@ import {
 } from "@portabletext/react";
 import type {
   InsightBodyBlock,
+  InsightBodyColumns,
   InsightBodyEmbed,
   InsightBodyImage,
   InsightBodyTable,
@@ -23,15 +24,22 @@ interface LinkMark {
 
 function BodyImage({ value }: PortableTextTypeComponentProps<InsightBodyImage>) {
   if (!value.url) return null;
+  const small = typeof value.displayWidth === "number" && value.displayWidth > 0;
+  const width = small ? value.displayWidth ?? undefined : value.width ?? undefined;
+  const height =
+    small && value.width && value.height && value.displayWidth
+      ? Math.round((value.height * value.displayWidth) / value.width)
+      : value.height ?? undefined;
+  const requestWidth = small && value.displayWidth ? value.displayWidth * 2 : 1200;
   return (
-    <figure className={styles.figure}>
+    <figure className={small ? styles.figureSmall : styles.figure}>
       <img
-        src={`${value.url}?w=1200&auto=format`}
+        src={`${value.url}?w=${requestWidth}&auto=format`}
         alt={value.alt ?? ""}
-        width={value.width ?? undefined}
-        height={value.height ?? undefined}
+        width={width}
+        height={height}
         loading="lazy"
-        className={styles.image}
+        className={small ? styles.imageSmall : styles.image}
       />
       {value.caption && (
         <figcaption className={styles.caption}>{value.caption}</figcaption>
@@ -84,6 +92,37 @@ function BodyEmbed({ value }: PortableTextTypeComponentProps<InsightBodyEmbed>) 
   );
 }
 
+const COLUMN_COUNT_CLASS: Record<number, string> = {
+  1: styles.cols1,
+  2: styles.cols2,
+  3: styles.cols3,
+  4: styles.cols4,
+};
+
+function BodyColumns({ value }: PortableTextTypeComponentProps<InsightBodyColumns>) {
+  const columns = (value.columns ?? []).filter((col) => col.content?.length);
+  if (!columns.length) return null;
+  const countClass = COLUMN_COUNT_CLASS[Math.min(columns.length, 4)];
+  return (
+    <div className={`${styles.columns} ${countClass}`}>
+      {columns.map((col) => {
+        const classes = [
+          styles.column,
+          col.align === "center" ? styles.columnCenter : "",
+          col.variant === "card" ? styles.columnCard : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return (
+          <div key={col._key} className={classes}>
+            <PortableText value={col.content} components={COMPONENTS} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function BodyLink({ value, children }: PortableTextMarkComponentProps<LinkMark>) {
   const href = value?.href ?? "";
   if (!href) return <>{children}</>;
@@ -111,6 +150,7 @@ const COMPONENTS: PortableTextComponents = {
     image: BodyImage,
     table: BodyTable,
     embed: BodyEmbed,
+    columns: BodyColumns,
   },
   marks: {
     link: BodyLink,

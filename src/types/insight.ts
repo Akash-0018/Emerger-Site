@@ -52,8 +52,26 @@ export interface InsightBodyImage {
   url: string | null;
   alt?: string;
   caption?: string;
+  /** Optional max width in px (icons, avatars); empty = full width */
+  displayWidth?: number | null;
   width: number | null;
   height: number | null;
+}
+
+/** One column of a "columns" row; its content is itself a body */
+export interface InsightBodyColumn {
+  _type: "column";
+  _key: string;
+  align?: "left" | "center" | null;
+  variant?: "plain" | "card" | null;
+  content: InsightBodyBlock[];
+}
+
+/** Row of 1–4 columns (used by the migrated newsletters) */
+export interface InsightBodyColumns {
+  _type: "columns";
+  _key: string;
+  columns: InsightBodyColumn[];
 }
 
 export interface InsightBodyTableRow {
@@ -79,10 +97,13 @@ export type InsightBodyBlock =
   | PortableTextBlock
   | InsightBodyImage
   | InsightBodyTable
-  | InsightBodyEmbed;
+  | InsightBodyEmbed
+  | InsightBodyColumns;
 
 /** A full article (/insights/<section>/<slug>) */
 export interface InsightArticle extends InsightSummary {
+  /** Banner with text on it, article page only; listings use `image` */
+  heroImage: InsightImage | null;
   updatedAt: string | null;
   highlights: string[];
   body: InsightBodyBlock[];

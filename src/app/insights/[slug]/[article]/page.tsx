@@ -6,6 +6,7 @@ import { ROUTES } from "@/lib/routes";
 import {
   getAllInsightArticleParams,
   getInsightArticle,
+  getRelatedInsights,
 } from "@/services/insights.service";
 
 /** Re-check Sanity for edits every 5 minutes; new slugs render on first visit. */
@@ -73,7 +74,10 @@ export default async function InsightArticlePage({
     notFound();
   }
 
-  const article = await getInsightArticle(category.contentType, articleSlug);
+  const [article, related] = await Promise.all([
+    getInsightArticle(category.contentType, articleSlug),
+    getRelatedInsights(category.contentType, articleSlug, 3),
+  ]);
   if (!article) {
     notFound();
   }
@@ -105,7 +109,11 @@ export default async function InsightArticlePage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <InsightArticleClient category={category} article={article} />
+      <InsightArticleClient
+        category={category}
+        article={article}
+        related={related}
+      />
     </>
   );
 }
