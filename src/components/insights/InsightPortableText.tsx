@@ -41,8 +41,13 @@ function BodyImage({ value }: PortableTextTypeComponentProps<InsightBodyImage>) 
         loading="lazy"
         className={small ? styles.imageSmall : styles.image}
       />
-      {value.caption && (
-        <figcaption className={styles.caption}>{value.caption}</figcaption>
+      {(value.captionTitle || value.caption) && (
+        <figcaption className={styles.caption}>
+          {value.captionTitle && (
+            <strong className={styles.captionTitle}>{value.captionTitle}</strong>
+          )}
+          {value.caption}
+        </figcaption>
       )}
     </figure>
   );
@@ -102,6 +107,21 @@ const COLUMN_COUNT_CLASS: Record<number, string> = {
 function BodyColumns({ value }: PortableTextTypeComponentProps<InsightBodyColumns>) {
   const columns = (value.columns ?? []).filter((col) => col.content?.length);
   if (!columns.length) return null;
+  if (value.layout === "media") {
+    const [media, ...text] = columns;
+    return (
+      <div className={styles.mediaCard}>
+        <div className={styles.mediaCardIcon}>
+          <PortableText value={media.content} components={COMPONENTS} />
+        </div>
+        <div className={styles.mediaCardText}>
+          {text.map((col) => (
+            <PortableText key={col._key} value={col.content} components={COMPONENTS} />
+          ))}
+        </div>
+      </div>
+    );
+  }
   const countClass = COLUMN_COUNT_CLASS[Math.min(columns.length, 4)];
   return (
     <div className={`${styles.columns} ${countClass}`}>

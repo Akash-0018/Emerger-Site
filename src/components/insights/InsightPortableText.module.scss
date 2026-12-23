@@ -219,11 +219,60 @@
   }
 }
 
+/* Small icon beside text in one white card, e.g. Q1 2025 "Our open roles" */
+.mediaCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background-color: #ffffff;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 10px 24px -16px rgba(11, 27, 63, 0.35);
+  text-align: left;
+}
+
+.mediaCardIcon {
+  flex: 0 0 auto;
+
+  .figureSmall {
+    margin: 0;
+  }
+
+  .imageSmall {
+    width: 3rem;
+  }
+}
+
+.mediaCardText {
+  min-width: 0;
+
+  .paragraph {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: $color-muted;
+
+    strong {
+      color: $color-ink;
+    }
+  }
+}
+
 .caption {
   margin-top: 0.55rem;
   text-align: center;
   font-size: 0.8125rem;
+  line-height: 1.5;
   color: $color-muted;
+}
+
+/* Bold first caption line, e.g. a new hire's name above their role */
+.captionTitle {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
 }
 
 .tableWrap {

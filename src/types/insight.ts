@@ -51,6 +51,8 @@ export interface InsightBodyImage {
   _key: string;
   url: string | null;
   alt?: string;
+  /** Optional bold first caption line (e.g. a person's name) */
+  captionTitle?: string | null;
   caption?: string;
   /** Optional max width in px (icons, avatars); empty = full width */
   displayWidth?: number | null;
@@ -71,6 +73,8 @@ export interface InsightBodyColumn {
 export interface InsightBodyColumns {
   _type: "columns";
   _key: string;
+  /** "media" = one white card: small icon (column 1) beside text (column 2) */
+  layout?: "grid" | "media" | null;
   columns: InsightBodyColumn[];
 }
 
