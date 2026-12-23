@@ -20,12 +20,13 @@
   color: $color-ink;
 }
 
+/* Sub-headings use the accent blue (#1A4DFF) asked for by marketing */
 .h2 {
   margin: 2.5rem 0 0.9rem;
   font-size: 1.375rem;
   font-weight: 800;
   line-height: 1.3;
-  color: $color-ink;
+  color: $color-heading-accent;
 
   @include respond-min($bp-md) {
     font-size: 1.6rem;
@@ -37,19 +38,21 @@
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.35;
+  color: $color-heading-accent;
 }
 
 .h4 {
   margin: 1.6rem 0 0.6rem;
   font-size: 1.075rem;
   font-weight: 700;
+  color: $color-heading-accent;
 }
 
 .h5 {
   margin: 1.25rem 0 0.5rem;
   font-size: 1rem;
   font-weight: 700;
-  color: $color-muted-hero;
+  color: $color-heading-accent;
 }
 
 .list {
@@ -67,14 +70,25 @@
   }
 }
 
+/* Pull quote: centered, italic, accent blue. A quote followed by its
+   "— Name" attribution is stored as two consecutive blockquote blocks. */
 .quote {
-  margin: 1.75rem 0;
-  border-left: 4px solid $color-blue;
-  background-color: $color-card;
-  border-radius: 0 $radius-md $radius-md 0;
-  padding: 1rem 1.25rem;
+  margin: 2rem auto;
+  max-width: 40rem;
+  padding: 0 0.5rem;
+  text-align: center;
+  font-size: 1.1rem;
   font-style: italic;
-  color: $color-muted-hero;
+  line-height: 1.7;
+  color: $color-heading-accent;
+
+  strong {
+    font-weight: 800;
+  }
+
+  & + & {
+    margin-top: -1rem;
+  }
 }
 
 .link {
@@ -97,6 +111,112 @@
   height: auto;
   border-radius: $radius-lg;
   border: 1px solid $color-line;
+}
+
+/* Icons, avatars and small photos: keep their own width, never stretched */
+.figureSmall {
+  margin: 1rem 0;
+}
+
+.imageSmall {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Columns (migrated WordPress layouts, mainly newsletters) */
+.columns {
+  margin: 1.75rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+
+  @include respond-min($bp-md) {
+    gap: 1.75rem;
+  }
+}
+
+.cols2 {
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cols3 {
+  @include respond-min($bp-sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.cols4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.column {
+  min-width: 0;
+  text-align: left; // don't inherit a centered parent column
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  .figure {
+    margin: 0 0 1rem;
+  }
+}
+
+.columnCenter {
+  text-align: center;
+
+  .figureSmall,
+  .figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Icon + label tile, e.g. "Added new clients across different verticals" */
+.columnCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background-color: #ffffff;
+  padding: 1.25rem 1rem;
+  box-shadow: 0 10px 24px -16px rgba(11, 27, 63, 0.35);
+
+  .figureSmall {
+    margin: 0;
+  }
+
+  .imageSmall {
+    width: 3.25rem;
+  }
+
+  .h4,
+  .h5,
+  .paragraph {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: $color-ink;
+  }
 }
 
 .caption {
