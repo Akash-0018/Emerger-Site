@@ -3,17 +3,24 @@ import { NextResponse } from "next/server";
 const WP_JOBS_URL =
   "https://blogs.emergertech.com/wp-json/wp/v2/awsm_job_openings?per_page=100";
 
+export interface JobContentBlock {
+  type: "heading" | "subheading" | "paragraph" | "bullet" | "subbullet";
+  text: string;
+}
+
 export interface LiveJobItem {
   id: number;
   title: string;
   location: string;
   type: "Full-time" | "Contract" | "Internship";
   experience: string;
+  notice?: string;
   postedOn: string;
   category: "AI & Data" | "Cloud & Security" | "Engineering & QA";
   summary: string;
   responsibilities: string[];
   skills: string[];
+  contentBlocks: JobContentBlock[];
 }
 
 function decodeHtmlEntities(input: string): string {
@@ -31,6 +38,12 @@ function decodeHtmlEntities(input: string): string {
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
 }
 
+function stripTags(html: string): string {
+  return decodeHtmlEntities(html.replace(/<[^>]+>/g, " "))
+    .replace(/[ \t]+/g, " ")
+    .trim();
+}
+
 function stripHtml(html: string): string {
   return decodeHtmlEntities(
     html
@@ -41,6 +54,115 @@ function stripHtml(html: string): string {
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n")
     .trim();
+}
+
+const KNOWN_SECTION_HEADINGS = new Set([
+  "about the role",
+  "role overview",
+  "responsibilities",
+  "key responsibilities",
+  "required skills & experience",
+  "required skills and experience",
+  "required skills",
+  "requirements",
+  "qualifications",
+  "nice to have",
+  "good to have",
+  "soft skills",
+  "what we offer",
+  "benefits",
+]);
+
+function isHeadingLine(text: string, isBoldOnly: boolean): boolean {
+  const clean = text.replace(/[:\s]+$/, "").trim().toLowerCase();
+  if (KNOWN_SECTION_HEADINGS.has(clean)) return true;
+  if (isBoldOnly && text.length <= 72) return true;
+  return false;
+}
+
+function parseContentBlocks(html: string): JobContentBlock[] {
+  const blocks: JobContentBlock[] = [];
+  const tokenRegex = /<(h[1-6]|li|p)[^>]*>([\s\S]*?)<\/\1>/gi;
+  let match: RegExpExecArray | null = null;
+  let foundTag = false;
+
+  while ((match = tokenRegex.exec(html)) !== null) {
+    foundTag = true;
+    const tag = match[1].toLowerCase();
+    const innerHtml = match[2];
+    const subLines = innerHtml
+      .replace(/<br\s*\/?>/gi, "\n")
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    for (const rawLine of subLines) {
+      const text = stripTags(rawLine);
+      if (!text) continue;
+
+      const isSubBullet = /^[○◦▪]/.test(text);
+      const isBullet = tag === "li" || /^[●•·]/.test(text) || /^-\s+/.test(text);
+      const cleanText = text.replace(/^[●•○◦▪·\-]\s*/, "").trim();
+      if (!cleanText) continue;
+
+      if (tag.startsWith("h")) {
+        blocks.push({
+          type: tag === "h1" || tag === "h2" || tag === "h3" ? "heading" : "subheading",
+          text: cleanText,
+        });
+        continue;
+      }
+
+      if (isSubBullet) {
+        blocks.push({ type: "subbullet", text: cleanText });
+        continue;
+      }
+
+      if (isBullet) {
+        blocks.push({ type: "bullet", text: cleanText });
+        continue;
+      }
+
+      const boldOnlyMatch = rawLine.match(
+        /^\s*(?:<(strong|b)[^>]*>[\s\S]*?<\/\1>\s*)+$/i
+      );
+      if (isHeadingLine(cleanText, Boolean(boldOnlyMatch))) {
+        const lower = cleanText.replace(/[:\s]+$/, "").toLowerCase();
+        blocks.push({
+          type: KNOWN_SECTION_HEADINGS.has(lower) ? "heading" : "subheading",
+          text: cleanText,
+        });
+      } else {
+        blocks.push({ type: "paragraph", text: cleanText });
+      }
+    }
+  }
+
+  if (!foundTag) {
+    const plainLines = stripHtml(html)
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    for (const line of plainLines) {
+      if (/^[○◦▪]/.test(line)) {
+        blocks.push({
+          type: "subbullet",
+          text: line.replace(/^[○◦▪]\s*/, "").trim(),
+        });
+      } else if (/^[●•·]/.test(line) || /^-\s+/.test(line)) {
+        blocks.push({
+          type: "bullet",
+          text: line.replace(/^[●•·\-]\s*/, "").trim(),
+        });
+      } else if (isHeadingLine(line, false)) {
+        blocks.push({ type: "heading", text: line });
+      } else {
+        blocks.push({ type: "paragraph", text: line });
+      }
+    }
+  }
+
+  return blocks;
 }
 
 function inferCategory(
@@ -85,14 +207,40 @@ function parseWpJob(raw: Record<string, unknown>): LiveJobItem {
     : [];
 
   const title = decodeHtmlEntities(titleObj?.rendered ?? "Open Position").trim();
-  const fullText = stripHtml(contentObj?.rendered ?? "");
+  const contentHtml = contentObj?.rendered ?? "";
+  const fullText = stripHtml(contentHtml);
   const excerptText = stripHtml(excerptObj?.rendered ?? "");
+  const contentBlocks = parseContentBlocks(contentHtml);
 
-  const expMatch = fullText.match(
-    /Experience:\s*([^\n]+?)(?=\s*(?:Position:|Location:|Notice:|Role\s+Overview|$))/i
-  );
+  const expMatch =
+    fullText.match(
+      /Experience:\s*([^\n]+?)(?=\s*(?:Position:|Location:|Notice:|Role\s+Overview|About\s+the\s+Role|$))/i
+    ) || fullText.match(/(\d+\+?\s*(?:[-–]\s*\d+\s*)?years?)/i);
+
   const locMatch = fullText.match(
-    /Location:\s*([^\n]+?)(?=\s*(?:Notice:|Role\s+Overview|Experience:|Position:|$))/i
+    /Location:\s*([^\n]+?)(?=\s*(?:Notice:|Role\s+Overview|About\s+the\s+Role|Experience:|Position:|$))/i
+  );
+
+  const noticeBlock = contentBlocks.find(
+    (b) =>
+      (b.type === "paragraph" || b.type === "subheading") &&
+      /^notice(?:\s+period)?\s*:/i.test(b.text)
+  );
+  const noticeMatch = fullText.match(
+    /Notice(?:\s+Period)?:\s*([^\n]+?)(?=\s*(?:Role\s+Overview|About\s+the\s+Role|Experience:|Position:|Location:|$))/i
+  );
+
+  const notice =
+    (noticeBlock
+      ? noticeBlock.text.replace(/^notice(?:\s+period)?\s*:\s*/i, "").trim()
+      : noticeMatch?.[1]?.trim()) || undefined;
+
+  const filteredBlocks = contentBlocks.filter(
+    (b) =>
+      !(
+        (b.type === "paragraph" || b.type === "subheading") &&
+        /^(position|location|experience|notice(?:\s+period)?)\s*:/i.test(b.text)
+      )
   );
 
   let type: LiveJobItem["type"] = "Full-time";
@@ -115,17 +263,20 @@ function parseWpJob(raw: Record<string, unknown>): LiveJobItem {
     }
   }
 
-  const lines = fullText
-    .split("\n")
-    .map((l) => l.trim())
-    .filter((l) => l.length > 25);
+  const firstPara = contentBlocks.find(
+    (b) =>
+      b.type === "paragraph" &&
+      !/^(position|location|experience|notice)\s*:/i.test(b.text)
+  )?.text;
 
   const summary =
-    excerptText.replace(/\s+/g, " ").trim().slice(0, 260) ||
-    lines[0] ||
+    firstPara ||
+    excerptText.replace(/\s+/g, " ").trim() ||
     "Explore this role and share your resume with our talent team.";
 
-  const responsibilities = lines.slice(0, 4);
+  const responsibilities = filteredBlocks
+    .filter((b) => b.type === "bullet")
+    .map((b) => b.text);
 
   return {
     id,
@@ -133,11 +284,13 @@ function parseWpJob(raw: Record<string, unknown>): LiveJobItem {
     location,
     type,
     experience: expMatch?.[1]?.trim() || "Competitive",
+    notice,
     postedOn: formatDate(String(raw.date ?? "")),
     category: inferCategory(title, fullText),
     summary,
     responsibilities,
     skills: [],
+    contentBlocks: filteredBlocks,
   };
 }
 
