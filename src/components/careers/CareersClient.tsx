@@ -37,9 +37,16 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
 
+interface JobContentBlock {
+  type: "heading" | "subheading" | "paragraph" | "bullet" | "subbullet";
+  text: string;
+}
+
 type CareerJobItem = Omit<JobOpening, "id" | "type"> & {
   id: string | number;
   type: "Full-time" | "Contract" | "Contract-to-hire" | "Internship";
+  notice?: string;
+  contentBlocks?: JobContentBlock[];
 };
 
 export function CareersClient() {
@@ -67,7 +74,7 @@ export function CareersClient() {
   useEffect(() => {
     let active = true;
     setJobsError("");
-    fetch(API_ROUTES.JOBS)
+    fetch(API_ROUTES.JOBS, { cache: "no-store" })
       .then((res) => res.json())
       .then((data: { ok?: boolean; jobs?: CareerJobItem[]; error?: string }) => {
         if (!active) return;
@@ -668,33 +675,112 @@ export function CareersClient() {
                 <X size={18} />
               </button>
 
-              <span className={styles.jobCatPill}>{selectedRole.category}</span>
-              <h3 id="role-modal-title" className={styles.modalTitle}>
-                {selectedRole.title}
-              </h3>
-              <p className={styles.jobMeta}>
-                {selectedRole.location} · {selectedRole.type} ·{" "}
-                {selectedRole.experience}
-              </p>
+              <div className={styles.modalHeader}>
+                <span className={styles.jobCatPill}>{selectedRole.category}</span>
+                <h3 id="role-modal-title" className={styles.modalTitle}>
+                  {selectedRole.title}
+                </h3>
+                <p className={styles.jobMeta}>
+                  {selectedRole.location} · {selectedRole.type} ·{" "}
+                  {selectedRole.experience}
+                  {selectedRole.notice ? ` · Notice: ${selectedRole.notice}` : ""}
+                </p>
+              </div>
 
-              <p className={styles.modalSummary}>{selectedRole.summary}</p>
+              <div className={styles.modalBody}>
+                {selectedRole.contentBlocks &&
+                selectedRole.contentBlocks.length > 0 ? (
+                  selectedRole.contentBlocks.map((block, idx) => {
+                    if (block.type === "heading") {
+                      return (
+                        <h4
+                          key={`${idx}-${block.text.slice(0, 16)}`}
+                          className={styles.modalSubheading}
+                        >
+                          {block.text}
+                        </h4>
+                      );
+                    }
+                    if (block.type === "subheading") {
+                      return (
+                        <h5
+                          key={`${idx}-${block.text.slice(0, 16)}`}
+                          className={styles.modalMinorHeading}
+                        >
+                          {block.text}
+                        </h5>
+                      );
+                    }
+                    if (block.type === "bullet") {
+                      return (
+                        <div
+                          key={`${idx}-${block.text.slice(0, 16)}`}
+                          className={styles.modalListItem}
+                        >
+                          <CheckCircle2
+                            size={15}
+                            className={styles.modalCheck}
+                          />
+                          <span>{block.text}</span>
+                        </div>
+                      );
+                    }
+                    if (block.type === "subbullet") {
+                      return (
+                        <div
+                          key={`${idx}-${block.text.slice(0, 16)}`}
+                          className={styles.modalSubBullet}
+                        >
+                          <span
+                            className={styles.modalSubDot}
+                            aria-hidden="true"
+                          />
+                          <span>{block.text}</span>
+                        </div>
+                      );
+                    }
+                    return (
+                      <p
+                        key={`${idx}-${block.text.slice(0, 16)}`}
+                        className={styles.modalSummary}
+                      >
+                        {block.text}
+                      </p>
+                    );
+                  })
+                ) : (
+                  <>
+                    <p className={styles.modalSummary}>{selectedRole.summary}</p>
+                    {selectedRole.responsibilities.length > 0 && (
+                      <>
+                        <h4 className={styles.modalSubheading}>
+                          Key Responsibilities
+                        </h4>
+                        <ul className={styles.modalList}>
+                          {selectedRole.responsibilities.map((r) => (
+                            <li key={r} className={styles.modalListItem}>
+                              <CheckCircle2
+                                size={15}
+                                className={styles.modalCheck}
+                              />
+                              <span>{r}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </>
+                )}
 
-              <h4 className={styles.modalSubheading}>Key Responsibilities</h4>
-              <ul className={styles.modalList}>
-                {selectedRole.responsibilities.map((r) => (
-                  <li key={r} className={styles.modalListItem}>
-                    <CheckCircle2 size={15} className={styles.modalCheck} />
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className={styles.modalSkills}>
-                {selectedRole.skills.map((skill) => (
-                  <span key={skill} className={styles.skillChip}>
-                    {skill}
-                  </span>
-                ))}
+                {selectedRole.skills.length > 0 && (
+                  <div className={styles.modalSkills}>
+                    {selectedRole.skills.map((skill) => (
+                      <span key={skill} className={styles.skillChip}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className={styles.modalFooter}>

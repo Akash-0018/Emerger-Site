@@ -914,19 +914,47 @@
 .modalCard {
   position: relative;
   width: 100%;
-  max-width: 34rem;
+  max-width: 46rem;
+  max-height: calc(100dvh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border-radius: $radius-2xl;
   border: 1px solid $color-line;
   background-color: $color-bg;
-  padding: 2rem;
+  padding: 1.75rem 2rem 1.5rem;
   box-shadow: 0 30px 64px -18px rgba(5, 12, 43, 0.45);
   animation: modalPopIn 0.3s $ease-executive;
+}
+
+.modalHeader {
+  flex-shrink: 0;
+  padding-right: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $color-line;
+}
+
+.modalBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .modalClose {
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
+  z-index: 2;
   @include flex-center;
   width: 2rem;
   height: 2rem;
@@ -943,24 +971,31 @@
 }
 
 .modalTitle {
-  margin: 0.85rem 0 0;
+  margin: 0.65rem 0 0;
   font-size: 1.375rem;
   font-weight: 800;
   color: $color-ink;
 }
 
 .modalSummary {
-  margin: 1rem 0 0;
+  margin: 0.25rem 0;
   font-size: 0.9375rem;
   line-height: 1.65;
   color: $color-muted;
 }
 
 .modalSubheading {
-  margin: 1.25rem 0 0.65rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 800;
   color: $color-ink;
+}
+
+.modalMinorHeading {
+  margin: 0.75rem 0 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $color-blue-deep;
 }
 
 .modalList {
@@ -975,16 +1010,35 @@
 .modalListItem {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.55rem;
   font-size: 0.875rem;
+  line-height: 1.6;
+  color: $color-muted;
+}
+
+.modalSubBullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding-left: 1.75rem;
+  font-size: 0.85rem;
   line-height: 1.55;
   color: $color-muted;
+}
+
+.modalSubDot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: $radius-pill;
+  border: 1.5px solid $color-blue;
+  flex-shrink: 0;
+  margin-top: 0.5rem;
 }
 
 .modalCheck {
   color: $color-blue;
   flex-shrink: 0;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 
 .modalSkills {
@@ -1012,9 +1066,13 @@
 }
 
 .modalFooter {
-  margin-top: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0;
+  padding-top: 1rem;
+  border-top: 1px solid $color-line;
   display: flex;
   justify-content: flex-end;
+  background-color: $color-bg;
 }
 
 .revealVisible {
