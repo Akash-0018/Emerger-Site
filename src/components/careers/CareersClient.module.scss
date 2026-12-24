@@ -20,7 +20,7 @@
 
 /* Hero */
 .heroSection {
-  @include container($container-wide);
+  @include hero-bleed-container;
   padding-top: 0.5rem;
   padding-bottom: 2.5rem;
 }
@@ -28,7 +28,6 @@
 .heroBannerWrap {
   position: relative;
   width: 100%;
-  max-width: 1292px;
   margin: 0 auto;
   aspect-ratio: 1292 / 366;
   min-height: 12.5rem;

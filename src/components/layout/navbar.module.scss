@@ -250,10 +250,10 @@
 }
 
 .megaCardCompact {
-  max-width: 280px;
+  max-width: 315px;
 
   @include respond-min($bp-xl) {
-    max-width: 305px;
+    max-width: 340px;
   }
 }
 
@@ -332,6 +332,12 @@
 
   &:hover {
     color: $color-ink;
+
+    .railIcon {
+      background-color: $color-blue;
+      border-color: $color-blue;
+      color: #ffffff;
+    }
   }
 }
 
@@ -339,6 +345,24 @@
   border-left-color: $color-blue;
   font-weight: 600;
   color: $color-ink;
+}
+
+.railIcon {
+  @include flex-center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  border: 1px solid $color-line;
+  background-color: $color-bg;
+  color: $color-blue;
+  box-shadow: 0 6px 16px -6px rgba(20, 81, 245, 0.25);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  @include respond-min($bp-xl) {
+    height: 2.375rem;
+    width: 2.375rem;
+  }
 }
 
 .railArrow {
