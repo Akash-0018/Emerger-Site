@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   BarChart3,
+  BookOpen,
+  Briefcase,
   Building2,
   ChevronDown,
   ClipboardCheck,
@@ -14,17 +16,25 @@ import {
   Code2,
   Compass,
   Database,
+  Factory,
+  FileText,
   FlaskConical,
+  HeartPulse,
   Home,
+  Landmark,
   Layers,
+  Mail,
   Menu,
   Play,
+  Radio,
   RefreshCw,
   Scale,
   Server,
   ShieldAlert,
   ShieldCheck,
+  ShoppingBag,
   Sparkles,
+  Truck,
   Users,
   Workflow,
   X,
@@ -53,6 +63,40 @@ function findActiveCategoryIdx(
       cat.items.some((item) => isHrefActive(pathname, item.href))
   );
   return idx >= 0 ? idx : 0;
+}
+
+function renderIndustryIcon(href?: string) {
+  switch (href) {
+    case "/industries/supply-chain":
+      return <Truck size={16} />;
+    case "/industries/retail":
+      return <ShoppingBag size={16} />;
+    case "/industries/healthcare":
+      return <HeartPulse size={16} />;
+    case "/industries/banking-financial-services":
+      return <Landmark size={16} />;
+    case "/industries/telecom-media":
+      return <Radio size={16} />;
+    case "/industries/manufacturing":
+      return <Factory size={16} />;
+    default:
+      return <Building2 size={16} />;
+  }
+}
+
+function renderInsightIcon(href?: string) {
+  switch (href) {
+    case "/insights/case-study":
+      return <Briefcase size={16} />;
+    case "/insights/blogs":
+      return <BookOpen size={16} />;
+    case "/insights/white-paper":
+      return <FileText size={16} />;
+    case "/insights/newsletter":
+      return <Mail size={16} />;
+    default:
+      return <FileText size={16} />;
+  }
 }
 
 function renderServiceIcon(href?: string) {
@@ -676,7 +720,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                         }`}
                       >
                         <span className={styles.mobileSubIcon}>
-                          <Building2 size={16} />
+                          {renderIndustryIcon(ind.href)}
                         </span>
                         <span>{ind.title}</span>
                       </Link>
@@ -732,7 +776,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                         }`}
                       >
                         <span className={styles.mobileSubIcon}>
-                          <Building2 size={16} />
+                          {renderInsightIcon(insight.href)}
                         </span>
                         <span>{insight.title}</span>
                       </Link>
