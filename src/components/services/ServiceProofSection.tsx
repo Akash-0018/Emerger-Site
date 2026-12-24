@@ -9,10 +9,13 @@ import styles from "./ServiceProofSection.module.scss";
 
 interface ServiceProofSectionProps {
   serviceSlug: string;
+  items: ProofCardItem[];
 }
 
-export function ServiceProofSection({ serviceSlug }: ServiceProofSectionProps) {
-  const items = getProofItemsForService(serviceSlug);
+export function ServiceProofSection({
+  serviceSlug,
+  items,
+}: ServiceProofSectionProps) {
   const [startIdx, setStartIdx] = useState(0);
   const { ref, visible } = useReveal<HTMLElement>(0.1, false);
   const trackRef = useRef<HTMLDivElement>(null);

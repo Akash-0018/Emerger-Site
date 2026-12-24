@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetailClient } from "@/components/services/ServiceDetailClient";
 import { getAllServiceSlugs, getServiceBySlug } from "@/data/servicesData";
+import { getProofInsightsForService } from "@/services/insights.service";
+
+/** Re-check Sanity for newly tagged/published Proof posts every 60 seconds. */
+export const revalidate = 60;
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -37,5 +41,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     notFound();
   }
 
-  return <ServiceDetailClient key={service.slug} service={service} />;
+  const proofItems = await getProofInsightsForService(service.slug);
+
+  return (
+    <ServiceDetailClient
+      key={service.slug}
+      service={service}
+      proofItems={proofItems}
+    />
+  );
 }

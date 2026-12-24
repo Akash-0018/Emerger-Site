@@ -9,6 +9,8 @@ import type {
   InsightSlug,
   InsightSummary,
 } from "@/types/insight";
+import { ROUTES } from "@/lib/routes";
+import type { ProofCardItem } from "@/types/insight";
 import { estimateReadTimeMinutes } from "@/utils/insightUtils";
 import { getSanityClient } from "./sanityClient";
 
@@ -234,6 +236,80 @@ export async function getRelatedInsights(
     limit,
   });
   return Array.isArray(rows) ? rows.map((row) => toSummary(row, contentType)) : [];
+}
+
+const PROOF_BY_SERVICE_QUERY = `*[_type == "post"
+  && contentType in ["caseStudy", "blog", "whitePaper"]
+  && defined(slug.current)
+  && $serviceSlug in services
+] | order(publishedAt desc) {
+  "id": _id,
+  "slug": slug.current,
+  "categorySlug": ${CATEGORY_SLUG},
+  title,
+  tag
+}`;
+
+const PARTNER_LOGO_RULES: Array<{ keyword: string; src: string; name: string }> = [
+  { keyword: "databricks", src: "/media/partner-databricks.svg", name: "Databricks" },
+  { keyword: "snowflake", src: "/media/partner-snowflake.svg", name: "Snowflake" },
+  { keyword: "matillion", src: "/media/partner-matillion.svg", name: "Matillion" },
+  { keyword: "mongodb", src: "/media/partner-mongodb.svg", name: "MongoDB" },
+];
+
+const PROOF_TYPE_LABELS: Record<InsightSlug, { type: string; cta: string; fallbackHeader: string }> = {
+  "case-study": { type: "CASE STUDY", cta: "Read the case study", fallbackHeader: "Case study" },
+  blogs: { type: "BLOG", cta: "Read the blog", fallbackHeader: "Blog article" },
+  "white-paper": { type: "WHITE PAPER", cta: "Read the white paper", fallbackHeader: "White paper" },
+  newsletter: { type: "NEWSLETTER", cta: "Read the newsletter", fallbackHeader: "Newsletter" },
+};
+
+interface RawProofPost {
+  id: string;
+  slug: string;
+  categorySlug: InsightSlug;
+  title?: string | null;
+  tag?: string | null;
+}
+
+/**
+ * Fetches published Sanity posts explicitly tagged with `serviceSlug`
+ * via the 13-checkbox "Related Services" (`services`) field in Sanity Studio.
+ * No keyword guessing — posts only appear when an editor checks the box.
+ */
+export async function getProofInsightsForService(
+  serviceSlug: string
+): Promise<ProofCardItem[]> {
+  const client = getSanityClient();
+  if (!client) return [];
+
+  const rows = await client.fetch<RawProofPost[]>(PROOF_BY_SERVICE_QUERY, {
+    serviceSlug,
+  });
+  if (!Array.isArray(rows) || rows.length === 0) return [];
+
+  return rows.map((row) => {
+    const title = row.title?.trim() ?? "";
+    const lowerTitle = title.toLowerCase();
+    const partner = PARTNER_LOGO_RULES.find((rule) =>
+      lowerTitle.includes(rule.keyword)
+    );
+    const meta = PROOF_TYPE_LABELS[row.categorySlug] ?? PROOF_TYPE_LABELS.blogs;
+    const tag = row.tag?.trim() ?? "";
+
+    return {
+      id: row.id,
+      categorySlug: row.categorySlug,
+      typeLabel: meta.type,
+      headerLabel: tag || meta.fallbackHeader,
+      title,
+      tag,
+      partnerLogo: partner?.src,
+      partnerName: partner?.name,
+      ctaLabel: meta.cta,
+      href: ROUTES.INSIGHT_ARTICLE(row.categorySlug, row.slug),
+    };
+  });
 }
 
 /** Every [section, article] pair, for static generation. */

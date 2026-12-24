@@ -8,6 +8,7 @@ import { ContactModal } from "@/components/common/ContactModal";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ServiceProofSection } from "@/components/services/ServiceProofSection";
+import type { ProofCardItem } from "@/types/insight";
 import { useReveal } from "@/hooks/useReveal";
 import { useStickyHorizontalRail } from "@/hooks/useStickyHorizontalRail";
 import type { ServiceDetailData } from "@/types/service";
@@ -15,6 +16,7 @@ import styles from "./ServiceDetailClient.module.scss";
 
 interface ServiceDetailClientProps {
   service: ServiceDetailData;
+  proofItems: ProofCardItem[];
 }
 
 const SHOW_MORE_CHAR_THRESHOLD = 175;
@@ -24,7 +26,10 @@ function formatPillarTitle(title: string): string {
   return title.replace(" & ", " &\n");
 }
 
-export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
+export function ServiceDetailClient({
+  service,
+  proofItems,
+}: ServiceDetailClientProps) {
   const [contactOpen, setContactOpen] = useState(false);
   const [activePillar, setActivePillar] = useState<string | null>(null);
   const [expandedPillars, setExpandedPillars] = useState<Record<string, boolean>>({});
@@ -315,7 +320,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
           )}
         </section>
 
-        <ServiceProofSection serviceSlug={service.slug} />
+        <ServiceProofSection serviceSlug={service.slug} items={proofItems} />
 
         <BottomCtaBanner
           onOpenContact={openContact}
