@@ -121,3 +121,17 @@ export interface InsightArticleParams {
   slug: InsightSlug;
   article: string;
 }
+
+/** Card rendered in a Service page Proof section (populated from Sanity `services` checkboxes). */
+export interface ProofCardItem {
+  id: string;
+  categorySlug: InsightSlug;
+  typeLabel: string;
+  headerLabel: string;
+  title: string;
+  tag: string;
+  partnerLogo?: string;
+  partnerName?: string;
+  ctaLabel: string;
+  href: string;
+}
