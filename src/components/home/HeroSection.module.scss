@@ -32,7 +32,8 @@
 .hero {
   position: relative;
   margin: 0 auto;
-  max-width: $container-max;
+  width: 100%;
+  max-width: none;
   border-radius: $radius-3xl;
   overflow: hidden;
   background-color: #f4f9ff;
@@ -63,13 +64,14 @@
 .grid {
   position: relative;
   z-index: $z-elevated;
-  margin-top: 2rem;
+  margin: 2rem auto 0;
+  max-width: $container-wide;
   display: grid;
   align-items: center;
   gap: 2.25rem;
 
   @include respond-min($bp-lg) {
-    margin-top: 2.25rem;
+    margin: 2.25rem auto 0;
     grid-template-columns: 1fr 1.08fr;
     gap: 2.5rem;
   }

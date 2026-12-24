@@ -468,6 +468,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           className={railClass}
                         >
                           {isActive && <Play className={styles.railArrow} />}
+                          <span className={styles.railIcon}>
+                            {renderIndustryIcon(ind.href)}
+                          </span>
                           <span>{ind.title}</span>
                         </Link>
                       );
@@ -527,6 +530,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           className={railClass}
                         >
                           {isActive && <Play className={styles.railArrow} />}
+                          <span className={styles.railIcon}>
+                            {renderInsightIcon(insight.href)}
+                          </span>
                           <span>{insight.title}</span>
                         </Link>
                       );

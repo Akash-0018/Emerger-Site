@@ -43,7 +43,7 @@
 }
 
 .heroSection {
-  @include container($container-wide);
+  @include hero-bleed-container;
   padding-top: 0.5rem;
   padding-bottom: 2.5rem;
 }
