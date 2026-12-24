@@ -44,8 +44,6 @@ const CHART_BAR_CLASSES = [
 
 function renderTopDiagramIcon(slug: string) {
   switch (slug) {
-    case "supply-chain":
-      return <Warehouse size={18} />;
     case "retail":
       return <ShoppingBag size={18} />;
     case "healthcare":
@@ -63,8 +61,6 @@ function renderMidDiagramIcon(slug: string) {
   switch (slug) {
     case "banking-financial-services":
       return <CreditCard size={18} />;
-    case "supply-chain":
-      return <Layers size={18} />;
     default:
       return <Database size={18} />;
   }
@@ -107,7 +103,6 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
               alt={industry.heroImageAlt}
               className={styles.heroImage}
             />
-            <div className={styles.heroFade} aria-hidden="true" />
           </div>
 
           <div

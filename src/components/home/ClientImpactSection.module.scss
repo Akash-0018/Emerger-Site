@@ -1,0 +1,442 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+@keyframes impact-slide-from-bottom {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes impact-slide-from-top {
+  from {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.section {
+  overflow-x: clip;
+  padding: 2rem 1.25rem;
+
+  @include respond-min($bp-lg) {
+    padding: 0 3.5rem;
+  }
+}
+
+.stickyTrack {
+  position: relative;
+
+  @include respond-min($bp-lg) {
+    height: 310vh;
+  }
+}
+
+.stickyStage {
+  width: 100%;
+
+  @include respond-min($bp-lg) {
+    position: sticky;
+    top: 4.5rem;
+    padding: 1.5rem 0 2rem;
+  }
+}
+
+.inner {
+  margin: 0 auto;
+  width: 100%;
+  max-width: $container-max;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  @include reveal-base;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay1 {
+  transition-delay: 100ms;
+}
+
+.delay2 {
+  transition-delay: 180ms;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: $font-mono;
+  font-size: 1.5625rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  color: $color-ink;
+}
+
+.eyebrowBar {
+  display: inline-block;
+  width: 3.5px;
+  height: 1.35rem;
+  border-radius: $radius-pill;
+  background-color: $color-blue;
+}
+
+.heading {
+  margin: 0.75rem 0 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @include respond-min($bp-md) {
+    font-size: 2.25rem;
+  }
+}
+
+.headingBlue {
+  color: $color-blue;
+}
+
+/* Dark-blue showcase card */
+.showcaseCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: radial-gradient(
+      circle at 12% 20%,
+      rgba(56, 130, 255, 0.42) 0%,
+      transparent 40%
+    ),
+    linear-gradient(
+      103deg,
+      #195cf6 0%,
+      #0e44df 43.5%,
+      #071e68 43.65%,
+      #04134a 100%
+    );
+  padding: 2.25rem 1.5rem;
+  color: #ffffff;
+  box-shadow: 0 24px 54px -24px rgba(5, 12, 43, 0.45);
+  @include reveal-base;
+
+  @include respond-min($bp-md) {
+    padding: 2.5rem 3.25rem;
+  }
+
+  @include respond-min($bp-lg) {
+    min-height: clamp(280px, 40vh, 370px);
+    display: flex;
+    align-items: center;
+  }
+}
+
+.orbitDecor {
+  pointer-events: none;
+  position: absolute;
+  top: 2rem;
+  left: 1.5rem;
+  width: 34%;
+  height: 8px;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.24) 2.2px,
+    transparent 2.7px
+  );
+  background-size: 15px 8px;
+  background-repeat: repeat-x;
+
+  @include respond-min($bp-md) {
+    top: 2.35rem;
+    left: 3.25rem;
+  }
+}
+
+.showcaseGrid {
+  position: relative;
+  z-index: $z-base;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  will-change: transform, opacity;
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 3rem;
+  }
+}
+
+.slideFromBottom {
+  animation: impact-slide-from-bottom 0.55s $ease-executive both;
+}
+
+.slideFromTop {
+  animation: impact-slide-from-top 0.55s $ease-executive both;
+}
+
+.metricCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  @include respond-min($bp-lg) {
+    padding-right: 2.5rem;
+  }
+}
+
+.stepDots {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.stepDot {
+  width: 0.42rem;
+  height: 0.42rem;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  transition: transform 0.25s $ease-executive, background-color 0.25s ease;
+}
+
+.stepDotCurrent {
+  background-color: #ffffff;
+  transform: scale(1.15);
+}
+
+.stepDotRing {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: 0.15rem;
+  border-radius: $radius-pill;
+  border: 2px solid rgba(147, 197, 253, 0.9);
+  background-color: transparent;
+}
+
+.metricDisplay {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+
+.metricTop {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+
+  @include respond-min($bp-md) {
+    font-size: 3.15rem;
+  }
+}
+
+.metricBottomLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metricArrow {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #60a5fa;
+}
+
+.metricBottom {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+
+  @include respond-min($bp-md) {
+    font-size: 3.15rem;
+  }
+}
+
+.metricCaption {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.quoteCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  @include respond-min($bp-lg) {
+    padding-left: 1.5rem;
+  }
+}
+
+.quoteMark {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 0.75;
+  color: rgba(125, 180, 255, 0.85);
+  margin-bottom: 0.9rem;
+}
+
+.quoteText {
+  margin: 0;
+  max-width: 32.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #f8fafc;
+
+  @include respond-min($bp-md) {
+    font-size: 1.125rem;
+  }
+}
+
+.quoteHighlight {
+  color: #60a5fa;
+}
+
+.authorBlock {
+  margin-top: 2rem;
+  padding-top: 1.15rem;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.authorRole {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.authorCompany {
+  font-size: 0.8rem;
+  color: rgba(191, 219, 254, 0.74);
+}
+
+/* Bottom 4-column interactive tab strip */
+.tabsRow {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  @include reveal-base;
+
+  @include respond-min($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @include respond-min($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.tabBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.25rem 0.45rem;
+  text-align: left;
+  cursor: pointer;
+  color: $color-muted;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-ink;
+  }
+}
+
+.tabTopLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  border-radius: $radius-pill;
+  background-color: $color-line;
+  transition: background-color 0.25s ease, height 0.25s ease;
+}
+
+.tabBtnActive {
+  color: $color-blue;
+
+  .tabTopLine {
+    height: 3px;
+    background-color: $color-blue;
+  }
+
+  .tabNum,
+  .tabSector {
+    color: $color-ink;
+  }
+}
+
+.tabMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: $color-muted;
+}
+
+.tabLabelRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tabLabel {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tabChevron {
+  flex-shrink: 0;
+  color: $color-blue;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideFromBottom,
+  .slideFromTop {
+    animation: none;
+  }
+}

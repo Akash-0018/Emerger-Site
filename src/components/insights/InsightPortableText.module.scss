@@ -1,0 +1,337 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.body {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: $color-ink;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.paragraph {
+  margin: 0 0 1.15rem;
+  color: $color-ink;
+}
+
+/* Sub-headings use the accent blue (#1A4DFF) asked for by marketing */
+.h2 {
+  margin: 2.5rem 0 0.9rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: $color-heading-accent;
+
+  @include respond-min($bp-md) {
+    font-size: 1.6rem;
+  }
+}
+
+.h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: $color-heading-accent;
+}
+
+.h4 {
+  margin: 1.6rem 0 0.6rem;
+  font-size: 1.075rem;
+  font-weight: 700;
+  color: $color-heading-accent;
+}
+
+.h5 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $color-heading-accent;
+}
+
+.list {
+  margin: 0 0 1.25rem;
+  padding-left: 1.35rem;
+  color: $color-ink;
+
+  li {
+    margin-bottom: 0.55rem;
+    padding-left: 0.2rem;
+  }
+
+  li::marker {
+    color: $color-blue;
+  }
+}
+
+/* Pull quote: centered, italic, accent blue. A quote followed by its
+   "— Name" attribution is stored as two consecutive blockquote blocks. */
+.quote {
+  margin: 2rem auto;
+  max-width: 40rem;
+  padding: 0 0.5rem;
+  text-align: center;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: $color-heading-accent;
+
+  strong {
+    font-weight: 800;
+  }
+
+  & + & {
+    margin-top: -1rem;
+  }
+}
+
+.link {
+  color: $color-blue;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: $color-blue-deep;
+  }
+}
+
+.figure {
+  margin: 2rem 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: $radius-lg;
+  border: 1px solid $color-line;
+}
+
+/* Icons, avatars and small photos: keep their own width, never stretched */
+.figureSmall {
+  margin: 1rem 0;
+}
+
+.imageSmall {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Columns (migrated WordPress layouts, mainly newsletters) */
+.columns {
+  margin: 1.75rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+
+  @include respond-min($bp-md) {
+    gap: 1.75rem;
+  }
+}
+
+.cols2 {
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cols3 {
+  @include respond-min($bp-sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.cols4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+
+  @include respond-min($bp-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.columnsTop {
+  align-items: start;
+}
+
+.column {
+  min-width: 0;
+  text-align: left; // don't inherit a centered parent column
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  .figure {
+    margin: 0 0 1rem;
+  }
+}
+
+.columnCenter {
+  text-align: center;
+
+  .figureSmall,
+  .figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Icon + label tile, e.g. "Added new clients across different verticals" */
+.columnCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background-color: #ffffff;
+  padding: 1.25rem 1rem;
+  box-shadow: 0 10px 24px -16px rgba(11, 27, 63, 0.35);
+
+  .figureSmall {
+    margin: 0;
+  }
+
+  .imageSmall {
+    width: 3.25rem;
+  }
+
+  .h4,
+  .h5,
+  .paragraph {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: $color-ink;
+  }
+}
+
+/* Small icon beside text in one white card, e.g. Q1 2025 "Our open roles" */
+.mediaCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background-color: #ffffff;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 10px 24px -16px rgba(11, 27, 63, 0.35);
+  text-align: left;
+}
+
+.mediaCardIcon {
+  flex: 0 0 auto;
+
+  .figureSmall {
+    margin: 0;
+  }
+
+  .imageSmall {
+    width: 3rem;
+  }
+}
+
+.mediaCardText {
+  min-width: 0;
+
+  .paragraph {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: $color-muted;
+
+    strong {
+      color: $color-ink;
+    }
+  }
+}
+
+.caption {
+  margin-top: 0.55rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: $color-muted;
+}
+
+/* Bold first caption line, e.g. a new hire's name above their role */
+.captionTitle {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.tableWrap {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.55;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid $color-line;
+  }
+
+  th {
+    background-color: $color-chip;
+    font-weight: 700;
+    color: $color-ink;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    color: $color-ink;
+    white-space: nowrap;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.embedWrap {
+  margin: 1.75rem 0;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+
+  @include respond-min($bp-md) {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

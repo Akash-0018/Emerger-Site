@@ -7,6 +7,7 @@ import { BottomCtaBanner } from "@/components/common/BottomCtaBanner";
 import { ContactModal } from "@/components/common/ContactModal";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ServiceProofSection } from "@/components/services/ServiceProofSection";
 import { useReveal } from "@/hooks/useReveal";
 import { useStickyHorizontalRail } from "@/hooks/useStickyHorizontalRail";
 import type { ServiceDetailData } from "@/types/service";
@@ -313,6 +314,8 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
             </div>
           )}
         </section>
+
+        <ServiceProofSection serviceSlug={service.slug} />
 
         <BottomCtaBanner
           onOpenContact={openContact}

@@ -95,35 +95,13 @@ const FOOTER_SERVICES: FooterLinkEntry[] = [
 const DELAY_CLASSES = [styles.delay0, styles.delay1, styles.delay2];
 
 function FlagBadge({ code }: { code: string }) {
-  if (code === "US") {
-    return (
-      <svg viewBox="0 0 36 24" className={styles.flagSvg}>
-        <rect width="36" height="24" fill="#fff" />
-        {[0, 4, 8, 12, 16, 20].map((y) => (
-          <rect key={y} y={y} width="36" height="2" fill="#B22234" />
-        ))}
-        <rect width="16" height="13" fill="#3C3B6E" />
-      </svg>
-    );
-  }
-  if (code === "AE") {
-    return (
-      <svg viewBox="0 0 36 24" className={styles.flagSvg}>
-        <rect width="36" height="8" fill="#00732F" />
-        <rect y="8" width="36" height="8" fill="#fff" />
-        <rect y="16" width="36" height="8" fill="#000" />
-        <rect width="9" height="24" fill="#FF0000" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 36 24" className={styles.flagSvg}>
-      <rect width="36" height="8" fill="#FF9933" />
-      <rect y="8" width="36" height="8" fill="#fff" />
-      <rect y="16" width="36" height="8" fill="#138808" />
-      <circle cx="18" cy="12" r="2.8" stroke="#000080" strokeWidth="1" fill="none" />
-    </svg>
-  );
+  const flagMap: Record<string, { src: string; alt: string }> = {
+    US: { src: "/media/flag-us.png", alt: "United States flag" },
+    AE: { src: "/media/flag-ae.png", alt: "Dubai / UAE flag" },
+    IN: { src: "/media/flag-in.png", alt: "India flag" },
+  };
+  const flag = flagMap[code] ?? flagMap.IN;
+  return <img src={flag.src} alt={flag.alt} className={styles.flagSvg} />;
 }
 
 interface FooterLinkColumnProps {

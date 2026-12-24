@@ -1,0 +1,119 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+@keyframes client-logos-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.section {
+  padding: 1.5rem 1.25rem 0.75rem;
+
+  @include respond-min($bp-md) {
+    padding: 2rem 1.25rem 1rem;
+  }
+}
+
+.viewport {
+  position: relative;
+  margin: 0 auto;
+  max-width: $container-max;
+  overflow: hidden;
+  padding: 1.15rem 0;
+  @include reveal-base;
+
+  &:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.edgeFade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 100%;
+  width: clamp(4.5rem, 16vw, 15rem);
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.edgeFadeLeft {
+  left: 0;
+}
+
+.edgeFadeRight {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: client-logos-marquee 52s linear infinite;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 3.25rem;
+  padding-right: 3.25rem;
+
+  @include respond-min($bp-lg) {
+    gap: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}
+
+.logoItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.9;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s $ease-executive,
+    filter 0.3s ease;
+
+  &:hover {
+    opacity: 1;
+    transform: translateY(-7px) scale(1.06);
+    filter: drop-shadow(0 10px 16px rgba(10, 42, 158, 0.14));
+  }
+}
+
+.logoImg {
+  display: block;
+  height: 2.35rem;
+  width: auto;
+  max-width: 10.5rem;
+  object-fit: contain;
+
+  @include respond-min($bp-md) {
+    height: 2.75rem;
+    max-width: 11.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

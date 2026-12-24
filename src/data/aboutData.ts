@@ -95,12 +95,12 @@ export const RECOGNITIONS: RecognitionsContent = {
   },
   secondary: [
     {
-      pill: "Entrepreneur",
+      pill: "Entrepreneur • 2023",
       title: "Emerging Entrepreneur\nof the Year – American Tech Entrepreneur Association",
       image: "/media/about-award-atea.png",
     },
     {
-      pill: "Alumni",
+      pill: "Alumni • 2026",
       title: "Outstanding Alumni\nof Park College of Engineering & Technology",
       image: "/media/about-award-pcet.png",
     },
@@ -138,10 +138,6 @@ export const EMERGERE_WAY_SLIDES: EmergereWaySlide[] = [
   {
     num: "05",
     title: "Certified Great\nPlace to Work",
-    overlayPhotos: [
-      "/media/gptw-badge-1.png",
-      "/media/gptw-badge-2.png",
-      "/media/gptw-badge-3.png",
-    ],
+    overlayPhoto: "/media/about-way-05-photo.png",
   },
 ];
