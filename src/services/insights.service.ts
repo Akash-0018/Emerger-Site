@@ -239,7 +239,7 @@ export async function getRelatedInsights(
 }
 
 const PROOF_BY_SERVICE_QUERY = `*[_type == "post"
-  && contentType in ["caseStudy", "blog", "whitePaper"]
+  && contentType in ["caseStudy", "blog", "whitePaper", "newsletter"]
   && defined(slug.current)
   && $serviceSlug in services
 ] | order(publishedAt desc) {
