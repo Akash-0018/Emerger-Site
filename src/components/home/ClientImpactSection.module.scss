@@ -28,7 +28,7 @@
   padding: 2rem 1.25rem;
 
   @include respond-min($bp-lg) {
-    padding: 0 1.25rem;
+    padding: 0 3.5rem;
   }
 }
 
@@ -45,11 +45,8 @@
 
   @include respond-min($bp-lg) {
     position: sticky;
-    top: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 2.5rem 0;
+    top: 4.5rem;
+    padding: 1.5rem 0 2rem;
   }
 }
 
@@ -61,7 +58,7 @@
 
 .header {
   text-align: center;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   @include reveal-base;
 }
 
@@ -86,30 +83,34 @@
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  justify-content: center;
+  gap: 0.65rem;
   font-family: $font-mono;
-  font-size: 0.8125rem;
+  font-size: 1.5625rem;
   font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
   color: $color-ink;
 }
 
 .eyebrowBar {
   display: inline-block;
-  width: 2.5px;
-  height: 0.9rem;
+  width: 3.5px;
+  height: 1.35rem;
   border-radius: $radius-pill;
   background-color: $color-blue;
 }
 
 .heading {
   margin: 0.75rem 0 0;
-  font-size: 1.875rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: $color-ink;
 
   @include respond-min($bp-md) {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
   }
 }
 
@@ -117,58 +118,64 @@
   color: $color-blue;
 }
 
-.subtitle {
-  margin: 0.5rem 0 0;
-  font-size: 0.875rem;
-  color: $color-muted;
-}
-
 /* Dark-blue showcase card */
 .showcaseCard {
   position: relative;
   overflow: hidden;
-  border-radius: $radius-2xl;
+  border-radius: 1.15rem;
   background: radial-gradient(
-      circle at 14% 85%,
-      rgba(20, 81, 245, 0.55) 0%,
-      transparent 44%
+      circle at 12% 20%,
+      rgba(56, 130, 255, 0.42) 0%,
+      transparent 40%
     ),
-    radial-gradient(
-      circle at 86% 24%,
-      rgba(37, 99, 235, 0.4) 0%,
-      transparent 48%
-    ),
-    linear-gradient(135deg, #06288f 0%, #051c66 48%, #031040 100%);
-  padding: 2rem 1.5rem;
+    linear-gradient(
+      103deg,
+      #195cf6 0%,
+      #0e44df 43.5%,
+      #071e68 43.65%,
+      #04134a 100%
+    );
+  padding: 2.25rem 1.5rem;
   color: #ffffff;
-  box-shadow: 0 28px 60px -24px rgba(5, 12, 43, 0.5);
+  box-shadow: 0 24px 54px -24px rgba(5, 12, 43, 0.45);
   @include reveal-base;
 
   @include respond-min($bp-md) {
-    padding: 3rem 3.5rem;
+    padding: 2.5rem 3.25rem;
+  }
+
+  @include respond-min($bp-lg) {
+    min-height: clamp(280px, 40vh, 370px);
+    display: flex;
+    align-items: center;
   }
 }
 
 .orbitDecor {
   pointer-events: none;
   position: absolute;
-  inset: 0;
+  top: 2rem;
+  left: 1.5rem;
+  width: 34%;
+  height: 8px;
   background-image: radial-gradient(
-    rgba(147, 197, 253, 0.22) 1px,
-    transparent 1px
+    circle,
+    rgba(255, 255, 255, 0.24) 2.2px,
+    transparent 2.7px
   );
-  background-size: 20px 20px;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, transparent 52%);
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.4) 0%,
-    transparent 52%
-  );
+  background-size: 15px 8px;
+  background-repeat: repeat-x;
+
+  @include respond-min($bp-md) {
+    top: 2.35rem;
+    left: 3.25rem;
+  }
 }
 
 .showcaseGrid {
   position: relative;
   z-index: $z-base;
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
@@ -176,7 +183,7 @@
   will-change: transform, opacity;
 
   @include respond-min($bp-lg) {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 0.82fr 1.18fr;
     gap: 3rem;
   }
 }
@@ -196,31 +203,40 @@
 
   @include respond-min($bp-lg) {
     padding-right: 2.5rem;
-    border-right: 1px solid rgba(255, 255, 255, 0.14);
   }
 }
 
 .stepDots {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 1.5rem;
+  gap: 0.42rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .stepDot {
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.42rem;
+  height: 0.42rem;
   padding: 0;
   border: 0;
   border-radius: $radius-pill;
-  background-color: rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.88);
   cursor: pointer;
-  transition: width 0.25s $ease-executive, background-color 0.25s ease;
+  transition: transform 0.25s $ease-executive, background-color 0.25s ease;
 }
 
-.stepDotActive {
-  width: 1.15rem;
+.stepDotCurrent {
   background-color: #ffffff;
+  transform: scale(1.15);
+}
+
+.stepDotRing {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: 0.15rem;
+  border-radius: $radius-pill;
+  border: 2px solid rgba(147, 197, 253, 0.9);
+  background-color: transparent;
 }
 
 .metricDisplay {
@@ -264,35 +280,40 @@
 }
 
 .metricCaption {
-  margin-top: 0.75rem;
+  margin-top: 1.25rem;
   font-size: 0.875rem;
-  font-weight: 600;
-  color: rgba(219, 234, 254, 0.82);
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .quoteCol {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
+  @include respond-min($bp-lg) {
+    padding-left: 1.5rem;
+  }
 }
 
 .quoteMark {
-  font-size: 3rem;
+  font-size: 2.75rem;
   font-weight: 800;
   line-height: 0.75;
-  color: rgba(147, 197, 253, 0.75);
-  margin-bottom: 0.75rem;
+  color: rgba(125, 180, 255, 0.85);
+  margin-bottom: 0.9rem;
 }
 
 .quoteText {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.55;
+  max-width: 32.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
   color: #f8fafc;
 
   @include respond-min($bp-md) {
-    font-size: 1.35rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -301,7 +322,10 @@
 }
 
 .authorBlock {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.15rem;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -320,7 +344,7 @@
 
 /* Bottom 4-column interactive tab strip */
 .tabsRow {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
@@ -333,7 +357,7 @@
 
   @include respond-min($bp-lg) {
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
+    gap: 1.75rem;
   }
 }
 
@@ -345,7 +369,7 @@
   gap: 0.4rem;
   border: 0;
   background: transparent;
-  padding: 1rem 0.25rem 0.75rem;
+  padding: 0.65rem 0.25rem 0.45rem;
   text-align: left;
   cursor: pointer;
   color: $color-muted;
@@ -361,22 +385,23 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 1.5px;
   border-radius: $radius-pill;
   background-color: $color-line;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.25s ease, height 0.25s ease;
 }
 
 .tabBtnActive {
   color: $color-blue;
 
   .tabTopLine {
+    height: 3px;
     background-color: $color-blue;
   }
 
   .tabNum,
   .tabSector {
-    color: $color-blue;
+    color: $color-ink;
   }
 }
 

@@ -162,9 +162,6 @@ export function ClientImpactSection() {
                 What changed for{" "}
                 <span className={styles.headingBlue}>our clients.</span>
               </h2>
-              <p className={styles.subtitle}>
-                Four outcomes. In our clients’ own words.
-              </p>
             </div>
 
             <div
@@ -190,10 +187,12 @@ export function ClientImpactSection() {
                         onClick={() => selectSlide(idx)}
                         aria-label={`View outcome ${item.num}`}
                         className={`${styles.stepDot} ${
-                          idx === activeIdx ? styles.stepDotActive : ""
+                          idx === activeIdx ? styles.stepDotCurrent : ""
                         }`}
                       />
                     ))}
+                    <span className={styles.stepDot} />
+                    <span className={styles.stepDotRing} />
                   </div>
 
                   <div className={styles.metricDisplay}>

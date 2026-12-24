@@ -48,7 +48,7 @@ export function HomeClient() {
           <StatsBento />
         </div>
         <div className={styles.stickySpacer} aria-hidden="true" />
-        <div className={styles.scrollingSheet}>
+        <div className={styles.scrollingSheet} data-scrolling-sheet="true">
           <ServicesBento onOpenContact={() => setContactOpen(true)} />
           <ClientImpactSection />
           <PartnerEcosystem />

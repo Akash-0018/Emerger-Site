@@ -269,16 +269,16 @@ export const GPTW_BADGES = [
 ];
 
 export const GPTW_GALLERY_PHOTOS = [
-  { src: "/media/gptw-diwali-celebration.png", alt: "Emergere Diwali Celebration" },
-  { src: "/media/gptw-womens-day.png", alt: "Emergere Women's Day Celebration" },
-  { src: "/media/gptw-cricket-league.png", alt: "Emergere Cricket League" },
-  { src: "/media/gptw-team-hike.png", alt: "Emergere Team Hike" },
-  { src: "/media/gptw-team-games.png", alt: "Emergere Team Games & Recreation" },
-  { src: "/media/gptw-team-discussion.png", alt: "Emergere Team Collaboration" },
-  { src: "/media/gptw-badminton-match.png", alt: "Emergere Badminton Tournament" },
-  { src: "/media/gptw-tech-conference.png", alt: "Emergere Tech Conference" },
-  { src: "/media/gptw-carrom-break.png", alt: "Emergere Carrom & Break Time" },
-  { src: "/media/gptw-fun-friday.png", alt: "Emergere Fun Friday Games" },
+  { src: "/media/gptw-tile-1.png", alt: "Emergere Culture Highlight 1" },
+  { src: "/media/gptw-tile-2.png", alt: "Emergere Culture Highlight 2" },
+  { src: "/media/gptw-tile-3.png", alt: "Emergere Culture Highlight 3" },
+  { src: "/media/gptw-tile-4.png", alt: "Emergere Culture Highlight 4" },
+  { src: "/media/gptw-tile-5.png", alt: "Emergere Culture Highlight 5" },
+  { src: "/media/gptw-tile-6.png", alt: "Emergere Culture Highlight 6" },
+  { src: "/media/gptw-tile-7.png", alt: "Emergere Culture Highlight 7" },
+  { src: "/media/gptw-tile-8.png", alt: "Emergere Culture Highlight 8" },
+  { src: "/media/gptw-tile-9.png", alt: "Emergere Culture Highlight 9" },
+  { src: "/media/gptw-tile-10.png", alt: "Emergere Culture Highlight 10" },
 ];
 
 export const PARTNERS = [

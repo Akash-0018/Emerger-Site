@@ -138,10 +138,6 @@ export const EMERGERE_WAY_SLIDES: EmergereWaySlide[] = [
   {
     num: "05",
     title: "Certified Great\nPlace to Work",
-    overlayPhotos: [
-      "/media/gptw-badge-1.png",
-      "/media/gptw-badge-2.png",
-      "/media/gptw-badge-3.png",
-    ],
+    overlayPhoto: "/media/about-way-05-photo.png",
   },
 ];

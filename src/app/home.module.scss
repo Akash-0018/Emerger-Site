@@ -14,11 +14,11 @@
 }
 
 .stickySpacer {
-  height: 8vh;
+  height: 32vh;
   pointer-events: none;
 
   @include respond-min($bp-md) {
-    height: 12vh;
+    height: 44vh;
   }
 }
 

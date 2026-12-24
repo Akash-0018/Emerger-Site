@@ -35,7 +35,7 @@ export const CAREERS_HERO: CareersHeroContent = {
   description:
     "At Emergere, your work is seen, your ideas are heard, and your growth is personal. Join us to solve real data,\nAI, and engineering problems for clients across industries.",
   ctaLabel: "See open roles",
-  heroImage: "/media/careers-hero-team.png",
+  heroImage: "/media/careers-hero-team.jpg",
   heroImageAlt: "Emergere Technologies team",
 };
 
@@ -64,7 +64,7 @@ export const CULTURE_CARDS: CultureCardItem[] = [
   {
     title: "Room to breathe",
     description: "We respect your life outside work.",
-    image: "/media/careers-room-breathe.jpg",
+    image: "/media/careers-room-breathe.png",
     alt: "Emergere team sports and community event",
   },
 ];

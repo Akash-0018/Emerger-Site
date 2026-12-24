@@ -103,7 +103,6 @@ export function IndustryDetailClient({ industry }: IndustryDetailClientProps) {
               alt={industry.heroImageAlt}
               className={styles.heroImage}
             />
-            <div className={styles.heroFade} aria-hidden="true" />
           </div>
 
           <div

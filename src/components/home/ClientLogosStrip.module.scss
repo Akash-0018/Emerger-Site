@@ -23,7 +23,7 @@
   margin: 0 auto;
   max-width: $container-max;
   overflow: hidden;
-  padding: 0.75rem 0;
+  padding: 1.15rem 0;
   @include reveal-base;
 
   &:hover .track {
@@ -66,7 +66,7 @@
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: client-logos-marquee 26s linear infinite;
+  animation: client-logos-marquee 52s linear infinite;
 }
 
 .group {
@@ -87,11 +87,15 @@
   justify-content: center;
   flex-shrink: 0;
   opacity: 0.9;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s $ease-executive,
+    filter 0.3s ease;
 
   &:hover {
     opacity: 1;
-    transform: translateY(-2px);
+    transform: translateY(-7px) scale(1.06);
+    filter: drop-shadow(0 10px 16px rgba(10, 42, 158, 0.14));
   }
 }
 

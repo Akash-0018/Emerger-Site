@@ -234,7 +234,6 @@ export function CareersClient() {
               alt={CAREERS_HERO.heroImageAlt}
               className={styles.heroImage}
             />
-            <div className={styles.heroFade} aria-hidden="true" />
           </div>
 
           <div

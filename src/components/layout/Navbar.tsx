@@ -154,17 +154,30 @@ export function Navbar({ onOpenContact }: NavbarProps) {
     return () => window.removeEventListener("hashchange", syncHash);
   }, [pathname]);
 
+  const blurNavFocus = () => {
+    const active = document.activeElement;
+    if (
+      active instanceof HTMLElement &&
+      (inlineNavRef.current?.contains(active) ||
+        floatingNavRef.current?.contains(active))
+    ) {
+      active.blur();
+    }
+  };
+
   useEffect(() => {
     const handlePointerDown = (e: PointerEvent) => {
       if (!(e.target instanceof Node)) return;
       const inInline = inlineNavRef.current?.contains(e.target) ?? false;
       const inFloating = floatingNavRef.current?.contains(e.target) ?? false;
       if (!inInline && !inFloating) {
+        blurNavFocus();
         setOpenMenu(null);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        blurNavFocus();
         setOpenMenu(null);
       }
     };
@@ -210,6 +223,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
   };
 
   const closeMenus = () => {
+    blurNavFocus();
     hoverOpenedRef.current = false;
     setOpenMenu(null);
     syncMenuIndicesToRoute();
@@ -310,7 +324,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                             key={cat.title}
                             href={cat.href}
                             onMouseEnter={() => setActiveServiceIdx(idx)}
-                            onClick={() => setOpenMenu(null)}
+                            onClick={closeMenus}
                             className={railClass}
                           >
                             {isActive && <Play className={styles.railArrow} />}
@@ -346,7 +360,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           href={sub.href ?? ROUTES.SERVICES}
                           target={isExternal ? "_blank" : undefined}
                           rel={isExternal ? "noopener noreferrer" : undefined}
-                          onClick={() => setOpenMenu(null)}
+                          onClick={closeMenus}
                           className={`${styles.subLink} ${
                             isSubActive ? styles.subLinkActive : ""
                           }`}
@@ -406,7 +420,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                           key={ind.title}
                           href={ind.href ?? ROUTES.TESTIMONIALS}
                           onMouseEnter={() => setActiveIndustryIdx(idx)}
-                          onClick={() => setOpenMenu(null)}
+                          onClick={closeMenus}
                           className={railClass}
                         >
                           {isActive && <Play className={styles.railArrow} />}
@@ -465,7 +479,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                             ROUTES.INSIGHTS_DETAIL("case-study")
                           }
                           onMouseEnter={() => setActiveInsightIdx(idx)}
-                          onClick={() => setOpenMenu(null)}
+                          onClick={closeMenus}
                           className={railClass}
                         >
                           {isActive && <Play className={styles.railArrow} />}
