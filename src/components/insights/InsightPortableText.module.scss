@@ -2,9 +2,11 @@
 @use '@/styles/mixins' as *;
 
 .body {
+  max-width: 100%;
   font-size: 1rem;
   line-height: 1.75;
   color: $color-ink;
+  overflow-wrap: anywhere;
 
   > :first-child {
     margin-top: 0;
@@ -95,6 +97,8 @@
   color: $color-blue;
   text-decoration: underline;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 
   &:hover {
     color: $color-blue-deep;

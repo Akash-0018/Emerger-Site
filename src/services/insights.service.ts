@@ -247,7 +247,9 @@ const PROOF_BY_SERVICE_QUERY = `*[_type == "post"
   "slug": slug.current,
   "categorySlug": ${CATEGORY_SLUG},
   title,
-  tag
+  tag,
+  "imageUrl": mainImage.asset->url,
+  "imageAlt": mainImage.alt
 }`;
 
 const PARTNER_LOGO_RULES: Array<{ keyword: string; src: string; name: string }> = [
@@ -270,6 +272,8 @@ interface RawProofPost {
   categorySlug: InsightSlug;
   title?: string | null;
   tag?: string | null;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
 }
 
 /**
@@ -301,9 +305,11 @@ export async function getProofInsightsForService(
       id: row.id,
       categorySlug: row.categorySlug,
       typeLabel: meta.type,
-      headerLabel: tag || meta.fallbackHeader,
+      headerLabel: partner ? (tag || meta.fallbackHeader) : meta.fallbackHeader,
       title,
       tag,
+      thumbnailUrl: row.imageUrl ?? undefined,
+      thumbnailAlt: row.imageAlt?.trim() || title,
       partnerLogo: partner?.src,
       partnerName: partner?.name,
       ctaLabel: meta.cta,
