@@ -20,11 +20,15 @@ import { ApplicationModal } from "./ApplicationModal";
 import {
   CAREERS_HERO,
   CULTURE_CARDS,
+  INTERNSHIP_ROLE,
   ROLE_CATEGORIES,
-  type JobOpening,
 } from "@/data/careersData";
 import { useReveal } from "@/hooks/useReveal";
-import { API_ROUTES } from "@/lib/routes";
+import {
+  getCareerJobs,
+  submitCareerApplication,
+} from "@/services/careers.service";
+import type { CareerJobItem } from "@/types/careers";
 import { getErrorMessage } from "@/utils/errorUtils";
 import styles from "./CareersClient.module.scss";
 
@@ -37,22 +41,12 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
 
-interface JobContentBlock {
-  type: "heading" | "subheading" | "paragraph" | "bullet" | "subbullet";
-  text: string;
-}
-
-type CareerJobItem = Omit<JobOpening, "id" | "type"> & {
-  id: string | number;
-  type: "Full-time" | "Contract" | "Contract-to-hire" | "Internship";
-  notice?: string;
-  contentBlocks?: JobContentBlock[];
-};
-
 export function CareersClient() {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [applicationRole, setApplicationRole] = useState<string | null>(null);
-  const [applicationJobId, setApplicationJobId] = useState<string | number>("940");
+  const [applicationJobId, setApplicationJobId] = useState<string | number>(
+    INTERNSHIP_ROLE.jobId
+  );
   const [selectedRole, setSelectedRole] = useState<CareerJobItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All roles");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -74,19 +68,16 @@ export function CareersClient() {
   useEffect(() => {
     let active = true;
     setJobsError("");
-    fetch(API_ROUTES.JOBS, { cache: "no-store" })
-      .then((res) => res.json())
-      .then((data: { ok?: boolean; jobs?: CareerJobItem[]; error?: string }) => {
-        if (!active) return;
-        if (data?.ok && Array.isArray(data.jobs)) {
-          setJobs(data.jobs);
-        } else {
-          setJobsError(data?.error || "Unable to load open roles right now.");
-        }
+    getCareerJobs()
+      .then((list) => {
+        if (active) setJobs(list);
       })
-      .catch(() => {
+      .catch((err) => {
         if (active) {
-          setJobsError("Unable to load open roles right now. Please try again later.");
+          setJobsError(
+            getErrorMessage(err) ||
+              "Unable to load open roles right now. Please try again later."
+          );
         }
       })
       .finally(() => {
@@ -134,24 +125,14 @@ export function CareersClient() {
     }
     setInternSubmitting(true);
     try {
-      const fd = new FormData();
-      fd.append("candidateName", internName.trim());
-      fd.append("candidateEmail", internEmail.trim());
-      fd.append("jobTitle", "Internship");
-      fd.append("jobId", "940");
-      fd.append("aboutCandidate", internNote.trim());
-      fd.append("resume", internResume, internResume.name);
-
-      const res = await fetch(API_ROUTES.CAREERS_APPLY, {
-        method: "POST",
-        body: fd,
+      await submitCareerApplication({
+        candidateName: internName,
+        candidateEmail: internEmail,
+        jobTitle: INTERNSHIP_ROLE.title,
+        jobId: INTERNSHIP_ROLE.jobId,
+        aboutCandidate: internNote,
+        resume: internResume,
       });
-      const data = (await res.json().catch(() => null)) as {
-        error?: string;
-      } | null;
-      if (!res.ok) {
-        throw new Error(data?.error || "Upload failed. Please try again.");
-      }
       setInternDone(true);
       setInternName("");
       setInternEmail("");

@@ -28,6 +28,11 @@ export interface JobOpening {
   skills: string[];
 }
 
+export const INTERNSHIP_ROLE = {
+  title: "Internship",
+  jobId: "940",
+} as const;
+
 export const CAREERS_HERO: CareersHeroContent = {
   badge: "Careers",
   titlePrefix: "Come build something that’s",
