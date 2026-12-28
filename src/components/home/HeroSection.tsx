@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Database, PieChart } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { ROUTES } from "@/lib/routes";
 import styles from "./HeroSection.module.scss";
@@ -159,11 +159,19 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
                   className={`${styles.floatWrap} ${styles.floatDecisions}`}
                 >
                   <div className={`${styles.floatCard} ${styles.floatAnimA}`}>
-                    <img
-                      src="/media/home-hero-card-decisions.png"
-                      alt="Data to Decisions — Turning complex data into meaningful insights"
-                      className={styles.floatImg}
-                    />
+                    <div className={styles.decisionHeader}>
+                      <span className={styles.floatIconBox} aria-hidden="true">
+                        <PieChart size={15} strokeWidth={2.1} />
+                      </span>
+                      <span className={styles.intelligencePill}>
+                        <span className={styles.intelligenceDot} />
+                        Intelligence
+                      </span>
+                    </div>
+                    <div className={styles.decisionTitle}>Data to Decisions</div>
+                    <div className={styles.decisionSub}>
+                      Turning complex data into meaningful insights.
+                    </div>
                   </div>
                 </div>
 
@@ -174,11 +182,24 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
                   className={`${styles.floatWrap} ${styles.floatAvailability}`}
                 >
                   <div className={`${styles.floatCard} ${styles.floatAnimB}`}>
-                    <img
-                      src="/media/home-hero-card-availability.png"
-                      alt="Data Availability — Days to Hours"
-                      className={styles.floatImg}
-                    />
+                    <div className={styles.availabilityHeader}>
+                      <span className={styles.floatIconBox} aria-hidden="true">
+                        <Database size={15} strokeWidth={2.1} />
+                      </span>
+                      <span className={styles.availabilityEyebrow}>
+                        DATA AVAILABILITY
+                      </span>
+                    </div>
+                    <div className={styles.availabilityMetric}>
+                      <span>Days</span>
+                      <span className={styles.availabilityArrow} aria-hidden="true">
+                        →
+                      </span>
+                      <span className={styles.availabilityHours}>Hours</span>
+                    </div>
+                    <div className={styles.availabilityTrack} aria-hidden="true">
+                      <span className={styles.availabilityFill} />
+                    </div>
                   </div>
                 </div>
               </div>

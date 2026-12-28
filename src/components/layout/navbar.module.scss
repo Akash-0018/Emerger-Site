@@ -542,6 +542,11 @@
     top: 3.5rem;
   }
 
+  @include respond-min($bp-md) {
+    left: auto;
+    width: 26rem;
+  }
+
   @include respond-min($bp-lg) {
     display: none;
   }

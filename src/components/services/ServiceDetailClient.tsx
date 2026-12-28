@@ -20,6 +20,12 @@ interface ServiceDetailClientProps {
 }
 
 const SHOW_MORE_CHAR_THRESHOLD = 175;
+const SERVICES_WITHOUT_PILLAR_FOOTER = new Set([
+  "erp-services",
+  "cloud-platform-services",
+  "cloud-security-governance",
+  "infrastructure-services",
+]);
 
 function formatPillarTitle(title: string): string {
   if (title.includes("\n")) return title;
@@ -39,10 +45,12 @@ export function ServiceDetailClient({
   const { ref: erpRef, visible: erpVisible } = useReveal<HTMLDivElement>(0.12, true);
 
   const isCarousel = service.valuePillars.length > 3;
-  const isErpService = service.slug === "erp-services";
-  const hasExpandablePillars = service.valuePillars.some(
-    (pillar) => pillar.description.length > SHOW_MORE_CHAR_THRESHOLD
-  );
+  const hidePillarFooter = SERVICES_WITHOUT_PILLAR_FOOTER.has(service.slug);
+  const hasExpandablePillars =
+    !hidePillarFooter &&
+    service.valuePillars.some(
+      (pillar) => pillar.description.length > SHOW_MORE_CHAR_THRESHOLD
+    );
   const { trackRef, stageRef, viewportRef, railRef, isDragging } =
     useStickyHorizontalRail({
       enabled: isCarousel,
@@ -170,6 +178,7 @@ export function ServiceDetailClient({
                   >
                     {service.valuePillars.map((pillar, idx) => {
                       const canExpand =
+                        !hidePillarFooter &&
                         pillar.description.length > SHOW_MORE_CHAR_THRESHOLD;
                       const isExpanded =
                         Boolean(expandedPillars[pillar.num]) ||
@@ -230,7 +239,7 @@ export function ServiceDetailClient({
                             </p>
                           </div>
 
-                          {!isErpService && (
+                          {!hidePillarFooter && (
                             <div className={styles.pillarFooter}>
                               {canExpand ? (
                                 <button

@@ -80,15 +80,21 @@ export function GptwArcGallery() {
       }
     };
 
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     let drag = 0;
+    let liveDrift = 0;
     let cur = 0;
     let target = 0;
+    let hoveringArc = false;
 
     const progress = () => {
       const max = Math.max(1, track.offsetHeight - stage.offsetHeight);
       const p = clamp(-track.getBoundingClientRect().top / max, 0, 1);
       if (prog) prog.style.width = `${p * 100}%`;
-      target = p * TOTAL + drag;
+      target = p * TOTAL + drag + liveDrift;
     };
 
     let down = false;
@@ -111,11 +117,19 @@ export function GptwArcGallery() {
       down = false;
       arc.classList.remove(styles.arcGrabbing);
     };
+    const onEnter = () => {
+      hoveringArc = true;
+    };
+    const onLeave = () => {
+      hoveringArc = false;
+    };
 
     arc.addEventListener("pointerdown", onDown);
     arc.addEventListener("pointermove", onMove);
     arc.addEventListener("pointerup", onUp);
     arc.addEventListener("pointercancel", onUp);
+    arc.addEventListener("pointerenter", onEnter);
+    arc.addEventListener("pointerleave", onLeave);
 
     const onResize = () => {
       layout();
@@ -139,6 +153,9 @@ export function GptwArcGallery() {
     let rafId = 0;
     const loop = () => {
       if (isVisible) {
+        if (!reducedMotion && !down && !hoveringArc) {
+          liveDrift += 0.1;
+        }
         progress();
         const d = target - cur;
         if (Math.abs(d) > 0.01) {
@@ -158,6 +175,8 @@ export function GptwArcGallery() {
       arc.removeEventListener("pointermove", onMove);
       arc.removeEventListener("pointerup", onUp);
       arc.removeEventListener("pointercancel", onUp);
+      arc.removeEventListener("pointerenter", onEnter);
+      arc.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 

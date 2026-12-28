@@ -46,14 +46,9 @@ export function ContactClient() {
   );
   const [formError, setFormError] = useState("");
 
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
   const { ref: heroRef, visible: heroVisible } = useReveal<HTMLElement>(0.05);
   const { ref: mainRef, visible: mainVisible } = useReveal<HTMLElement>(0.06);
   const { ref: locRef, visible: locVisible } = useReveal<HTMLElement>(0.08);
-  const { ref: newsletterRef, visible: newsletterVisible } =
-    useReveal<HTMLDivElement>(0.1);
   const heroCardRef = useRef<HTMLDivElement>(null);
   const heroOrbitRef = useRef<HTMLDivElement>(null);
 
@@ -173,18 +168,6 @@ export function ContactClient() {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setSubscribed(true);
-    setNewsletterEmail("");
-    setAckModal({
-      title: "Subscribed Successfully",
-      description:
-        "Thank you for subscribing to Emergere for exclusive content and news.",
-    });
   };
 
   useEffect(() => {
@@ -535,50 +518,6 @@ export function ContactClient() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Newsletter Bar */}
-            <div
-              ref={newsletterRef}
-              className={`${styles.newsletterBar} ${
-                newsletterVisible ? styles.revealVisible : styles.revealHidden
-              }`}
-            >
-              <div className={styles.newsletterLeft}>
-                <span className={styles.newsletterIconBox} aria-hidden="true">
-                  <img
-                    src="/media/contact-rocket-icon.svg"
-                    alt=""
-                    className={styles.newsletterIconImg}
-                  />
-                </span>
-                <div>
-                  <h3 className={styles.newsletterTitle}>
-                    Subscribe to Emergere
-                  </h3>
-                  <p className={styles.newsletterSub}>
-                    for exclusive content &amp; news!
-                  </p>
-                </div>
-              </div>
-
-              <form onSubmit={handleSubscribe} className={styles.newsletterForm}>
-                <div className={styles.newsletterInputWrap}>
-                  <Mail size={15} className={styles.newsletterInputIcon} />
-                  <input
-                    type="email"
-                    required
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter your email address here"
-                    aria-label="Newsletter email address"
-                    className={styles.newsletterInput}
-                  />
-                </div>
-                <button type="submit" className={styles.subscribeBtn}>
-                  {subscribed ? "Subscribed ✓" : "Subscribe"}
-                </button>
-              </form>
             </div>
           </div>
         </section>

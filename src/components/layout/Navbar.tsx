@@ -139,10 +139,11 @@ function renderServiceIcon(href?: string) {
 }
 
 interface NavbarProps {
-  onOpenContact: () => void;
+  onOpenContact?: () => void;
 }
 
-export function Navbar({ onOpenContact }: NavbarProps) {
+export function Navbar({ onOpenContact: _onOpenContact }: NavbarProps) {
+  void _onOpenContact;
   const pathname = usePathname();
   const isAboutRoute = pathname === "/about";
   const isCareersRoute = pathname === "/careers";
@@ -736,13 +737,6 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               </div>
             )}
 
-            <Link
-              href={ROUTES.PRESENCE}
-              onClick={closeMobile}
-              className={styles.mobileLink}
-            >
-              Presence
-            </Link>
             <button
               type="button"
               onClick={() =>

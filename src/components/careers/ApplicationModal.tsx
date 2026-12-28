@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, FileText, Trash2, UploadCloud } from "lucide-react";
-import { API_ROUTES } from "@/lib/routes";
+import { INTERNSHIP_ROLE } from "@/data/careersData";
+import { submitCareerApplication } from "@/services/careers.service";
 import { getErrorMessage } from "@/utils/errorUtils";
 import styles from "./ApplicationModal.module.scss";
 
@@ -22,7 +23,7 @@ interface ApplicationModalProps {
 
 export function ApplicationModal({
   roleTitle,
-  jobId = "940",
+  jobId = INTERNSHIP_ROLE.jobId,
   onClose,
 }: ApplicationModalProps) {
   const [fullName, setFullName] = useState<string>("");
@@ -92,27 +93,14 @@ export function ApplicationModal({
 
     setSubmitting(true);
     try {
-      const formData = new FormData();
-      formData.append("candidateName", fullName.trim());
-      formData.append("candidateEmail", email.trim());
-      formData.append("jobTitle", roleTitle);
-      formData.append("jobId", String(jobId));
-      formData.append("aboutCandidate", message.trim());
-      formData.append("resume", resume, resume.name);
-
-      const res = await fetch(API_ROUTES.CAREERS_APPLY, {
-        method: "POST",
-        body: formData,
+      await submitCareerApplication({
+        candidateName: fullName,
+        candidateEmail: email,
+        jobTitle: roleTitle,
+        jobId,
+        aboutCandidate: message,
+        resume,
       });
-
-      const data = (await res.json().catch(() => null)) as {
-        error?: string;
-        message?: string;
-      } | null;
-
-      if (!res.ok) {
-        throw new Error(data?.error || "Upload failed. Please try again.");
-      }
 
       setDone(true);
     } catch (err) {

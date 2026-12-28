@@ -123,22 +123,6 @@
   }
 }
 
-@keyframes icon-rocket-glide {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  25% {
-    transform: translate(1.5px, -2.5px) rotate(3deg);
-  }
-  50% {
-    transform: translate(-1px, -3px) rotate(-2deg);
-  }
-  75% {
-    transform: translate(1.5px, -1.5px) rotate(2deg);
-  }
-}
-
 .pageRoot {
   min-height: 100vh;
   overflow-x: clip;
@@ -1036,154 +1020,6 @@
   }
 }
 
-/* Newsletter Strip */
-.newsletterBar {
-  margin: 2.25rem auto 0;
-  width: 100%;
-  max-width: 1334px;
-  border-radius: $radius-2xl;
-  border: 1px solid rgba(217, 228, 251, 0.9);
-  background: linear-gradient(155deg, #f6faff 0%, #e4efff 100%);
-  padding: 2.25rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  align-items: stretch;
-  justify-content: space-between;
-  transition: opacity 0.75s $ease-executive, transform 0.75s $ease-executive,
-    box-shadow 0.35s $ease-executive;
-
-  &.revealHidden {
-    opacity: 0;
-    transform: scale(0.96) translateY(1.25rem);
-    transition-delay: 0ms;
-  }
-
-  &.revealVisible {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-
-  @include respond-min($bp-lg) {
-    flex-direction: row;
-    align-items: center;
-    min-height: 249px;
-    padding: 3rem 3.5rem;
-  }
-}
-
-.newsletterLeft {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.newsletterIconBox {
-  @include flex-center;
-  width: 3.5rem;
-  height: 3.5rem;
-  flex-shrink: 0;
-  border-radius: $radius-lg;
-  background: linear-gradient(135deg, #4c93ff 0%, #1451f5 100%);
-  padding: 0.85rem;
-  color: #ffffff;
-  box-shadow: 0 12px 24px -10px rgba(20, 81, 245, 0.5);
-}
-
-.newsletterIconImg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  animation: icon-rocket-glide 2.6s ease-in-out infinite;
-}
-
-.newsletterTitle {
-  margin: 0;
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: $color-ink;
-
-  @include respond-min($bp-md) {
-    font-size: 1.75rem;
-  }
-}
-
-.newsletterSub {
-  margin: 0.25rem 0 0;
-  font-size: 0.9375rem;
-  color: $color-muted;
-}
-
-.newsletterForm {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  align-items: center;
-}
-
-.newsletterInputWrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 1;
-  min-width: 15rem;
-
-  @include respond-min($bp-md) {
-    min-width: 19rem;
-  }
-
-  @include respond-min($bp-lg) {
-    min-width: 21.5rem;
-  }
-}
-
-.newsletterInputIcon {
-  position: absolute;
-  left: 1rem;
-  color: $color-muted;
-  pointer-events: none;
-}
-
-.newsletterInput {
-  font-family: inherit;
-  width: 100%;
-  border-radius: 0.85rem;
-  border: 1px solid $color-line;
-  background-color: #ffffff;
-  padding: 0.95rem 1.15rem 0.95rem 2.75rem;
-  font-size: 0.9rem;
-  color: $color-ink;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-
-  &:focus {
-    border-color: $color-blue;
-    box-shadow: 0 0 0 3px rgba(20, 81, 245, 0.12);
-  }
-}
-
-.subscribeBtn {
-  border: 0;
-  border-radius: 0.85rem;
-  background: linear-gradient(135deg, #4c93ff 0%, #1451f5 100%);
-  padding: 0.98rem 2.15rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #ffffff;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 12px 26px -10px rgba(20, 81, 245, 0.55);
-  transition: transform 0.22s $ease-executive, box-shadow 0.22s ease,
-    filter 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.05);
-    box-shadow: 0 16px 32px -10px rgba(20, 81, 245, 0.65);
-  }
-}
-
 .revealVisible {
   opacity: 1;
   transform: translateY(0);
@@ -1291,7 +1127,6 @@
   .directItem img,
   .officeCodeCircle,
   .indiaPinCircle,
-  .newsletterIconImg,
   .ackBackdrop,
   .ackDialog {
     animation: none !important;
