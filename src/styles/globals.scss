@@ -1,8 +1,6 @@
 @use './variables' as *;
 
 :root {
-  --font-jakarta: "Plus Jakarta Sans";
-  --font-mono: "JetBrains Mono";
   --bg: #{$color-bg};
   --ink: #{$color-ink};
   --muted: #{$color-muted};

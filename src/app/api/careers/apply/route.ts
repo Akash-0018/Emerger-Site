@@ -1,15 +1,5 @@
 import { NextResponse } from "next/server";
-
-const DEFAULT_API_BASE_URL =
-  "https://emergeretech-api-test.azurewebsites.net/api";
-
-const MAX_RESUME_BYTES = 10 * 1024 * 1024; // 10 MB
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-]);
-const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
+import { EMAIL_REGEX, FORM_LIMITS, RESUME_UPLOAD } from "@/lib/constants";
 
 export async function POST(request: Request) {
   try {
@@ -18,16 +8,28 @@ export async function POST(request: Request) {
     const candidateName = String(incoming.get("candidateName") ?? "").trim();
     const candidateEmail = String(incoming.get("candidateEmail") ?? "").trim();
     const jobTitle = String(incoming.get("jobTitle") ?? "General Application").trim();
-    const jobId = String(incoming.get("jobId") ?? "940").trim() || "940";
+    const jobId = String(incoming.get("jobId") ?? "").trim();
     const aboutCandidate = String(incoming.get("aboutCandidate") ?? "").trim();
     const dateOfBirth = String(incoming.get("dateOfBirth") ?? "").trim();
     const joiningDate = String(incoming.get("joiningDate") ?? "").trim();
     const gender = String(incoming.get("gender") ?? "").trim();
     const resume = incoming.get("resume");
 
-    if (!candidateName || !candidateEmail || !candidateEmail.includes("@")) {
+    if (!candidateName || !candidateEmail || !EMAIL_REGEX.test(candidateEmail)) {
       return NextResponse.json(
         { error: "Please provide a valid full name and email address." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      candidateName.length > FORM_LIMITS.NAME_MAX ||
+      candidateEmail.length > FORM_LIMITS.EMAIL_MAX ||
+      jobTitle.length > FORM_LIMITS.JOB_TITLE_MAX ||
+      aboutCandidate.length > FORM_LIMITS.MESSAGE_MAX
+    ) {
+      return NextResponse.json(
+        { error: "One or more fields exceed the maximum allowed length." },
         { status: 400 }
       );
     }
@@ -40,7 +42,8 @@ export async function POST(request: Request) {
     }
 
     const isAllowedType =
-      ALLOWED_MIME_TYPES.has(resume.type) || ALLOWED_EXTENSIONS.test(resume.name);
+      RESUME_UPLOAD.ALLOWED_MIME_TYPES.has(resume.type) ||
+      RESUME_UPLOAD.ALLOWED_EXTENSIONS.test(resume.name);
     if (!isAllowedType) {
       return NextResponse.json(
         { error: "Only PDF, DOC, or DOCX files are allowed." },
@@ -48,7 +51,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (resume.size > MAX_RESUME_BYTES) {
+    if (resume.size > RESUME_UPLOAD.MAX_BYTES) {
       return NextResponse.json(
         { error: "Resume file must be 10 MB or smaller." },
         { status: 400 }
@@ -59,21 +62,28 @@ export async function POST(request: Request) {
     outbound.append("candidateName", candidateName);
     outbound.append("candidateEmail", candidateEmail);
     outbound.append("JobTitle", jobTitle);
-    outbound.append("jobId", jobId);
+    if (jobId) {
+      outbound.append("jobId", jobId);
+    }
     outbound.append("aboutCandidate", aboutCandidate);
     outbound.append("dateOfBirth", dateOfBirth);
     outbound.append("joiningDate", joiningDate);
     outbound.append("gender", gender);
     outbound.append("FileToUpload", resume, resume.name);
 
-    const apiBaseUrl = (
-      process.env.EMERGERE_API_BASE_URL || DEFAULT_API_BASE_URL
-    ).replace(/\/+$/, "");
+    const rawBaseUrl = process.env.EMERGERE_API_BASE_URL?.trim();
+    if (!rawBaseUrl) {
+      return NextResponse.json(
+        { error: "Careers API is not configured on the server." },
+        { status: 500 }
+      );
+    }
+    const apiBaseUrl = rawBaseUrl.replace(/\/+$/, "");
 
     const upstreamRes = await fetch(`${apiBaseUrl}/ResumeDetail/UploadResume`, {
       method: "POST",
       body: outbound,
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(60000),
     });
 
     const rawText = await upstreamRes.text().catch(() => "");
@@ -88,10 +98,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            parsed?.message ||
-            parsed?.error ||
-            rawText ||
-            `Upload failed (status ${upstreamRes.status}).`,
+            "Unable to submit your application right now. Please try again later.",
         },
         { status: upstreamRes.status >= 400 ? upstreamRes.status : 502 }
       );

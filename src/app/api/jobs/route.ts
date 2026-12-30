@@ -1,8 +1,5 @@
 import { NextResponse } from "next/server";
 
-const WP_JOBS_URL =
-  "https://blogs.emergertech.com/wp-json/wp/v2/awsm_job_openings?per_page=100";
-
 export interface JobContentBlock {
   type: "heading" | "subheading" | "paragraph" | "bullet" | "subbullet";
   text: string;
@@ -296,7 +293,15 @@ function parseWpJob(raw: Record<string, unknown>): LiveJobItem {
 
 export async function GET() {
   try {
-    const res = await fetch(WP_JOBS_URL, {
+    const wpJobsUrl = process.env.WP_JOBS_API_URL?.trim();
+    if (!wpJobsUrl) {
+      return NextResponse.json(
+        { error: "Jobs API is not configured on the server." },
+        { status: 500 }
+      );
+    }
+
+    const res = await fetch(wpJobsUrl, {
       next: { revalidate: 300 },
       signal: AbortSignal.timeout(12000),
     });

@@ -21,38 +21,23 @@ import {
   CAREERS_HERO,
   CULTURE_CARDS,
   ROLE_CATEGORIES,
-  type JobOpening,
 } from "@/data/careersData";
+import { RESUME_UPLOAD } from "@/lib/constants";
 import { useReveal } from "@/hooks/useReveal";
-import { API_ROUTES } from "@/lib/routes";
+import {
+  getOpenJobs,
+  submitCareerApplication,
+  type CareerJobItem,
+} from "@/services/careers.service";
 import { getErrorMessage } from "@/utils/errorUtils";
 import styles from "./CareersClient.module.scss";
 
 const FILTER_PILLS = [...ROLE_CATEGORIES, "Internship"] as const;
-const MAX_RESUME_BYTES = 10 * 1024 * 1024;
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-]);
-const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
-
-interface JobContentBlock {
-  type: "heading" | "subheading" | "paragraph" | "bullet" | "subbullet";
-  text: string;
-}
-
-type CareerJobItem = Omit<JobOpening, "id" | "type"> & {
-  id: string | number;
-  type: "Full-time" | "Contract" | "Contract-to-hire" | "Internship";
-  notice?: string;
-  contentBlocks?: JobContentBlock[];
-};
 
 export function CareersClient() {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [applicationRole, setApplicationRole] = useState<string | null>(null);
-  const [applicationJobId, setApplicationJobId] = useState<string | number>("940");
+  const [applicationJobId, setApplicationJobId] = useState<string | number | undefined>(undefined);
   const [selectedRole, setSelectedRole] = useState<CareerJobItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All roles");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -74,19 +59,16 @@ export function CareersClient() {
   useEffect(() => {
     let active = true;
     setJobsError("");
-    fetch(API_ROUTES.JOBS, { cache: "no-store" })
-      .then((res) => res.json())
-      .then((data: { ok?: boolean; jobs?: CareerJobItem[]; error?: string }) => {
-        if (!active) return;
-        if (data?.ok && Array.isArray(data.jobs)) {
-          setJobs(data.jobs);
-        } else {
-          setJobsError(data?.error || "Unable to load open roles right now.");
-        }
+    getOpenJobs()
+      .then((list) => {
+        if (active) setJobs(list);
       })
-      .catch(() => {
+      .catch((err: unknown) => {
         if (active) {
-          setJobsError("Unable to load open roles right now. Please try again later.");
+          setJobsError(
+            getErrorMessage(err) ||
+              "Unable to load open roles right now. Please try again later."
+          );
         }
       })
       .finally(() => {
@@ -97,7 +79,7 @@ export function CareersClient() {
     };
   }, []);
 
-  const openApplication = (roleTitle: string, id: string | number = "940") => {
+  const openApplication = (roleTitle: string, id?: string | number) => {
     setApplicationRole(roleTitle);
     setApplicationJobId(id);
   };
@@ -109,12 +91,13 @@ export function CareersClient() {
       return;
     }
     const validType =
-      ALLOWED_MIME_TYPES.has(file.type) || ALLOWED_EXTENSIONS.test(file.name);
+      RESUME_UPLOAD.ALLOWED_MIME_TYPES.has(file.type) ||
+      RESUME_UPLOAD.ALLOWED_EXTENSIONS.test(file.name);
     if (!validType) {
       setInternError("Only PDF, DOC, or DOCX files are allowed.");
       return;
     }
-    if (file.size > MAX_RESUME_BYTES) {
+    if (file.size > RESUME_UPLOAD.MAX_BYTES) {
       setInternError("Resume file must be 10 MB or smaller.");
       return;
     }
@@ -134,24 +117,13 @@ export function CareersClient() {
     }
     setInternSubmitting(true);
     try {
-      const fd = new FormData();
-      fd.append("candidateName", internName.trim());
-      fd.append("candidateEmail", internEmail.trim());
-      fd.append("jobTitle", "Internship");
-      fd.append("jobId", "940");
-      fd.append("aboutCandidate", internNote.trim());
-      fd.append("resume", internResume, internResume.name);
-
-      const res = await fetch(API_ROUTES.CAREERS_APPLY, {
-        method: "POST",
-        body: fd,
+      await submitCareerApplication({
+        candidateName: internName.trim(),
+        candidateEmail: internEmail.trim(),
+        jobTitle: "Internship",
+        aboutCandidate: internNote.trim(),
+        resume: internResume,
       });
-      const data = (await res.json().catch(() => null)) as {
-        error?: string;
-      } | null;
-      if (!res.ok) {
-        throw new Error(data?.error || "Upload failed. Please try again.");
-      }
       setInternDone(true);
       setInternName("");
       setInternEmail("");
@@ -640,7 +612,7 @@ export function CareersClient() {
 
               <button
                 type="button"
-                onClick={() => openApplication("General application", "940")}
+                onClick={() => openApplication("General application")}
                 className={styles.sendProfileBtn}
               >
                 Send Profile

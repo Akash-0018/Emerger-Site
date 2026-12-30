@@ -21,4 +21,5 @@ export const API_ROUTES = {
   CONTACT: "/api/contact",
   JOBS: "/api/jobs",
   CAREERS_APPLY: "/api/careers/apply",
+  COOKIE_CONSENT: "/api/cookies/consent",
 } as const;
