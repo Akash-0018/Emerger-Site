@@ -77,18 +77,15 @@
   @include respond-min($bp-lg) {
     position: fixed;
     top: 1.25rem;
-    right: max(2.5rem, calc((100vw - #{$container-max}) / 2 + 2.5rem));
+    right: max(3.75rem, calc((100% - #{$container-max}) / 2 + 2.5rem));
     z-index: 45;
+    max-width: calc(100% - 5rem);
     background-color: rgba(255, 255, 255, 0.96);
     box-shadow: 0 18px 44px -12px rgba(20, 81, 245, 0.34);
     backdrop-filter: blur(18px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-8px);
-    transition: opacity 0.26s $ease-executive,
-      transform 0.26s $ease-executive,
-      visibility 0s linear 0.26s;
   }
 }
 
@@ -97,10 +94,6 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateY(0);
-    transition: opacity 0.26s $ease-executive,
-      transform 0.26s $ease-executive,
-      visibility 0s linear 0s;
   }
 }
 

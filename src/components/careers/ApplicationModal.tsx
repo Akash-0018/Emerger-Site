@@ -2,18 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, FileText, Trash2, UploadCloud } from "lucide-react";
-import { INTERNSHIP_ROLE } from "@/data/careersData";
+import { RESUME_UPLOAD } from "@/lib/constants";
 import { submitCareerApplication } from "@/services/careers.service";
 import { getErrorMessage } from "@/utils/errorUtils";
 import styles from "./ApplicationModal.module.scss";
-
-const MAX_RESUME_BYTES = 10 * 1024 * 1024; // 10 MB
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-]);
-const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
 
 interface ApplicationModalProps {
   roleTitle: string | null;
@@ -23,7 +15,7 @@ interface ApplicationModalProps {
 
 export function ApplicationModal({
   roleTitle,
-  jobId = INTERNSHIP_ROLE.jobId,
+  jobId,
   onClose,
 }: ApplicationModalProps) {
   const [fullName, setFullName] = useState<string>("");
@@ -65,12 +57,13 @@ export function ApplicationModal({
       return;
     }
     const validType =
-      ALLOWED_MIME_TYPES.has(file.type) || ALLOWED_EXTENSIONS.test(file.name);
+      RESUME_UPLOAD.ALLOWED_MIME_TYPES.has(file.type) ||
+      RESUME_UPLOAD.ALLOWED_EXTENSIONS.test(file.name);
     if (!validType) {
       setError("Only PDF, DOC, or DOCX files are allowed.");
       return;
     }
-    if (file.size > MAX_RESUME_BYTES) {
+    if (file.size > RESUME_UPLOAD.MAX_BYTES) {
       setError("Resume file must be 10 MB or smaller.");
       return;
     }
@@ -94,11 +87,11 @@ export function ApplicationModal({
     setSubmitting(true);
     try {
       await submitCareerApplication({
-        candidateName: fullName,
-        candidateEmail: email,
+        candidateName: fullName.trim(),
+        candidateEmail: email.trim(),
         jobTitle: roleTitle,
         jobId,
-        aboutCandidate: message,
+        aboutCandidate: message.trim(),
         resume,
       });
 

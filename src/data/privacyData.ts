@@ -141,6 +141,22 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
   },
   {
     num: "8.",
+    title: "Cookies & Consent Preferences",
+    intro:
+      "We use minimal, hardened cookies (HttpOnly, Secure, SameSite=Lax) to keep the site reliable and remember your consent choice:",
+    bullets: [
+      {
+        label: "Essential Cookies",
+        text: "Used to store your cookie consent preference (`emergere_cookie_consent`) for up to 12 months. These cannot be switched off because they remember your choice.",
+      },
+      {
+        label: "Optional Analytics Cookies",
+        text: "Disabled by default and only enabled if you choose Accept all on the cookie banner.",
+      },
+    ],
+  },
+  {
+    num: "9.",
     title: "Contact Us",
     intro:
       "If you have questions about this policy or wish to exercise your data rights, please contact our Privacy Team:",

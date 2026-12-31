@@ -12,7 +12,7 @@ import {
 /** Re-check Sanity for edits every 5 minutes; new slugs render on first visit. */
 export const revalidate = 300;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://emergertech.com";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "");
 
 interface InsightArticlePageProps {
   params: Promise<{ slug: string; article: string }>;

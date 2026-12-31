@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
-
-const DEFAULT_API_BASE_URL =
-  "https://emergeretech-api-test.azurewebsites.net/api";
+import { EMAIL_REGEX, FORM_LIMITS } from "@/lib/constants";
 
 export async function POST(request: Request) {
   try {
@@ -14,9 +12,22 @@ export async function POST(request: Request) {
     const message =
       typeof body?.message === "string" ? body.message.trim() : "";
 
-    if (!name || !email || !email.includes("@") || !message) {
+    if (!name || !email || !EMAIL_REGEX.test(email) || !message) {
       return NextResponse.json(
         { error: "Please provide a valid name, email, and project details." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      name.length > FORM_LIMITS.NAME_MAX ||
+      email.length > FORM_LIMITS.EMAIL_MAX ||
+      phone.length > FORM_LIMITS.PHONE_MAX ||
+      service.length > FORM_LIMITS.SERVICE_MAX ||
+      message.length > FORM_LIMITS.MESSAGE_MAX
+    ) {
+      return NextResponse.json(
+        { error: "One or more fields exceed the maximum allowed length." },
         { status: 400 }
       );
     }
@@ -25,9 +36,14 @@ export async function POST(request: Request) {
       ? `[Topic: ${service}]\n\n${message}`
       : message;
 
-    const apiBaseUrl = (
-      process.env.EMERGERE_API_BASE_URL || DEFAULT_API_BASE_URL
-    ).replace(/\/+$/, "");
+    const rawBaseUrl = process.env.EMERGERE_API_BASE_URL?.trim();
+    if (!rawBaseUrl) {
+      return NextResponse.json(
+        { error: "Contact API is not configured on the server." },
+        { status: 500 }
+      );
+    }
+    const apiBaseUrl = rawBaseUrl.replace(/\/+$/, "");
 
     const upstreamRes = await fetch(`${apiBaseUrl}/ContactUs/AddContact`, {
       method: "POST",
@@ -40,16 +56,14 @@ export async function POST(request: Request) {
         contactPhone: phone,
         contactMessage: formattedMessage,
       }),
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(45000),
     });
 
     if (!upstreamRes.ok) {
-      const upstreamText = await upstreamRes.text().catch(() => "");
       return NextResponse.json(
         {
           error:
-            upstreamText ||
-            `Failed to submit inquiry (status ${upstreamRes.status}).`,
+            "Unable to submit your inquiry right now. Please try again later.",
         },
         { status: upstreamRes.status >= 400 ? upstreamRes.status : 502 }
       );

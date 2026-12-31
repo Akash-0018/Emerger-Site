@@ -58,8 +58,11 @@
 
 .navContainer {
   @include container($container-wide);
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
+  padding: 2rem 2rem 0.75rem;
+
+  @include respond-min($bp-sm) {
+    padding: 2.5rem 3.75rem 1rem;
+  }
 }
 
 .containerWide {
