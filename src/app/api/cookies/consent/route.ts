@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
-export const COOKIE_CONSENT_NAME = "emergere_cookie_consent";
+const COOKIE_CONSENT_NAME = "emergere_cookie_consent";
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
 export interface CookieConsentState {
