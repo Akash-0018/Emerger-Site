@@ -1,5 +1,5 @@
 export const SITE_META = {
-  TITLE: "Emergere Technologies | You Envision, We Engineer to Elevate.",
+  TITLE: "Emergere Technologies",
   DESCRIPTION:
     "Intelligence is the New Operating Advantage. We help you build it deliberately across Data, AI, Analytics, Cloud, ERP and Digital Modernization.",
   LINKEDIN_URL: "https://www.linkedin.com/company/emergere-technologies",

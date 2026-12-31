@@ -26,10 +26,10 @@
   position: relative;
   z-index: 2;
   background-color: $color-bg;
-  border-top: 1px solid rgba(20, 81, 245, 0.14);
   border-top-left-radius: 1.75rem;
   border-top-right-radius: 1.75rem;
-  box-shadow: 0 -24px 60px -12px rgba(11, 27, 63, 0.18);
+  box-shadow: 0 -24px 60px -12px rgba(255, 255, 255, 0.95),
+    0 -8px 24px 0 rgba(255, 255, 255, 0.85);
   overflow-x: clip;
 
   @include respond-min($bp-md) {
