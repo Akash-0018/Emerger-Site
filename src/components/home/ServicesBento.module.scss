@@ -407,19 +407,8 @@
   }
 }
 
-.avatar {
-  @include flex-center;
-  height: 2rem;
-  width: 2rem;
-  border-radius: $radius-pill;
-  border: 2px solid #ffffff;
-  background: linear-gradient(135deg, #4f9bff, $color-blue);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #ffffff;
-  transition: margin 0.3s ease;
-
-  &:not(:first-child) {
-    margin-left: -0.5rem;
-  }
+.avatarsImg {
+  display: block;
+  height: 2.5rem;
+  width: auto;
 }

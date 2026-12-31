@@ -253,11 +253,12 @@ export function ServicesBento({ onOpenContact }: { onOpenContact: () => void }) 
 
                   {service.num === "06" && (
                     <div className={styles.avatars}>
-                      {["A", "B", "C", "D", "+"].map((letter) => (
-                        <span key={letter} className={styles.avatar}>
-                          {letter}
-                        </span>
-                      ))}
+                      <img
+                        src="/media/staffing-avatars.svg"
+                        alt=""
+                        aria-hidden="true"
+                        className={styles.avatarsImg}
+                      />
                     </div>
                   )}
                 </div>
