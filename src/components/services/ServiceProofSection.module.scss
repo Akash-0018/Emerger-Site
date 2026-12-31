@@ -30,37 +30,6 @@
   width: 100%;
 }
 
-.controlsRow {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.navBtn {
-  @include flex-center;
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: $radius-pill;
-  border: 1px solid rgba(20, 81, 245, 0.2);
-  background-color: #ffffff;
-  color: $color-blue;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease,
-    transform 0.2s ease;
-
-  &:hover:not(:disabled) {
-    background-color: $color-blue;
-    color: #ffffff;
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-}
-
 .layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -79,29 +48,25 @@
 
 .scrollTrack {
   position: relative;
+  min-height: 210vh;
 
-  @include respond-min($bp-lg) {
-    min-height: 155vh;
+  @include respond-min($bp-md) {
+    min-height: 185vh;
   }
 }
 
 .stickyStage {
+  position: sticky;
+  top: 4.75rem;
+
   @include respond-min($bp-lg) {
-    position: sticky;
-    top: 6rem;
+    top: 5.5rem;
   }
 }
 
 .layoutSingle {
   @include respond-min($bp-lg) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3rem;
-
-    .cardsGridSingle {
-      flex: 0 1 28rem;
-    }
+    align-items: start;
   }
 }
 
@@ -158,7 +123,7 @@
 
 .cardsGridSingle {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
   min-width: 0;
 
@@ -190,7 +155,7 @@
   );
   transition: transform 0.6s $ease-executive;
 
-  @include respond-max($bp-md) {
+  @media (max-width: 767px) {
     --proof-gap: 1rem;
     transform: translate3d(
       calc(var(--proof-index) * -1 * (100% + var(--proof-gap))),
@@ -245,6 +210,10 @@
   &:hover {
     transform: translateY(-5px);
     box-shadow: 0 24px 48px -20px rgba(20, 81, 245, 0.32);
+
+    .cardThumb {
+      transform: scale(1.04);
+    }
 
     .ctaArrow {
       transform: translateX(4px);
@@ -306,14 +275,28 @@
   overflow-wrap: break-word;
 }
 
+.cardThumbWrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cardThumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.55s $ease-executive;
+}
+
 .cardBody {
   position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.5rem 1.5rem 1.75rem;
-  min-height: 13.5rem;
+  padding: 1.25rem 1.4rem 1.5rem;
+  min-height: 10.75rem;
   background-color: #ffffff;
   overflow: hidden;
 

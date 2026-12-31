@@ -78,6 +78,18 @@
   overflow: hidden;
   border-radius: $radius-xl;
   padding: 1.4rem 1.6rem;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000000 42%,
+    rgba(0, 0, 0, 0.62) 74%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000000 42%,
+    rgba(0, 0, 0, 0.62) 74%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
 }
 
 .hidden {
@@ -106,9 +118,11 @@
       $color-blue 40%,
       $color-blue-deep 100%);
   color: #ffffff;
-  box-shadow: 0 24px 50px -14px rgba(20, 81, 245, 0.7);
+  box-shadow: none;
 
   &:hover {
+    box-shadow: none;
+
     .glowOrb {
       transform: scale(1.1);
     }
@@ -128,9 +142,11 @@
   @include card-float-glow;
   border: 1px solid $color-line;
   background-color: $color-card;
-  box-shadow: 0 8px 24px -14px rgba(20, 81, 245, 0.3);
+  box-shadow: none;
 
   &:hover {
+    box-shadow: none;
+
     .lightIconBox {
       animation: icon-shake 0.55s ease-in-out;
     }

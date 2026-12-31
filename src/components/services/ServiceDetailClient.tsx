@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { AppLayout } from "@/app/AppLayout";
 import { BottomCtaBanner } from "@/components/common/BottomCtaBanner";
 import { ContactModal } from "@/components/common/ContactModal";
@@ -20,6 +20,12 @@ interface ServiceDetailClientProps {
 }
 
 const SHOW_MORE_CHAR_THRESHOLD = 175;
+const SERVICES_WITHOUT_PILLAR_FOOTER = new Set([
+  "erp-services",
+  "cloud-platform-services",
+  "cloud-security-governance",
+  "infrastructure-services",
+]);
 
 function formatPillarTitle(title: string): string {
   if (title.includes("\n")) return title;
@@ -39,9 +45,12 @@ export function ServiceDetailClient({
   const { ref: erpRef, visible: erpVisible } = useReveal<HTMLDivElement>(0.12, true);
 
   const isCarousel = service.valuePillars.length > 3;
-  const hasExpandablePillars = service.valuePillars.some(
-    (pillar) => pillar.description.length > SHOW_MORE_CHAR_THRESHOLD
-  );
+  const hidePillarFooter = SERVICES_WITHOUT_PILLAR_FOOTER.has(service.slug);
+  const hasExpandablePillars =
+    !hidePillarFooter &&
+    service.valuePillars.some(
+      (pillar) => pillar.description.length > SHOW_MORE_CHAR_THRESHOLD
+    );
   const { trackRef, stageRef, viewportRef, railRef, isDragging } =
     useStickyHorizontalRail({
       enabled: isCarousel,
@@ -169,6 +178,7 @@ export function ServiceDetailClient({
                   >
                     {service.valuePillars.map((pillar, idx) => {
                       const canExpand =
+                        !hidePillarFooter &&
                         pillar.description.length > SHOW_MORE_CHAR_THRESHOLD;
                       const isExpanded =
                         Boolean(expandedPillars[pillar.num]) ||
@@ -229,47 +239,49 @@ export function ServiceDetailClient({
                             </p>
                           </div>
 
-                          <div className={styles.pillarFooter}>
-                            {canExpand ? (
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  if (
-                                    hoveredPillar === pillar.num &&
-                                    !expandedPillars[pillar.num]
-                                  ) {
-                                    setHoveredPillar(null);
-                                  } else {
-                                    toggleExpandPillar(pillar.num);
+                          {!hidePillarFooter && (
+                            <div className={styles.pillarFooter}>
+                              {canExpand ? (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (
+                                      hoveredPillar === pillar.num &&
+                                      !expandedPillars[pillar.num]
+                                    ) {
+                                      setHoveredPillar(null);
+                                    } else {
+                                      toggleExpandPillar(pillar.num);
+                                    }
+                                  }}
+                                  aria-expanded={isExpanded}
+                                  aria-label={
+                                    isExpanded
+                                      ? `Show less about ${pillar.title}`
+                                      : `Show more about ${pillar.title}`
                                   }
-                                }}
-                                aria-expanded={isExpanded}
-                                aria-label={
-                                  isExpanded
-                                    ? `Show less about ${pillar.title}`
-                                    : `Show more about ${pillar.title}`
-                                }
-                                className={`${styles.pillarBtn} ${
-                                  isExpanded ? styles.pillarBtnExpanded : ""
-                                }`}
-                              >
-                                <ArrowDown size={16} aria-hidden="true" />
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  openContact();
-                                }}
-                                aria-label={`Learn more about ${pillar.title}`}
-                                className={styles.pillarBtn}
-                              >
-                                <ArrowUpRight size={16} />
-                              </button>
-                            )}
-                          </div>
+                                  className={`${styles.pillarBtn} ${
+                                    isExpanded ? styles.pillarBtnExpanded : ""
+                                  }`}
+                                >
+                                  <ArrowDown size={16} aria-hidden="true" />
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleActivePillar(pillar.num);
+                                  }}
+                                  aria-label={`Highlight ${pillar.title}`}
+                                  className={styles.pillarBtn}
+                                >
+                                  <ArrowDown size={16} aria-hidden="true" />
+                                </button>
+                              )}
+                            </div>
+                          )}
                         </article>
                       );
                     })}

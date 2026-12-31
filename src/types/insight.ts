@@ -130,6 +130,8 @@ export interface ProofCardItem {
   headerLabel: string;
   title: string;
   tag: string;
+  thumbnailUrl?: string;
+  thumbnailAlt?: string;
   partnerLogo?: string;
   partnerName?: string;
   ctaLabel: string;

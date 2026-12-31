@@ -1,6 +1,40 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
+@keyframes gptw-beacon {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.08);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes gptw-badge-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gptw-bar-breathe {
+  0%,
+  100% {
+    width: 2.5rem;
+    opacity: 0.85;
+  }
+  50% {
+    width: 3.35rem;
+    opacity: 1;
+  }
+}
+
 .track {
   position: relative;
   height: 280vh;
@@ -74,6 +108,7 @@
   border-radius: $radius-pill;
   background-color: $color-green-bright;
   box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.3);
+  animation: gptw-beacon 2.2s ease-in-out infinite;
 }
 
 .heading {
@@ -130,6 +165,7 @@
     width: 2.5rem;
     border-radius: 2px;
     background-color: $color-blue;
+    animation: gptw-bar-breathe 3.4s ease-in-out infinite;
   }
 }
 
@@ -240,11 +276,21 @@
 .badgeVisible {
   opacity: 1;
   transform: translateY(0) scale(1);
+  animation: gptw-badge-float 5.2s ease-in-out infinite;
 }
 
-.bd0 { transition-delay: 100ms; }
-.bd1 { transition-delay: 200ms; }
-.bd2 { transition-delay: 300ms; }
+.bd0 {
+  transition-delay: 100ms;
+  animation-delay: 0s;
+}
+.bd1 {
+  transition-delay: 200ms;
+  animation-delay: 0.85s;
+}
+.bd2 {
+  transition-delay: 300ms;
+  animation-delay: 1.7s;
+}
 
 .latestTag {
   position: absolute;
@@ -334,6 +380,12 @@
   background-color: #0e266d;
   box-shadow: 0 12px 30px rgba(0, 0, 20, 0.4);
   will-change: transform, opacity;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: rgba(127, 178, 255, 0.85);
+    box-shadow: 0 18px 38px rgba(20, 81, 245, 0.45);
+  }
 
   @include respond-min($bp-sm) {
     border-radius: $radius-xl;
@@ -375,4 +427,13 @@
   height: 100%;
   width: 0%;
   background-color: $color-green-bright;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillDot,
+  .statLeft i,
+  .statRight i,
+  .badgeVisible {
+    animation: none;
+  }
 }

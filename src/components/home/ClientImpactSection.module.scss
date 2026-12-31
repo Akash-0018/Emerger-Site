@@ -23,6 +23,70 @@
   }
 }
 
+@keyframes impact-aura-drift {
+  0% {
+    transform: translate3d(-4%, -6%, 0) scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes impact-dots-wave {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(6px);
+  }
+}
+
+@keyframes impact-metric-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes impact-quote-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes impact-author-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes impact-tab-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .section {
   overflow-x: clip;
   padding: 2rem 1.25rem;
@@ -138,7 +202,29 @@
   padding: 2.25rem 1.5rem;
   color: #ffffff;
   box-shadow: 0 24px 54px -24px rgba(5, 12, 43, 0.45);
+  transition: transform 0.4s $ease-executive, box-shadow 0.4s $ease-executive;
   @include reveal-base;
+
+  &::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: -30%;
+    left: -15%;
+    width: 65%;
+    height: 150%;
+    background: radial-gradient(
+      circle,
+      rgba(96, 165, 250, 0.24) 0%,
+      transparent 65%
+    );
+    animation: impact-aura-drift 8s ease-in-out infinite alternate;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 64px -22px rgba(20, 81, 245, 0.42);
+  }
 
   @include respond-min($bp-md) {
     padding: 2.5rem 3.25rem;
@@ -160,11 +246,12 @@
   height: 8px;
   background-image: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.24) 2.2px,
+    rgba(255, 255, 255, 0.28) 2.2px,
     transparent 2.7px
   );
   background-size: 15px 8px;
   background-repeat: repeat-x;
+  animation: impact-dots-wave 4.2s ease-in-out infinite;
 
   @include respond-min($bp-md) {
     top: 2.35rem;
@@ -190,10 +277,26 @@
 
 .slideFromBottom {
   animation: impact-slide-from-bottom 0.55s $ease-executive both;
+
+  .metricDisplay {
+    animation: impact-metric-pop 0.55s $ease-executive 0.08s both;
+  }
+
+  .authorBlock {
+    animation: impact-author-rise 0.5s $ease-executive 0.16s both;
+  }
 }
 
 .slideFromTop {
   animation: impact-slide-from-top 0.55s $ease-executive both;
+
+  .metricDisplay {
+    animation: impact-metric-pop 0.55s $ease-executive 0.08s both;
+  }
+
+  .authorBlock {
+    animation: impact-author-rise 0.5s $ease-executive 0.16s both;
+  }
 }
 
 .metricCol {
@@ -302,6 +405,7 @@
   line-height: 0.75;
   color: rgba(125, 180, 255, 0.85);
   margin-bottom: 0.9rem;
+  animation: impact-quote-float 4.5s ease-in-out infinite;
 }
 
 .quoteText {
@@ -373,10 +477,15 @@
   text-align: left;
   cursor: pointer;
   color: $color-muted;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.25s $ease-executive;
 
   &:hover {
     color: $color-ink;
+    transform: translateY(-2px);
+
+    .tabChevron {
+      transform: translateX(3px);
+    }
   }
 }
 
@@ -388,6 +497,7 @@
   height: 1.5px;
   border-radius: $radius-pill;
   background-color: $color-line;
+  transform-origin: left center;
   transition: background-color 0.25s ease, height 0.25s ease;
 }
 
@@ -397,6 +507,7 @@
   .tabTopLine {
     height: 3px;
     background-color: $color-blue;
+    animation: impact-tab-bar 0.45s $ease-executive both;
   }
 
   .tabNum,
@@ -432,11 +543,20 @@
 .tabChevron {
   flex-shrink: 0;
   color: $color-blue;
+  transition: transform 0.25s $ease-executive;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .showcaseCard::before,
+  .orbitDecor,
+  .quoteMark,
   .slideFromBottom,
-  .slideFromTop {
+  .slideFromTop,
+  .slideFromBottom .metricDisplay,
+  .slideFromBottom .authorBlock,
+  .slideFromTop .metricDisplay,
+  .slideFromTop .authorBlock,
+  .tabBtnActive .tabTopLine {
     animation: none;
   }
 }

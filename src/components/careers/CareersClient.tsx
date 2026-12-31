@@ -20,6 +20,7 @@ import { ApplicationModal } from "./ApplicationModal";
 import {
   CAREERS_HERO,
   CULTURE_CARDS,
+  INTERNSHIP_ROLE,
   ROLE_CATEGORIES,
 } from "@/data/careersData";
 import { RESUME_UPLOAD } from "@/lib/constants";
@@ -65,6 +66,10 @@ export function CareersClient() {
       })
       .catch((err: unknown) => {
         if (active) {
+          setJobsError(
+            getErrorMessage(err) ||
+              "Unable to load open roles right now. Please try again later."
+          );
           setJobsError(
             getErrorMessage(err) ||
               "Unable to load open roles right now. Please try again later."

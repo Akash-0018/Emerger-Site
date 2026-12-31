@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type SyntheticEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Database, PieChart } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { ROUTES } from "@/lib/routes";
 import styles from "./HeroSection.module.scss";

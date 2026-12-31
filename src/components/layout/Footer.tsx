@@ -151,7 +151,8 @@ function FooterLinkColumn({ title, items }: FooterLinkColumnProps) {
   );
 }
 
-export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
+export function Footer({ onOpenContact: _onOpenContact }: { onOpenContact?: () => void }) {
+  void _onOpenContact;
   const { ref: officeRef, visible: officeVisible } =
     useReveal<HTMLDivElement>(0.15, false);
 
